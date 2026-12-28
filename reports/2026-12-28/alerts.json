@@ -1,0 +1,86 @@
+[
+  {
+    "symbol": "ABSLAMC",
+    "name": "Aditya Birla Sun Life AMC Limited",
+    "tier": "B",
+    "composite": 72.1,
+    "alert_reason": "29% below 52w high"
+  },
+  {
+    "symbol": "ADVENZYMES",
+    "name": "Advanced Enzyme Technologies Limited",
+    "tier": "C",
+    "composite": 71.2,
+    "alert_reason": "28% below 52w high"
+  },
+  {
+    "symbol": "SARDAEN",
+    "name": "Sarda Energy & Minerals Limited",
+    "tier": "C",
+    "composite": 70.8,
+    "alert_reason": "quality+valuation, 28% below 52w high"
+  },
+  {
+    "symbol": "THYROCARE",
+    "name": "Thyrocare Technologies Limited",
+    "tier": "C",
+    "composite": 70.5,
+    "alert_reason": "26% below 52w high"
+  },
+  {
+    "symbol": "RAILTEL",
+    "name": "RailTel Corporation of India Limited",
+    "tier": "C",
+    "composite": 70.4,
+    "alert_reason": "40% below 52w high"
+  },
+  {
+    "symbol": "ATLANTAELE",
+    "name": "Atlanta Electricals Limited",
+    "tier": "C",
+    "composite": 69.9,
+    "alert_reason": "36% below 52w high"
+  },
+  {
+    "symbol": "VAIBHAVGBL",
+    "name": "Vaibhav Global Limited",
+    "tier": "C",
+    "composite": 69.2,
+    "alert_reason": "47% below 52w high"
+  },
+  {
+    "symbol": "LATENTVIEW",
+    "name": "Latent View Analytics Limited",
+    "tier": "C",
+    "composite": 69.0,
+    "alert_reason": "64% below 52w high"
+  },
+  {
+    "symbol": "MAPMYINDIA",
+    "name": "C. E. Info Systems Limited",
+    "tier": "C",
+    "composite": 68.3,
+    "alert_reason": "54% below 52w high"
+  },
+  {
+    "symbol": "SHILCTECH",
+    "name": "Shilchar Technologies Limited",
+    "tier": "C",
+    "composite": 67.4,
+    "alert_reason": "42% below 52w high"
+  },
+  {
+    "symbol": "MANORAMA",
+    "name": "Manorama Industries Limited",
+    "tier": "C",
+    "composite": 67.1,
+    "alert_reason": "26% below 52w high"
+  },
+  {
+    "symbol": "ZFCVINDIA",
+    "name": "ZF Commercial Vehicle Control Systems India Limited",
+    "tier": "C",
+    "composite": 66.0,
+    "alert_reason": "37% below 52w high"
+  }
+]

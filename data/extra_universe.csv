@@ -1,0 +1,4 @@
+# Extra NSE symbols for the screen. One per line.
+# Format: SYMBOL or SYMBOL,Company Name,Industry
+# RIR listed on NSE on 2026-07-16 and is not yet in the Nifty index files.
+RIR,RIR Power Electronics Limited,Electrical Equipment

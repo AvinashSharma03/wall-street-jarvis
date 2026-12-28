@@ -1,0 +1,52 @@
+name: Daily refresh and Netlify deploy
+
+on:
+  schedule:
+    # 15:45 IST (UTC+5:30) = 10:15 UTC, Monday to Friday.
+    # GitHub Actions runs on UTC; it can start a few minutes late at busy times.
+    - cron: "15 10 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Refresh prices, prediction, momentum and site, then deploy
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          python -m src.predict --no-site
+          python -m src.momentum
+          python -m src.site
+          python -m src.deploy_netlify
+
+      - name: Save updated state back to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No data changes to save."
+          else
+            git commit -m "Daily refresh $(date -u +%Y-%m-%d)"
+            git push
+          fi

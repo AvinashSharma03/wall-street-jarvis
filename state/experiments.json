@@ -1,0 +1,1421 @@
+{
+ "as_of": "2026-12-14",
+ "benchmark": "^CRSLDX",
+ "universe": 631,
+ "weeks": 142,
+ "bench": {
+  "full": {
+   "return_pct": 6.6,
+   "xirr": 4.8,
+   "value": 1514365,
+   "invested": 1420000
+  },
+  "1y": {
+   "return_pct": 8.5,
+   "xirr": 17.6,
+   "value": 575215,
+   "invested": 530000
+  },
+  "2y": {
+   "return_pct": 9.2,
+   "xirr": 9.1,
+   "value": 1146799,
+   "invested": 1050000
+  }
+ },
+ "variants": [
+  {
+   "name": "old rule (quality 55, no momentum)",
+   "params": {
+    "min_quality": 55.0,
+    "min_valuation": 55.0,
+    "min_composite": 65.0,
+    "mom_w": 0,
+    "ma_w": 0,
+    "stop": 0.0
+   },
+   "invested": 1420000,
+   "value": 1261137,
+   "picks": 101,
+   "names": 13,
+   "weeks_with_buys": 51,
+   "sells": 0,
+   "windows": {
+    "full": {
+     "start": "2024-04-01",
+     "end": "2026-12-14",
+     "invested": 1420000,
+     "value": 1261137,
+     "return_pct": -11.2,
+     "xirr": -8.6,
+     "max_dd": -9.9,
+     "bench_return": 6.6
+    },
+    "1y": {
+     "start": "2025-12-15",
+     "end": "2026-12-14",
+     "invested": 530000,
+     "value": 408600,
+     "return_pct": -22.9,
+     "xirr": -42.2,
+     "max_dd": -9.1,
+     "bench_return": 8.5
+    },
+    "2y": {
+     "start": "2024-12-16",
+     "end": "2026-12-14",
+     "invested": 1050000,
+     "value": 911893,
+     "return_pct": -13.2,
+     "xirr": -13.5,
+     "max_dd": -9.9,
+     "bench_return": 9.2
+    }
+   },
+   "book": [
+    {
+     "symbol": "NATCOPHARM",
+     "qty": 279.157,
+     "cost": 236667,
+     "price": 881.65,
+     "value": 246119,
+     "pnl_pct": 4.0,
+     "first_buy": "2025-02-10"
+    },
+    {
+     "symbol": "NATIONALUM",
+     "qty": 762.753,
+     "cost": 156667,
+     "price": 304.05,
+     "value": 231915,
+     "pnl_pct": 48.0,
+     "first_buy": "2025-04-07"
+    },
+    {
+     "symbol": "NMDC",
+     "qty": 3229.121,
+     "cost": 236667,
+     "price": 66.95,
+     "value": 216190,
+     "pnl_pct": -8.7,
+     "first_buy": "2025-04-07"
+    },
+    {
+     "symbol": "JUSTDIAL",
+     "qty": 165.735,
+     "cost": 120000,
+     "price": 679.65,
+     "value": 112642,
+     "pnl_pct": -6.1,
+     "first_buy": "2025-08-11"
+    },
+    {
+     "symbol": "SHARDACROP",
+     "qty": 164.696,
+     "cost": 130000,
+     "price": 644.05,
+     "value": 106072,
+     "pnl_pct": -18.4,
+     "first_buy": "2026-05-18"
+    },
+    {
+     "symbol": "GESHIP",
+     "qty": 55.582,
+     "cost": 80000,
+     "price": 1545.0,
+     "value": 85874,
+     "pnl_pct": 7.3,
+     "first_buy": "2026-04-06"
+    },
+    {
+     "symbol": "RAYMONDLSL",
+     "qty": 123.799,
+     "cost": 246667,
+     "price": 630.1,
+     "value": 78006,
+     "pnl_pct": -68.4,
+     "first_buy": "2024-09-02"
+    },
+    {
+     "symbol": "OSWALPUMPS",
+     "qty": 339.653,
+     "cost": 103333,
+     "price": 213.68,
+     "value": 72577,
+     "pnl_pct": -29.8,
+     "first_buy": "2026-04-06"
+    }
+   ]
+  },
+  {
+   "name": "quality 70 only",
+   "params": {
+    "min_quality": 70.0,
+    "ma_w": 0,
+    "stop": 0.0
+   },
+   "invested": 1420000,
+   "value": 1458509,
+   "picks": 94,
+   "names": 13,
+   "weeks_with_buys": 66,
+   "sells": 0,
+   "windows": {
+    "full": {
+     "start": "2024-04-01",
+     "end": "2026-12-14",
+     "invested": 1420000,
+     "value": 1458509,
+     "return_pct": 2.7,
+     "xirr": 2.0,
+     "max_dd": -11.8,
+     "bench_return": 6.6
+    },
+    "1y": {
+     "start": "2025-12-15",
+     "end": "2026-12-14",
+     "invested": 530000,
+     "value": 543442,
+     "return_pct": 2.5,
+     "xirr": 5.1,
+     "max_dd": -9.6,
+     "bench_return": 8.5
+    },
+    "2y": {
+     "start": "2024-12-16",
+     "end": "2026-12-14",
+     "invested": 1050000,
+     "value": 1084197,
+     "return_pct": 3.3,
+     "xirr": 3.3,
+     "max_dd": -11.8,
+     "bench_return": 9.2
+    }
+   },
+   "book": [
+    {
+     "symbol": "NATIONALUM",
+     "qty": 916.279,
+     "cost": 250000,
+     "price": 304.05,
+     "value": 278595,
+     "pnl_pct": 11.4,
+     "first_buy": "2025-05-26"
+    },
+    {
+     "symbol": "NATCOPHARM",
+     "qty": 271.138,
+     "cost": 276667,
+     "price": 881.65,
+     "value": 239049,
+     "pnl_pct": -13.6,
+     "first_buy": "2024-04-01"
+    },
+    {
+     "symbol": "ENGINERSIN",
+     "qty": 781.237,
+     "cost": 165000,
+     "price": 303.4,
+     "value": 237027,
+     "pnl_pct": 43.7,
+     "first_buy": "2025-04-14"
+    },
+    {
+     "symbol": "GPPL",
+     "qty": 1138.536,
+     "cost": 180000,
+     "price": 162.09,
+     "value": 184545,
+     "pnl_pct": 2.5,
+     "first_buy": "2026-06-08"
+    },
+    {
+     "symbol": "AIIL",
+     "qty": 297.575,
+     "cost": 150000,
+     "price": 516.4,
+     "value": 153668,
+     "pnl_pct": 2.4,
+     "first_buy": "2025-04-14"
+    },
+    {
+     "symbol": "MGL",
+     "qty": 109.9,
+     "cost": 156667,
+     "price": 1119.8,
+     "value": 123066,
+     "pnl_pct": -21.4,
+     "first_buy": "2024-04-01"
+    },
+    {
+     "symbol": "GPIL",
+     "qty": 527.055,
+     "cost": 106667,
+     "price": 209.17,
+     "value": 110244,
+     "pnl_pct": 3.4,
+     "first_buy": "2024-04-01"
+    },
+    {
+     "symbol": "KANSAINER",
+     "qty": 222.745,
+     "cost": 61667,
+     "price": 187.5,
+     "value": 41765,
+     "pnl_pct": -32.3,
+     "first_buy": "2024-04-08"
+    }
+   ]
+  },
+  {
+   "name": "quality 70 + stop",
+   "params": {
+    "min_quality": 70.0,
+    "ma_w": 0,
+    "stop": 0.25
+   },
+   "invested": 1420000,
+   "value": 1521933,
+   "picks": 94,
+   "names": 13,
+   "weeks_with_buys": 66,
+   "sells": 14,
+   "windows": {
+    "full": {
+     "start": "2024-04-01",
+     "end": "2026-12-14",
+     "invested": 1420000,
+     "value": 1521933,
+     "return_pct": 7.2,
+     "xirr": 5.2,
+     "max_dd": -11.5,
+     "bench_return": 6.6
+    },
+    "1y": {
+     "start": "2025-12-15",
+     "end": "2026-12-14",
+     "invested": 530000,
+     "value": 556665,
+     "return_pct": 5.0,
+     "xirr": 10.3,
+     "max_dd": -11.5,
+     "bench_return": 8.5
+    },
+    "2y": {
+     "start": "2024-12-16",
+     "end": "2026-12-14",
+     "invested": 1050000,
+     "value": 1136686,
+     "return_pct": 8.3,
+     "xirr": 8.2,
+     "max_dd": -11.5,
+     "bench_return": 9.2
+    }
+   },
+   "book": [
+    {
+     "symbol": "ENGINERSIN",
+     "qty": 963.719,
+     "cost": 220000,
+     "price": 303.4,
+     "value": 292392,
+     "pnl_pct": 32.9,
+     "first_buy": "2026-02-09"
+    },
+    {
+     "symbol": "GPPL",
+     "qty": 1512.47,
+     "cost": 240000,
+     "price": 162.09,
+     "value": 245156,
+     "pnl_pct": 2.1,
+     "first_buy": "2026-06-08"
+    }
+   ]
+  },
+  {
+   "name": "above 30w average only",
+   "params": {
+    "min_quality": 55.0,
+    "ma_w": 30,
+    "stop": 0.0
+   },
+   "invested": 1420000,
+   "value": 1626636,
+   "picks": 169,
+   "names": 34,
+   "weeks_with_buys": 78,
+   "sells": 0,
+   "windows": {
+    "full": {
+     "start": "2024-04-01",
+     "end": "2026-12-14",
+     "invested": 1420000,
+     "value": 1626636,
+     "return_pct": 14.6,
+     "xirr": 10.3,
+     "max_dd": -11.1,
+     "bench_return": 6.6
+    },
+    "1y": {
+     "start": "2025-12-15",
+     "end": "2026-12-14",
+     "invested": 530000,
+     "value": 530648,
+     "return_pct": 0.1,
+     "xirr": 0.2,
+     "max_dd": -9.9,
+     "bench_return": 8.5
+    },
+    "2y": {
+     "start": "2024-12-16",
+     "end": "2026-12-14",
+     "invested": 1050000,
+     "value": 1245756,
+     "return_pct": 18.6,
+     "xirr": 18.2,
+     "max_dd": -11.1,
+     "bench_return": 9.2
+    }
+   },
+   "book": [
+    {
+     "symbol": "AIIL",
+     "qty": 607.545,
+     "cost": 198333,
+     "price": 516.4,
+     "value": 313736,
+     "pnl_pct": 58.2,
+     "first_buy": "2024-07-29"
+    },
+    {
+     "symbol": "NATIONALUM",
+     "qty": 538.353,
+     "cost": 155000,
+     "price": 304.05,
+     "value": 163686,
+     "pnl_pct": 5.6,
+     "first_buy": "2025-06-23"
+    },
+    {
+     "symbol": "NMDC",
+     "qty": 1987.85,
+     "cost": 144167,
+     "price": 66.95,
+     "value": 133087,
+     "pnl_pct": -7.7,
+     "first_buy": "2024-12-02"
+    },
+    {
+     "symbol": "ENGINERSIN",
+     "qty": 377.512,
+     "cost": 75000,
+     "price": 303.4,
+     "value": 114537,
+     "pnl_pct": 52.7,
+     "first_buy": "2025-04-14"
+    },
+    {
+     "symbol": "GESHIP",
+     "qty": 65.424,
+     "cost": 90833,
+     "price": 1545.0,
+     "value": 101081,
+     "pnl_pct": 11.3,
+     "first_buy": "2024-07-15"
+    },
+    {
+     "symbol": "FORCEMOT",
+     "qty": 3.344,
+     "cost": 30000,
+     "price": 25305.0,
+     "value": 84619,
+     "pnl_pct": 182.1,
+     "first_buy": "2025-04-07"
+    },
+    {
+     "symbol": "IMFA",
+     "qty": 87.197,
+     "cost": 67500,
+     "price": 959.45,
+     "value": 83661,
+     "pnl_pct": 23.9,
+     "first_buy": "2024-07-08"
+    },
+    {
+     "symbol": "WELCORP",
+     "qty": 32.326,
+     "cost": 28333,
+     "price": 2333.3,
+     "value": 75427,
+     "pnl_pct": 166.2,
+     "first_buy": "2025-05-12"
+    }
+   ]
+  },
+  {
+   "name": "uptrend + stop",
+   "params": {
+    "min_quality": 55.0,
+    "ma_w": 30,
+    "stop": 0.25
+   },
+   "invested": 1420000,
+   "value": 1504210,
+   "picks": 169,
+   "names": 34,
+   "weeks_with_buys": 78,
+   "sells": 33,
+   "windows": {
+    "full": {
+     "start": "2024-04-01",
+     "end": "2026-12-14",
+     "invested": 1420000,
+     "value": 1504210,
+     "return_pct": 5.9,
+     "xirr": 4.3,
+     "max_dd": -9.3,
+     "bench_return": 6.6
+    },
+    "1y": {
+     "start": "2025-12-15",
+     "end": "2026-12-14",
+     "invested": 530000,
+     "value": 492489,
+     "return_pct": -7.1,
+     "xirr": -13.9,
+     "max_dd": -9.3,
+     "bench_return": 8.5
+    },
+    "2y": {
+     "start": "2024-12-16",
+     "end": "2026-12-14",
+     "invested": 1050000,
+     "value": 1118913,
+     "return_pct": 6.6,
+     "xirr": 6.5,
+     "max_dd": -9.3,
+     "bench_return": 9.2
+    }
+   },
+   "book": [
+    {
+     "symbol": "WELCORP",
+     "qty": 79.68,
+     "cost": 68868,
+     "price": 2333.3,
+     "value": 185917,
+     "pnl_pct": 170.0,
+     "first_buy": "2025-05-12"
+    },
+    {
+     "symbol": "GESHIP",
+     "qty": 111.519,
+     "cost": 163333,
+     "price": 1545.0,
+     "value": 172297,
+     "pnl_pct": 5.5,
+     "first_buy": "2026-04-06"
+    },
+    {
+     "symbol": "ENGINERSIN",
+     "qty": 472.057,
+     "cost": 110000,
+     "price": 303.4,
+     "value": 143222,
+     "pnl_pct": 30.2,
+     "first_buy": "2026-02-09"
+    },
+    {
+     "symbol": "HEROMOTOCO",
+     "qty": 25.335,
+     "cost": 140000,
+     "price": 5338.0,
+     "value": 135239,
+     "pnl_pct": -3.4,
+     "first_buy": "2026-07-27"
+    },
+    {
+     "symbol": "GPPL",
+     "qty": 576.007,
+     "cost": 93333,
+     "price": 162.09,
+     "value": 93365,
+     "pnl_pct": 0.0,
+     "first_buy": "2026-08-10"
+    },
+    {
+     "symbol": "LUPIN",
+     "qty": 34.686,
+     "cost": 80000,
+     "price": 2285.0,
+     "value": 79258,
+     "pnl_pct": -0.9,
+     "first_buy": "2026-04-06"
+    },
+    {
+     "symbol": "MGL",
+     "qty": 33.324,
+     "cost": 40000,
+     "price": 1119.8,
+     "value": 37316,
+     "pnl_pct": -6.7,
+     "first_buy": "2026-02-23"
+    },
+    {
+     "symbol": "BLS",
+     "qty": 116.964,
+     "cost": 33333,
+     "price": 290.2,
+     "value": 33943,
+     "pnl_pct": 1.8,
+     "first_buy": "2026-08-10"
+    }
+   ]
+  },
+  {
+   "name": "new rule (q70 + trend + stop)",
+   "params": {},
+   "invested": 1420000,
+   "value": 1750675,
+   "picks": 269,
+   "names": 43,
+   "weeks_with_buys": 116,
+   "sells": 105,
+   "windows": {
+    "full": {
+     "start": "2024-04-01",
+     "end": "2026-12-14",
+     "invested": 1420000,
+     "value": 1750675,
+     "return_pct": 23.3,
+     "xirr": 16.2,
+     "max_dd": -4.2,
+     "bench_return": 6.6
+    },
+    "1y": {
+     "start": "2025-12-15",
+     "end": "2026-12-14",
+     "invested": 530000,
+     "value": 727002,
+     "return_pct": 37.2,
+     "xirr": 82.8,
+     "max_dd": -1.4,
+     "bench_return": 8.5
+    },
+    "2y": {
+     "start": "2024-12-16",
+     "end": "2026-12-14",
+     "invested": 1050000,
+     "value": 1353403,
+     "return_pct": 28.9,
+     "xirr": 27.7,
+     "max_dd": -1.9,
+     "bench_return": 9.2
+    }
+   },
+   "book": [
+    {
+     "symbol": "GPPL",
+     "qty": 715.48,
+     "cost": 113333,
+     "price": 162.09,
+     "value": 115972,
+     "pnl_pct": 2.3,
+     "first_buy": "2026-06-08"
+    },
+    {
+     "symbol": "GESHIP",
+     "qty": 48.337,
+     "cost": 73333,
+     "price": 1545.0,
+     "value": 74681,
+     "pnl_pct": 1.8,
+     "first_buy": "2026-09-07"
+    },
+    {
+     "symbol": "HEROMOTOCO",
+     "qty": 11.164,
+     "cost": 60000,
+     "price": 5338.0,
+     "value": 59592,
+     "pnl_pct": -0.7,
+     "first_buy": "2026-10-12"
+    },
+    {
+     "symbol": "ENGINERSIN",
+     "qty": 165.776,
+     "cost": 40000,
+     "price": 303.4,
+     "value": 50296,
+     "pnl_pct": 25.7,
+     "first_buy": "2026-10-19"
+    },
+    {
+     "symbol": "BLS",
+     "qty": 168.798,
+     "cost": 40000,
+     "price": 290.2,
+     "value": 48985,
+     "pnl_pct": 22.5,
+     "first_buy": "2026-12-07"
+    },
+    {
+     "symbol": "BALUFORGE",
+     "qty": 90.406,
+     "cost": 40000,
+     "price": 509.15,
+     "value": 46030,
+     "pnl_pct": 15.1,
+     "first_buy": "2026-10-26"
+    },
+    {
+     "symbol": "LUPIN",
+     "qty": 17.505,
+     "cost": 40000,
+     "price": 2285.0,
+     "value": 40000,
+     "pnl_pct": 0.0,
+     "first_buy": "2026-12-14"
+    },
+    {
+     "symbol": "ZENSARTECH",
+     "qty": 45.988,
+     "cost": 20000,
+     "price": 561.9,
+     "value": 25840,
+     "pnl_pct": 29.2,
+     "first_buy": "2026-09-21"
+    }
+   ]
+  },
+  {
+   "name": "new rule, no stop",
+   "params": {
+    "stop": 0.0
+   },
+   "invested": 1420000,
+   "value": 1585766,
+   "picks": 269,
+   "names": 43,
+   "weeks_with_buys": 116,
+   "sells": 0,
+   "windows": {
+    "full": {
+     "start": "2024-04-01",
+     "end": "2026-12-14",
+     "invested": 1420000,
+     "value": 1585766,
+     "return_pct": 11.7,
+     "xirr": 8.4,
+     "max_dd": -11.1,
+     "bench_return": 6.6
+    },
+    "1y": {
+     "start": "2025-12-15",
+     "end": "2026-12-14",
+     "invested": 530000,
+     "value": 629407,
+     "return_pct": 18.8,
+     "xirr": 39.8,
+     "max_dd": -8.3,
+     "bench_return": 8.5
+    },
+    "2y": {
+     "start": "2024-12-16",
+     "end": "2026-12-14",
+     "invested": 1050000,
+     "value": 1198119,
+     "return_pct": 14.1,
+     "xirr": 13.8,
+     "max_dd": -11.1,
+     "bench_return": 9.2
+    }
+   },
+   "book": [
+    {
+     "symbol": "AIIL",
+     "qty": 309.137,
+     "cost": 103333,
+     "price": 516.4,
+     "value": 159638,
+     "pnl_pct": 54.5,
+     "first_buy": "2024-04-22"
+    },
+    {
+     "symbol": "NMDC",
+     "qty": 2250.936,
+     "cost": 164167,
+     "price": 66.95,
+     "value": 150700,
+     "pnl_pct": -8.2,
+     "first_buy": "2024-04-15"
+    },
+    {
+     "symbol": "WELCORP",
+     "qty": 54.298,
+     "cost": 45833,
+     "price": 2333.3,
+     "value": 126694,
+     "pnl_pct": 176.4,
+     "first_buy": "2025-04-07"
+    },
+    {
+     "symbol": "NATIONALUM",
+     "qty": 332.667,
+     "cost": 95000,
+     "price": 304.05,
+     "value": 101147,
+     "pnl_pct": 6.5,
+     "first_buy": "2024-08-05"
+    },
+    {
+     "symbol": "NATCOPHARM",
+     "qty": 109.78,
+     "cost": 110833,
+     "price": 881.65,
+     "value": 96787,
+     "pnl_pct": -12.7,
+     "first_buy": "2024-04-01"
+    },
+    {
+     "symbol": "GESHIP",
+     "qty": 47.878,
+     "cost": 65000,
+     "price": 1545.0,
+     "value": 73972,
+     "pnl_pct": 13.8,
+     "first_buy": "2024-04-22"
+    },
+    {
+     "symbol": "ENGINERSIN",
+     "qty": 217.965,
+     "cost": 47500,
+     "price": 303.4,
+     "value": 66131,
+     "pnl_pct": 39.2,
+     "first_buy": "2025-04-14"
+    },
+    {
+     "symbol": "HEROMOTOCO",
+     "qty": 11.3,
+     "cost": 60000,
+     "price": 5338.0,
+     "value": 60319,
+     "pnl_pct": 0.5,
+     "first_buy": "2026-07-20"
+    }
+   ]
+  },
+  {
+   "name": "new rule, 8 slots",
+   "params": {
+    "slots": 8
+   },
+   "invested": 1420000,
+   "value": 1796525,
+   "picks": 283,
+   "names": 46,
+   "weeks_with_buys": 116,
+   "sells": 112,
+   "windows": {
+    "full": {
+     "start": "2024-04-01",
+     "end": "2026-12-14",
+     "invested": 1420000,
+     "value": 1796525,
+     "return_pct": 26.5,
+     "xirr": 18.3,
+     "max_dd": -5.8,
+     "bench_return": 6.6
+    },
+    "1y": {
+     "start": "2025-12-15",
+     "end": "2026-12-14",
+     "invested": 530000,
+     "value": 749299,
+     "return_pct": 41.4,
+     "xirr": 93.0,
+     "max_dd": -1.6,
+     "bench_return": 8.5
+    },
+    "2y": {
+     "start": "2024-12-16",
+     "end": "2026-12-14",
+     "invested": 1050000,
+     "value": 1390865,
+     "return_pct": 32.5,
+     "xirr": 31.0,
+     "max_dd": -1.8,
+     "bench_return": 9.2
+    }
+   },
+   "book": [
+    {
+     "symbol": "GPPL",
+     "qty": 715.48,
+     "cost": 113333,
+     "price": 162.09,
+     "value": 115972,
+     "pnl_pct": 2.3,
+     "first_buy": "2026-06-08"
+    },
+    {
+     "symbol": "GESHIP",
+     "qty": 48.337,
+     "cost": 73333,
+     "price": 1545.0,
+     "value": 74681,
+     "pnl_pct": 1.8,
+     "first_buy": "2026-09-07"
+    },
+    {
+     "symbol": "HEROMOTOCO",
+     "qty": 11.164,
+     "cost": 60000,
+     "price": 5338.0,
+     "value": 59592,
+     "pnl_pct": -0.7,
+     "first_buy": "2026-10-12"
+    },
+    {
+     "symbol": "ENGINERSIN",
+     "qty": 165.776,
+     "cost": 40000,
+     "price": 303.4,
+     "value": 50296,
+     "pnl_pct": 25.7,
+     "first_buy": "2026-10-19"
+    },
+    {
+     "symbol": "BLS",
+     "qty": 168.798,
+     "cost": 40000,
+     "price": 290.2,
+     "value": 48985,
+     "pnl_pct": 22.5,
+     "first_buy": "2026-12-07"
+    },
+    {
+     "symbol": "BALUFORGE",
+     "qty": 90.406,
+     "cost": 40000,
+     "price": 509.15,
+     "value": 46030,
+     "pnl_pct": 15.1,
+     "first_buy": "2026-10-26"
+    },
+    {
+     "symbol": "LUPIN",
+     "qty": 17.505,
+     "cost": 40000,
+     "price": 2285.0,
+     "value": 40000,
+     "pnl_pct": 0.0,
+     "first_buy": "2026-12-14"
+    },
+    {
+     "symbol": "ZENSARTECH",
+     "qty": 45.988,
+     "cost": 20000,
+     "price": 561.9,
+     "value": 25840,
+     "pnl_pct": 29.2,
+     "first_buy": "2026-09-21"
+    }
+   ]
+  },
+  {
+   "name": "new rule + index regime",
+   "params": {
+    "regime_w": 40
+   },
+   "invested": 1420000,
+   "value": 1551336,
+   "picks": 197,
+   "names": 42,
+   "weeks_with_buys": 72,
+   "sells": 87,
+   "windows": {
+    "full": {
+     "start": "2024-04-01",
+     "end": "2026-12-14",
+     "invested": 1420000,
+     "value": 1551336,
+     "return_pct": 9.2,
+     "xirr": 6.7,
+     "max_dd": -3.8,
+     "bench_return": 6.6
+    },
+    "1y": {
+     "start": "2025-12-15",
+     "end": "2026-12-14",
+     "invested": 530000,
+     "value": 602447,
+     "return_pct": 13.7,
+     "xirr": 28.6,
+     "max_dd": -1.4,
+     "bench_return": 8.5
+    },
+    "2y": {
+     "start": "2024-12-16",
+     "end": "2026-12-14",
+     "invested": 1050000,
+     "value": 1154710,
+     "return_pct": 10.0,
+     "xirr": 9.8,
+     "max_dd": -1.4,
+     "bench_return": 9.2
+    }
+   },
+   "book": [
+    {
+     "symbol": "GPPL",
+     "qty": 397.063,
+     "cost": 63333,
+     "price": 162.09,
+     "value": 64360,
+     "pnl_pct": 1.6,
+     "first_buy": "2026-06-15"
+    },
+    {
+     "symbol": "BLS",
+     "qty": 168.798,
+     "cost": 40000,
+     "price": 290.2,
+     "value": 48985,
+     "pnl_pct": 22.5,
+     "first_buy": "2026-12-07"
+    },
+    {
+     "symbol": "LUPIN",
+     "qty": 17.505,
+     "cost": 40000,
+     "price": 2285.0,
+     "value": 40000,
+     "pnl_pct": 0.0,
+     "first_buy": "2026-12-14"
+    },
+    {
+     "symbol": "GESHIP",
+     "qty": 25.63,
+     "cost": 40000,
+     "price": 1545.0,
+     "value": 39598,
+     "pnl_pct": -1.0,
+     "first_buy": "2026-11-02"
+    },
+    {
+     "symbol": "HEROMOTOCO",
+     "qty": 3.508,
+     "cost": 20000,
+     "price": 5338.0,
+     "value": 18727,
+     "pnl_pct": -6.4,
+     "first_buy": "2026-11-23"
+    },
+    {
+     "symbol": "ASHOKA",
+     "qty": 176.243,
+     "cost": 20000,
+     "price": 106.02,
+     "value": 18685,
+     "pnl_pct": -6.6,
+     "first_buy": "2026-11-23"
+    }
+   ]
+  },
+  {
+   "name": "new rule + growth 60",
+   "params": {
+    "min_growth": 60.0
+   },
+   "invested": 1420000,
+   "value": 1771904,
+   "picks": 176,
+   "names": 34,
+   "weeks_with_buys": 91,
+   "sells": 67,
+   "windows": {
+    "full": {
+     "start": "2024-04-01",
+     "end": "2026-12-14",
+     "invested": 1420000,
+     "value": 1771904,
+     "return_pct": 24.8,
+     "xirr": 17.1,
+     "max_dd": -3.0,
+     "bench_return": 6.6
+    },
+    "1y": {
+     "start": "2025-12-15",
+     "end": "2026-12-14",
+     "invested": 530000,
+     "value": 760659,
+     "return_pct": 43.5,
+     "xirr": 98.3,
+     "max_dd": -3.0,
+     "bench_return": 8.5
+    },
+    "2y": {
+     "start": "2024-12-16",
+     "end": "2026-12-14",
+     "invested": 1050000,
+     "value": 1385597,
+     "return_pct": 32.0,
+     "xirr": 30.5,
+     "max_dd": -3.0,
+     "bench_return": 9.2
+    }
+   },
+   "book": [
+    {
+     "symbol": "GPPL",
+     "qty": 692.757,
+     "cost": 110000,
+     "price": 162.09,
+     "value": 112289,
+     "pnl_pct": 2.1,
+     "first_buy": "2026-06-08"
+    },
+    {
+     "symbol": "HEROMOTOCO",
+     "qty": 14.672,
+     "cost": 80000,
+     "price": 5338.0,
+     "value": 78318,
+     "pnl_pct": -2.1,
+     "first_buy": "2026-10-12"
+    },
+    {
+     "symbol": "GESHIP",
+     "qty": 48.337,
+     "cost": 73333,
+     "price": 1545.0,
+     "value": 74681,
+     "pnl_pct": 1.8,
+     "first_buy": "2026-09-07"
+    },
+    {
+     "symbol": "ENGINERSIN",
+     "qty": 165.776,
+     "cost": 40000,
+     "price": 303.4,
+     "value": 50296,
+     "pnl_pct": 25.7,
+     "first_buy": "2026-10-19"
+    },
+    {
+     "symbol": "BLS",
+     "qty": 168.798,
+     "cost": 40000,
+     "price": 290.2,
+     "value": 48985,
+     "pnl_pct": 22.5,
+     "first_buy": "2026-12-07"
+    },
+    {
+     "symbol": "BALUFORGE",
+     "qty": 90.406,
+     "cost": 40000,
+     "price": 509.15,
+     "value": 46030,
+     "pnl_pct": 15.1,
+     "first_buy": "2026-10-26"
+    },
+    {
+     "symbol": "LUPIN",
+     "qty": 17.505,
+     "cost": 40000,
+     "price": 2285.0,
+     "value": 40000,
+     "pnl_pct": 0.0,
+     "first_buy": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "name": "new rule, 15% stop",
+   "params": {
+    "stop": 0.15
+   },
+   "invested": 1420000,
+   "value": 1584346,
+   "picks": 269,
+   "names": 43,
+   "weeks_with_buys": 116,
+   "sells": 77,
+   "windows": {
+    "full": {
+     "start": "2024-04-01",
+     "end": "2026-12-14",
+     "invested": 1420000,
+     "value": 1584346,
+     "return_pct": 11.6,
+     "xirr": 8.3,
+     "max_dd": -5.0,
+     "bench_return": 6.6
+    },
+    "1y": {
+     "start": "2025-12-15",
+     "end": "2026-12-14",
+     "invested": 530000,
+     "value": 605896,
+     "return_pct": 14.3,
+     "xirr": 30.0,
+     "max_dd": -5.0,
+     "bench_return": 8.5
+    },
+    "2y": {
+     "start": "2024-12-16",
+     "end": "2026-12-14",
+     "invested": 1050000,
+     "value": 1202077,
+     "return_pct": 14.5,
+     "xirr": 14.2,
+     "max_dd": -5.0,
+     "bench_return": 9.2
+    }
+   },
+   "book": [
+    {
+     "symbol": "GPPL",
+     "qty": 715.48,
+     "cost": 113333,
+     "price": 162.09,
+     "value": 115972,
+     "pnl_pct": 2.3,
+     "first_buy": "2026-06-08"
+    },
+    {
+     "symbol": "GESHIP",
+     "qty": 55.425,
+     "cost": 83333,
+     "price": 1545.0,
+     "value": 85632,
+     "pnl_pct": 2.8,
+     "first_buy": "2026-06-29"
+    },
+    {
+     "symbol": "GRWRHITECH",
+     "qty": 11.836,
+     "cost": 40000,
+     "price": 7059.0,
+     "value": 83552,
+     "pnl_pct": 108.9,
+     "first_buy": "2026-03-23"
+    },
+    {
+     "symbol": "HEROMOTOCO",
+     "qty": 11.164,
+     "cost": 60000,
+     "price": 5338.0,
+     "value": 59592,
+     "pnl_pct": -0.7,
+     "first_buy": "2026-10-12"
+    },
+    {
+     "symbol": "ENGINERSIN",
+     "qty": 165.776,
+     "cost": 40000,
+     "price": 303.4,
+     "value": 50296,
+     "pnl_pct": 25.7,
+     "first_buy": "2026-10-19"
+    },
+    {
+     "symbol": "BLS",
+     "qty": 168.798,
+     "cost": 40000,
+     "price": 290.2,
+     "value": 48985,
+     "pnl_pct": 22.5,
+     "first_buy": "2026-12-07"
+    },
+    {
+     "symbol": "BALUFORGE",
+     "qty": 90.406,
+     "cost": 40000,
+     "price": 509.15,
+     "value": 46030,
+     "pnl_pct": 15.1,
+     "first_buy": "2026-10-26"
+    },
+    {
+     "symbol": "LUPIN",
+     "qty": 17.505,
+     "cost": 40000,
+     "price": 2285.0,
+     "value": 40000,
+     "pnl_pct": 0.0,
+     "first_buy": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "name": "new rule, 35% stop",
+   "params": {
+    "stop": 0.35
+   },
+   "invested": 1420000,
+   "value": 1639358,
+   "picks": 269,
+   "names": 43,
+   "weeks_with_buys": 116,
+   "sells": 27,
+   "windows": {
+    "full": {
+     "start": "2024-04-01",
+     "end": "2026-12-14",
+     "invested": 1420000,
+     "value": 1639358,
+     "return_pct": 15.4,
+     "xirr": 10.9,
+     "max_dd": -9.5,
+     "bench_return": 6.6
+    },
+    "1y": {
+     "start": "2025-12-15",
+     "end": "2026-12-14",
+     "invested": 530000,
+     "value": 639841,
+     "return_pct": 20.7,
+     "xirr": 44.3,
+     "max_dd": -8.8,
+     "bench_return": 8.5
+    },
+    "2y": {
+     "start": "2024-12-16",
+     "end": "2026-12-14",
+     "invested": 1050000,
+     "value": 1252804,
+     "return_pct": 19.3,
+     "xirr": 18.8,
+     "max_dd": -9.5,
+     "bench_return": 9.2
+    }
+   },
+   "book": [
+    {
+     "symbol": "NMDC",
+     "qty": 2985.137,
+     "cost": 217291,
+     "price": 66.95,
+     "value": 199855,
+     "pnl_pct": -8.0,
+     "first_buy": "2024-04-15"
+    },
+    {
+     "symbol": "WELCORP",
+     "qty": 67.597,
+     "cost": 55833,
+     "price": 2333.3,
+     "value": 157725,
+     "pnl_pct": 182.5,
+     "first_buy": "2025-04-07"
+    },
+    {
+     "symbol": "ENGINERSIN",
+     "qty": 474.543,
+     "cost": 103612,
+     "price": 303.4,
+     "value": 143976,
+     "pnl_pct": 39.0,
+     "first_buy": "2025-04-14"
+    },
+    {
+     "symbol": "NATIONALUM",
+     "qty": 463.741,
+     "cost": 149644,
+     "price": 304.05,
+     "value": 141000,
+     "pnl_pct": -5.8,
+     "first_buy": "2025-05-26"
+    },
+    {
+     "symbol": "NATCOPHARM",
+     "qty": 142.717,
+     "cost": 128370,
+     "price": 881.65,
+     "value": 125826,
+     "pnl_pct": -2.0,
+     "first_buy": "2025-05-19"
+    },
+    {
+     "symbol": "FORCEMOT",
+     "qty": 4.284,
+     "cost": 39082,
+     "price": 25305.0,
+     "value": 108401,
+     "pnl_pct": 177.4,
+     "first_buy": "2025-04-07"
+    },
+    {
+     "symbol": "HEROMOTOCO",
+     "qty": 17.853,
+     "cost": 95000,
+     "price": 5338.0,
+     "value": 95299,
+     "pnl_pct": 0.3,
+     "first_buy": "2026-07-20"
+    },
+    {
+     "symbol": "GRWRHITECH",
+     "qty": 11.994,
+     "cost": 39976,
+     "price": 7059.0,
+     "value": 84663,
+     "pnl_pct": 111.8,
+     "first_buy": "2025-07-28"
+    }
+   ]
+  },
+  {
+   "name": "quality 75 + trend",
+   "params": {
+    "min_quality": 75.0,
+    "ma_w": 30,
+    "stop": 0.25
+   },
+   "invested": 1420000,
+   "value": 1420000,
+   "picks": 0,
+   "names": 0,
+   "weeks_with_buys": 0,
+   "sells": 0,
+   "windows": {
+    "full": {
+     "start": "2024-04-01",
+     "end": "2026-12-14",
+     "invested": 1420000,
+     "value": 1420000,
+     "return_pct": 0.0,
+     "xirr": -0.0,
+     "max_dd": 0.0,
+     "bench_return": 6.6
+    },
+    "1y": {
+     "start": "2025-12-15",
+     "end": "2026-12-14",
+     "invested": 530000,
+     "value": 530000,
+     "return_pct": 0.0,
+     "xirr": 0.0,
+     "max_dd": 0.0,
+     "bench_return": 8.5
+    },
+    "2y": {
+     "start": "2024-12-16",
+     "end": "2026-12-14",
+     "invested": 1050000,
+     "value": 1050000,
+     "return_pct": 0.0,
+     "xirr": -0.0,
+     "max_dd": 0.0,
+     "bench_return": 9.2
+    }
+   },
+   "book": []
+  }
+ ]
+}

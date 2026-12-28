@@ -1,0 +1,262 @@
+{
+  "SANDUMA": {
+    "last_alert": "2026-11-28",
+    "last_composite": 87.7
+  },
+  "TANLA": {
+    "last_alert": "2026-11-28",
+    "last_composite": 87.6
+  },
+  "CRAMC": {
+    "last_alert": "2026-11-28",
+    "last_composite": 84.6
+  },
+  "WEBELSOLAR": {
+    "last_alert": "2026-11-28",
+    "last_composite": 84.4
+  },
+  "BSOFT": {
+    "last_alert": "2026-11-28",
+    "last_composite": 84.3
+  },
+  "GESHIP": {
+    "last_alert": "2026-11-28",
+    "last_composite": 83.4
+  },
+  "BLS": {
+    "last_alert": "2026-11-28",
+    "last_composite": 83.2
+  },
+  "MSTCLTD": {
+    "last_alert": "2026-11-28",
+    "last_composite": 82.3
+  },
+  "BAJAJCON": {
+    "last_alert": "2026-11-28",
+    "last_composite": 81.1
+  },
+  "PFIZER": {
+    "last_alert": "2026-11-28",
+    "last_composite": 80.6
+  },
+  "SCI": {
+    "last_alert": "2026-11-28",
+    "last_composite": 80.6
+  },
+  "GPPL": {
+    "last_alert": "2026-11-28",
+    "last_composite": 79.5
+  },
+  "IEX": {
+    "last_alert": "2026-11-28",
+    "last_composite": 79.4
+  },
+  "ECLERX": {
+    "last_alert": "2026-11-28",
+    "last_composite": 79.1
+  },
+  "KRBL": {
+    "last_alert": "2026-11-28",
+    "last_composite": 78.9
+  },
+  "TRANSRAILL": {
+    "last_alert": "2026-11-28",
+    "last_composite": 78.1
+  },
+  "INDIAMART": {
+    "last_alert": "2026-11-28",
+    "last_composite": 77.9
+  },
+  "JSLL": {
+    "last_alert": "2026-11-28",
+    "last_composite": 77.6
+  },
+  "IMFA": {
+    "last_alert": "2026-11-28",
+    "last_composite": 77.6
+  },
+  "CHENNPETRO": {
+    "last_alert": "2026-11-28",
+    "last_composite": 77.5
+  },
+  "MASTEK": {
+    "last_alert": "2026-11-28",
+    "last_composite": 77.5
+  },
+  "TENNIND": {
+    "last_alert": "2026-11-28",
+    "last_composite": 77.3
+  },
+  "GRINDWELL": {
+    "last_alert": "2026-11-28",
+    "last_composite": 77.1
+  },
+  "SHARDACROP": {
+    "last_alert": "2026-11-28",
+    "last_composite": 77.1
+  },
+  "GOKULAGRO": {
+    "last_alert": "2026-11-28",
+    "last_composite": 75.4
+  },
+  "EMMVEE": {
+    "last_alert": "2026-11-28",
+    "last_composite": 75.1
+  },
+  "TATAELXSI": {
+    "last_alert": "2026-11-28",
+    "last_composite": 74.3
+  },
+  "ROUTE": {
+    "last_alert": "2026-11-28",
+    "last_composite": 73.2
+  },
+  "ADVENZYMES": {
+    "last_alert": "2026-11-28",
+    "last_composite": 72.4
+  },
+  "CAPLIPOINT": {
+    "last_alert": "2026-11-28",
+    "last_composite": 72.3
+  },
+  "BORORENEW": {
+    "last_alert": "2026-11-28",
+    "last_composite": 72.1
+  },
+  "GOLDIAM": {
+    "last_alert": "2026-11-28",
+    "last_composite": 71.8
+  },
+  "MRPL": {
+    "last_alert": "2026-11-28",
+    "last_composite": 71.5
+  },
+  "RITES": {
+    "last_alert": "2026-11-28",
+    "last_composite": 71.1
+  },
+  "MAPMYINDIA": {
+    "last_alert": "2026-11-28",
+    "last_composite": 70.7
+  },
+  "ZENSARTECH": {
+    "last_alert": "2026-11-28",
+    "last_composite": 70.7
+  },
+  "HAPPYFORGE": {
+    "last_alert": "2026-11-28",
+    "last_composite": 70.4
+  },
+  "JUSTDIAL": {
+    "last_alert": "2026-11-28",
+    "last_composite": 70.3
+  },
+  "RAILTEL": {
+    "last_alert": "2026-11-28",
+    "last_composite": 70.0
+  },
+  "CMSINFO": {
+    "last_alert": "2026-11-28",
+    "last_composite": 68.8
+  },
+  "ATLANTAELE": {
+    "last_alert": "2026-11-28",
+    "last_composite": 68.1
+  },
+  "MANYAVAR": {
+    "last_alert": "2026-11-28",
+    "last_composite": 68.0
+  },
+  "VAIBHAVGBL": {
+    "last_alert": "2026-11-28",
+    "last_composite": 67.2
+  },
+  "ZFCVINDIA": {
+    "last_alert": "2026-11-28",
+    "last_composite": 66.7
+  },
+  "STLTECH": {
+    "last_alert": "2026-11-28",
+    "last_composite": 65.8
+  },
+  "LATENTVIEW": {
+    "last_alert": "2026-11-28",
+    "last_composite": 65.3
+  },
+  "SHILCTECH": {
+    "last_alert": "2026-11-28",
+    "last_composite": 64.7
+  },
+  "CLEAN": {
+    "last_alert": "2026-11-28",
+    "last_composite": 64.4
+  },
+  "CONCORDBIO": {
+    "last_alert": "2026-11-28",
+    "last_composite": 63.7
+  },
+  "INDIGOPNTS": {
+    "last_alert": "2026-11-28",
+    "last_composite": 63.4
+  },
+  "ATUL": {
+    "last_alert": "2026-11-28",
+    "last_composite": 63.3
+  },
+  "KIRLPNU": {
+    "last_alert": "2026-11-28",
+    "last_composite": 62.9
+  },
+  "NETWEB": {
+    "last_alert": "2026-11-28",
+    "last_composite": 62.4
+  },
+  "HSCL": {
+    "last_alert": "2026-11-28",
+    "last_composite": 60.4
+  },
+  "UTIAMC": {
+    "last_alert": "2026-11-28",
+    "last_composite": 60.4
+  },
+  "BLACKBUCK": {
+    "last_alert": "2026-11-28",
+    "last_composite": 60.3
+  },
+  "SUMICHEM": {
+    "last_alert": "2026-11-28",
+    "last_composite": 60.0
+  },
+  "CELLO": {
+    "last_alert": "2026-11-28",
+    "last_composite": 58.9
+  },
+  "OLECTRA": {
+    "last_alert": "2026-11-28",
+    "last_composite": 57.6
+  },
+  "JYOTHYLAB": {
+    "last_alert": "2026-11-28",
+    "last_composite": 57.1
+  },
+  "KPITTECH": {
+    "last_alert": "2026-11-28",
+    "last_composite": 56.5
+  },
+  "SMLMAH": {
+    "last_alert": "2026-11-28",
+    "last_composite": 55.9
+  },
+  "SUPRIYA": {
+    "last_alert": "2026-11-28",
+    "last_composite": 54.3
+  },
+  "HONAUT": {
+    "last_alert": "2026-11-28",
+    "last_composite": 54.1
+  },
+  "GRSE": {
+    "last_alert": "2026-11-28",
+    "last_composite": 53.3
+  }
+}

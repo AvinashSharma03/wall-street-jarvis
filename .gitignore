@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+run.log
+site/
+.freebuff/
+
+# Cache is not tracked, except the daily price cache and news cache that the
+# GitHub Actions run needs between runs.
+cache/*
+!cache/prices_daily.json
+!cache/news_*.json

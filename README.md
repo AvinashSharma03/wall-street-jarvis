@@ -1,0 +1,500 @@
+# Buffett-Style Indian Small/Micro-Cap Finder
+
+A weekly, automated screener that scores **every** NSE small-cap and micro-cap
+(Nifty Smallcap 250 + Nifty Microcap 250 = ~500 companies) against Warren
+Buffett's decision parameters, and **notifies you when a quality business is
+trading at an interesting valuation**.
+
+Research tool only — **not investment advice**. Verify with a SEBI-registered
+adviser before acting.
+
+---
+
+## What it does each week
+
+1. **Universe** — loads NSE Smallcap 250 + Microcap 250 + Midcap 150 constituent
+   CSVs (`data/nifty_smallcap250.csv`, `data/nifty_microcap250.csv`,
+   `data/nifty_midcap150.csv`). Add your own symbols to
+   `data/extra_universe.csv`, one per line: `SYMBOL` or
+   `SYMBOL,Company Name,Industry` (for example `RIR,RIR Power Electronics Limited,Electrical Equipment`).
+   Both exchanges are used: NSE (`.NS`) is the first source. When NSE history
+   is missing or too short for the price window, the framework also reads BSE
+   (`.BO`) and merges the dates; NSE wins on shared dates. This applies to
+   daily prices, fundamentals snapshots, deep statements, technical history,
+   monthly returns and portfolio prices.
+2. **Stage 1 (fast)** — pulls one fundamentals snapshot per ticker (market cap,
+   ROE, ROA, debt/equity, operating margin, revenue/earnings growth, P/E, P/B,
+   FCF, 52-week range) via Yahoo Finance, cached per day.
+3. **Buffett scoring** — builds four sub-scores in the spirit of Buffett's
+   tenets (quality 50%, valuation 30%, growth 20%, plus a multi-year
+   durability bonus):
+   - **Quality**: high ROE (>15%), high operating margin, low debt (D/E <0.5),
+     positive free cash flow, liquidity.
+   - **Growth**: revenue and earnings trend.
+   - **Valuation**: low P/E, low P/B, high free-cash-flow yield (margin of safety).
+   - **Durability** (deep stage): multi-year ROCE, ROE floor, margin stability,
+     FCF-positive years, revenue CAGR — the "consistency" Buffett demands.
+4. **Stage 2 (deep)** — for the top ~60 names, pulls annual statements to
+   compute ROCE, ROE history, margin strength and FCF history.
+5. **Alerts** — flags a name when it is **both** high quality **and** cheap
+   (quality ≥ 55, valuation ≥ 55, composite ≥ 70), or a high-quality name
+   ≥ 25% below its 52-week high, or a *wonderful business at a fair price*
+   (quality ≥ 75, owner score ≥ 60, valuation ≥ 40). A 21-day cooldown prevents
+   weekly spam, and a **punch card** caps each run at the 12 highest-conviction
+   names, tagged **tier A / B / C**.
+6. **Outputs** — ranked CSV + HTML report in `reports/YYYY-MM-DD/`, a
+   **weekly web dashboard** in `site/index.html`, and optional email / Telegram
+   notifications (which now include each alert's latest headline).
+
+## Management-credibility layer (promise vs delivery)
+
+Before a name can ever be alerted, it must pass a **credibility** check that
+back-traces management's record against reality:
+
+- **Promise vs delivery** — did reported EPS meet/beat expectations over recent
+  quarters (beat rate, average surprise, worst miss)?
+- **Accounting honesty** — cumulative CFO ÷ net income (do profits turn into
+  cash?), accruals ratio, receivables growing faster than sales (aggressive
+  revenue recognition), share-count dilution, debt rising faster than revenue,
+  and operating-margin volatility.
+
+The result is a 0–100 **credibility score** plus a list of **red flags**. It is
+blended into the final score (20% weight) and acts as a **hard gate**: any name
+below `ALERT_MIN_CREDIBILITY` (default 50) is never alerted, however cheap it
+looks. This is Buffett's *candour* and *rational-management* tenet made
+mechanical. (It cannot read a chairman's letter — it uses estimate surprises and
+financial statements as the objective proxy.)
+
+## Governance enrichment (screener.in)
+
+After the deep/credibility stage, the shortlist is enriched from **screener.in**:
+
+- **Promoter holding %** — owners should have real skin in the game.
+- **Pledged %** — a pledge signals financial stress or low confidence; only
+  applied when screener actually reports it (it shows pledged only if > 0).
+
+A 0–100 `governance` score is computed and blended into the final score
+(`GOV_WEIGHT`, default 10%). It also acts as a **gate**: names below
+`MIN_PROMOTER_HOLDING` (default 20%) or above `PLEDGE_MAX` (default 5%) are not
+alerted (when the data is known; unknown is not penalised). Toggle with
+`ENABLE_GOVERNANCE` in `config.py`. Results are cached per day in
+`cache/governance_YYYY-MM-DD.json`.
+
+## Owner-operating layer (the one-dollar test and friends)
+
+Ratios tell you what a business *is*; this layer asks what management *does*
+with the cash it keeps. It is the mechanical version of the rule Buffett has
+repeated since the 1984 letter: **every rupee retained must earn its keep.**
+
+- **One-dollar retained test** — rupees of net income added per 100 rupees
+  retained over up to 5 years (`(NI now − NI then) ÷ Σ(NI − dividends)`).
+  Under 6% means the company is keeping cash and shrinking the return on it.
+- **Incremental ROCE** — return earned on capital *added*, not on the inherited
+  base. A 40% ROCE that falls every year it reinvests is a melting moat.
+- **Capital intensity** — capex as a % of operating cash flow. Asset-light
+  compounders do not need repeated cash calls to grow.
+- **Consistency** — years with ROE ≥ 15% **and** positive operating cash flow.
+- **Dilution / buybacks** — change in share count. Buffett judges per-share
+  value, not corporate size.
+- **Opportunity cost** — owner-earnings (FCF) yield against the Indian 10-year
+  G-sec (`RISK_FREE_RATE`, default 6.5%). This is his later-years habit of
+  asking what the alternative pays before calling something cheap.
+
+Output: a 0–100 **owner score** plus **owner flags**. It carries the `owner`
+weight in the era profile (15% in `modern`) and is a **hard gate**: below
+`ALERT_MIN_OWNER` (default 45) a name is never alerted — capital destruction is
+not a valuation opportunity.
+
+## Buffett's lens changes with time
+
+His criteria are stable; his *weights* are not. `BUFFETT_ERA` (or `--era`) picks
+which lens the composite uses, and every report shows the same company under
+the early and middle lens side by side (`Graham lens`, `Franchise lens`):
+
+| Era | Years | What he optimised | quality / growth / valuation / durability / owner |
+|---|---|---|---|
+| `graham` | 1957–1971 | statistical cheapness, asset backing, workouts | 0.25 / 0.08 / 0.47 / 0.12 / 0.08 |
+| `franchise` | 1972–1999 | paying up for a moat and pricing power | 0.45 / 0.18 / 0.15 / 0.12 / 0.10 |
+| `modern` (default) | 2000–2026 | wonderful business at a fair price, vs the risk-free alternative | 0.36 / 0.14 / 0.22 / 0.13 / 0.15 |
+
+A name that scores well under `graham` but badly under `franchise` is a cheap
+business, not a compounding one; the reverse is a great business you are paying
+for. Seeing both is more honest than one blended number.
+
+## Setup (one time)
+
+```bash
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+copy .env.example .env      # then edit .env with your email/telegram details
+```
+
+Get the index lists (already included, but to refresh):
+
+```bash
+curl -L -A "Mozilla/5.0" -o data/nifty_smallcap250.csv https://nsearchives.nseindia.com/content/indices/ind_niftysmallcap250list.csv
+curl -L -A "Mozilla/5.0" -o data/nifty_microcap250.csv https://nsearchives.nseindia.com/content/indices/ind_niftymicrocap250_list.csv
+```
+
+## Run
+
+```bash
+.venv\Scripts\python -m src.main                 # full weekly run
+.venv\Scripts\python -m src.main --limit 20      # quick test on 20 names
+.venv\Scripts\python -m src.main --no-deep       # skip multi-year stage
+.venv\Scripts\python -m src.main --dry-run       # no notifications
+.venv\Scripts\python -m src.main --refresh       # ignore today's cache
+.venv\Scripts\python -m src.main --era graham    # score with his 1960s lens
+.venv\Scripts\python -m src.main --era franchise # ...or his 1980s-90s lens
+```
+
+A full 500-name run takes roughly 8–15 minutes (rate-limited), less on a
+same-day re-run thanks to caching.
+
+## Weekly web dashboard (`site/index.html`)
+
+The page has three things a reader needs:
+
+1. **Latest rankings**, one table per index — Nifty Midcap 150, Smallcap 250 and
+   Microcap 250 — ranked by Buffett score inside that group, with the rank number.
+   Tabs switch between the groups; every column sorts.
+2. **A per-company breakdown** in the drawer. The weekly run writes
+   `reports/<date>/explain.json` with, for every company, each parameter's value,
+   the points it earned out of its maximum, the rule that gave those points, the
+   blend arithmetic (sub-scores, weights, credibility and governance steps) and a
+   pass/fail line for every gate. The page reads that file, so the explanation and
+   the ranking can never drift apart.
+3. **Weekly refresh**: the run appends to `reports/`, rebuilds this page, and the
+   Scheduled Task (`register_task.ps1`, Friday 16:00) does that automatically.
+
+The rankings table also shows **rank moves** against the run about a week, a month
+and a year ago (`▲N` up, `▼N` down, `—` unchanged, `new` not scored then, `·` no
+run that old yet), computed inside each company's own cap group from the ranks
+stored in every `reports/<date>/report.csv`.
+
+A gold **★** marks a *consistent ranker*: a name that stays near the top of its
+group week after week and month after month. `site._consistency` tests the runs
+kept in the last 90 days — scored in at least 4 runs and in at least 75% of the
+runs in that window, in the top tenth of its group (or its top 10 names) in at
+least 75% of those runs, and never outside the top quarter of its group. The star
+is shown in the rankings table (sortable ★ column), the alert cards, the company
+drawer and the weekly report's top-10 and alert tables. Hover it for the exact
+ranks and dates. It is a record of consistency, not a buy signal, and it does not
+change the score.
+
+### One-page weekly report (`site/weekly.html`)
+
+`src/weekly_report.py` writes a second, shorter page that the same run rebuilds.
+Pick a week at the top right and it shows: what the week's ₹10,000 did (buys,
+sells on the trailing stop, cash after the week), that week's alerts with the
+trigger reason, the top 10 ranked names in each cap group, and the paper
+portfolio's current book. Every company name links to `index.html#SYMBOL`,
+which opens that company's full breakdown on the rankings page.
+
+## Weekly web dashboard (`site/index.html`)
+
+Every run rebuilds one self-contained HTML page — no server, no database, no
+build step — from everything in `reports/`. Open it in a browser, or upload the
+`site/` folder to any static host (GitHub Pages, Cloudflare Pages, Netlify, an
+S3 bucket) and it becomes a bookmarkable weekly screen.
+
+The page has four parts:
+
+- **This week's alerts** — one card per name that cleared every gate, with the
+  tier, the trigger reason, the key scores and any risk-tagged headline.
+- **Market context** — Nifty/Smallcap/RBI/rupee headlines for the week, plus the
+  headlines around each name on the screen. Red tags (`probe`, `downgrade`,
+  `pledge`, `raid` …) are a reason to look before buying — headlines are context
+  for a human and **never move a score on their own**.
+- **The full screen** — searchable, sortable table of every scored company.
+  Click a row for a drawer that explains each score in plain English, shows   the owner-operating tests, the credibility/owner flags, both historical lenses,
+  a price chart and the past-scenario study, that company's score history, its
+  headlines, and a "before you act" checklist built from its own flags.
+- **Run history** — every past run with its top names, plus links to the raw CSV
+  and HTML.
+
+Rebuild it without running the screen again (e.g. after tweaking a threshold):
+
+```bash
+.venv\Scripts\python -m src.site
+```
+
+The weekly Task Scheduler job calls `src.main`, which calls `src.site`, so the
+dashboard is always the latest run. Turn it off with `BUILD_SITE = False`, and
+the news fetch with `ENABLE_NEWS = False`, in `config.py`. Headlines come from
+Google News RSS (India edition), cached for `NEWS_CACHE_HOURS` (12), for the
+alert names plus the top `NEWS_SYMBOLS` (20) ranked names; company headlines
+older than `NEWS_COMPANY_DAYS` (120) and market headlines older than
+`NEWS_MARKET_DAYS` (14) are ignored, as are SEO "share price today" pages.
+
+## Technical read and past scenarios
+
+Fundamentals say what a business is worth; this layer says what the price has
+done — and, more usefully, **what happened the last times it was priced like
+today**. For every alert and the top `TECH_SYMBOLS` (25) ranked names:
+
+- **Price action** — 50/200-day averages, distance from the 200-day, RSI(14),
+  3m/1y/3y/5y returns, annualised volatility, drawdown from its high, a timing
+  score and a plain trend label. A 10-year daily chart sits in the drawer.
+- **Past scenarios** — a trailing P/E is rebuilt from the company's own annual
+  net income and share count, so every past date gets the multiple the market
+  actually paid. The tool then finds **every past month the stock traded within
+  ±15% of today's P/E** (widened once to ±30% when there are fewer than three
+  episodes), and reports what followed over **6, 12 and 24 months**: median
+  return, share that rose, worst and best case, plus the deepest fall inside the
+  next year, and a table of the individual episodes.
+
+A +40% median after the same multiple is not a forecast; a −30% worst case is
+still worth knowing before you add to a position. **Technicals never change a
+score or trigger an alert** — the screen buys businesses, this tells you whether
+today is a sensible day to start reading. Cache:
+`cache/technicals_YYYY-MM-DD.json`; per-run output `reports/<date>/tech.json`
+(the dashboard reads that, so it survives a re-build).
+
+Backfill the technical data for the latest run and rebuild the dashboard
+without re-screening:
+
+```bash
+.venv\Scripts\python -m src.technical
+```
+
+## Virtual ₹10,000-a-week portfolio (paper ledger + backtest)
+
+A paper book that answers the obvious next question: *if I actually put
+₹10,000 a week into whatever this screen recommends, what happens?*
+
+**The rule** (`src/portfolio.py`, all knobs in `config.py`):
+
+1. Every weekly run adds `PORTFOLIO_WEEKLY` (₹10,000) to cash.
+2. It buys that week's alerts — highest tier first, then highest score — in
+   equal slices, at most `PORTFOLIO_SLOTS` (4) names, minimum ₹500 a name.
+3. Weeks with **no alert hold cash**, which is deployed with the next signal
+   (capped at `PORTFOLIO_DEPLOY_CAP` × the weekly amount, so a long quiet spell
+   does not become one concentrated bet).
+4. The same name is not re-bought for `PORTFOLIO_REBUY_WEEKS` (4) weeks.
+5. The only exit is a **10% trailing stop** from a holding's highest close
+   since purchase (`PORTFOLIO_STOP_PCT`). It was added after the replay showed
+   that holding a loser to the end was most of the loss. Fractional units, no
+   dividends and no costs — both make the result slightly conservative.
+
+The ledger lives in `state/portfolio.json` and the dashboard's **₹10,000-a-week
+SIP practice** section shows it in two parts: first the replay (tabs for the
+last 1 year, last 2 years and the full 2.7 years; cards for put in, worth,
+gain, per-year return, the same money in the Nifty 500 and worst fall; an
+account-value chart against the index and the money put in; year-end rows; and
+a weekly-amount box that rescales the whole replay), then the live practice
+(weeks, put in, worth now, gain, holdings and this week's buys and stops).
+A collapsible block holds the recent buys, the tested rules and the limits.
+
+**The backtest** (`state/backtest.json`, shown on the dashboard) replays the
+same rule using only what was knowable at the time:
+
+- **Fundamentals** come from each company's own annual statements: the fiscal
+  year ending March Y is applied from **1 April Y**, so a 2024 price is never
+  scored with 2026 accounts. Quality, growth and valuation come from the same
+  scoring functions the live run uses (P/E and P/B are rebuilt from that week's
+  close, EPS and book value per share).
+- **Prices** are weekly closes; **selection** is top 4 that clear quality ≥ 58,
+  valuation ≥ 25, composite ≥ 55, sane market cap and debt, are above their price
+  13 weeks ago, with a 10% trailing stop as the only exit.
+- The benchmark is the **Nifty 500** (`^CRSLDX`, falls back to Nifty 50) bought
+  with the same weekly contributions, so the XIRR comparison is fair. Yahoo does
+  not carry a Nifty Smallcap 250 index series.
+
+It reports 1-year, 2-year and full-replay windows (the replay begins April
+2024, because growth needs two fiscal years and Yahoo keeps ~4 annual columns).
+
+### Which rule actually made money (the sweep)
+
+The first version of this rule lost **−19.0%** over 2.6 years while the Nifty 500
+bought the same way made **+6.0%**. So `src/sweep.py` replays the whole
+parameter space — quality bar, valuation bar, composite bar, growth bar, trend
+entry, momentum entry, stop width, slot count, index-regime filter — around
+1,600 rules on the same point-in-time data, and ranks them by **robustness**
+first: at least 5 different companies held, at least 8 buys, and a positive
+return in *both halves* of the window. Leaderboard: `state/sweep.json` and the
+dashboard.
+
+| Rule | Full replay | Last 2 years | Names | Buys | Worst fall |
+|---|---|---|---|---|---|
+| old rule (quality ≥ 55, valuation ≥ 55, no momentum, no exit) | −19.0% | −23.5% | 9 | 61 | −12.7% |
+| **shipped rule: q ≥ 58, v ≥ 25, c ≥ 55, 13-week momentum > 0, 10% stop** | **+15.2%** | **+18.5%** | **37** | **198** | **−2.1%** |
+| same but 30-week trend entry (quality 55) | +9.9% | +14.7% | 29 | 116 | — |
+| high quality (q ≥ 70), momentum 13w, 15% stop | +3.1% | +2.6% | 3 | 13 | — |
+| q ≥ 60, v ≥ 40, c ≥ 60, 26-week momentum, 15% stop | +4.1% | +6.8% | 16 | 66 | — |
+| max raw profit found: same as shipped but **no stop** | +19.6% | +26.6% | 26 | 147 | −9.5% |
+| max raw profit found: same as shipped but **35% stop** | +24.1% | +32.7% | 26 | 147 | −10.2% |
+
+Nifty 500 with the same ₹10,000 a week: **+6.0%**.
+
+What the sweep says, and it is not the Buffett thesis:
+
+1. **Demanding cheapness was the worst single choice.** Relaxing the valuation
+   bar from 55 to 25 added more than any other change. In this window, "cheap"
+   mostly meant "still falling".
+2. **Momentum was the best single choice.** Requiring the price to be above its
+   price 13 weeks ago was worth more than any quality threshold.
+3. **The stop width matters enormously and is not stable.** Removing the stop
+   raises the total to +19.6%, widening it to 35% gives +24.1% — but both lose
+   money in the first half of the window (−5.1% and −2.2%) and only look good
+   because of the 2026 recovery. The shipped 10% stop is profitable in both
+   halves with a −2.1% worst fall. **The most profitable rule in the sample is
+   not the one shipped; the most robust one is.**
+4. Quality ≥ 70 still concentrates the book into one or two names, which is why
+   it did not win: a single position is a bet, not a strategy.
+
+Treat the +15.2% as optimistic. It comes from the best of ~1,600 rules on 2.6
+years of survivorship-biased data, with **no costs modelled** and 198 buys +
+89 stop-outs of turnover — even 0.3% a round trip would take a couple of points
+off. The defensible claim is narrow: *quality plus momentum plus a tight stop
+beat both the original screen and the index in this window*, not that the screen
+predicts the future.
+
+```bash
+# one time: cache annual statements for the whole universe (~15-20 min)
+.venv\Scripts\python -m src.portfolio --fetch
+
+# rebuild the replay and refresh the dashboard
+.venv\Scripts\python -m src.portfolio --backtest
+
+# re-run the parameter sweep (writes state/sweep.json; ~3 min)
+.venv\Scripts\python -m src.sweep --random 300
+
+# a named-rule comparison instead of the full sweep
+.venv\Scripts\python -m src.experiments
+
+# apply the latest run's alerts to the live ledger (the weekly run does this)
+.venv\Scripts\python -m src.portfolio --history
+
+# one-month view: what passes the rule and is strongest over the last 4 weeks,
+# smallcap and midcap shown separately (writes state/monthly.json)
+.venv\Scripts\python -m src.main --dry-run
+.venv\Scripts\python -m src.monthly
+```
+
+**Honest limits.** Yahoo keeps only ~4 annual statement columns, so the replay
+starts in April 2024 — there is no 5-year point-in-time version to show, and the
+tool reports what it can prove rather than splicing today's numbers into the
+past. The universe is today's index membership (survivorship bias), companies
+that left the index are missing, micro-cap statements are often stale, and the
+backtest has no credibility, owner or governance layer (those need data Yahoo
+does not archive), so it applies the same quality and valuation gates with a
+composite bar of 65 instead of 70. The stop is checked weekly, not intraweek, so
+it understates how far a real stop would have triggered. Treat it as evidence
+about the screen, not proof about the future.
+
+## Schedule it (Windows)
+
+```powershell
+.\register_task.ps1
+.\register_daily_task.ps1
+```
+
+### Run the daily refresh in the cloud (GitHub Actions, laptop can be off)
+
+The workflow `.github/workflows/daily-refresh.yml` runs every weekday at
+15:45 IST (10:15 UTC) on GitHub's servers. It downloads fresh prices, rebuilds
+the prediction calls, momentum rules and site, uploads `site/` to Netlify, and
+commits the updated `state/`, `reports/` and daily price cache back to the
+repo so the next run keeps its data. It can also be started by hand from the
+Actions tab (Run workflow).
+
+One-time setup:
+1. Create an empty private repo on GitHub, for example `wall-street-jarvis`.
+2. Push this folder's `main` branch to it:
+   `git remote add origin https://github.com/<your-user>/wall-street-jarvis.git`
+   then `git push -u origin main`.
+3. In the repo, open Settings > Secrets and variables > Actions and add two
+   repository secrets: `NETLIFY_AUTH_TOKEN` (the same token in `.env`) and
+   `NETLIFY_SITE_ID` (`75dba66a-f111-43e3-a469-44728adda40c`).
+4. Open the Actions tab, select "Daily refresh and Netlify deploy" and click
+   Run workflow to test it once.
+5. When it works, you can disable the local `BuffettSmallCapDaily` task:
+   `Disable-ScheduledTask -TaskName 'BuffettSmallCapDaily'`.
+
+Notes: GitHub can start scheduled runs a few minutes late. The repo tracks
+`cache/prices_daily.json` (about 21 MB) and the latest news caches, so the
+first push is tens of MB. The weekly `src.main` run is still the local
+Friday 16:00 task; move it the same way if you want that in the cloud too.
+
+- `BuffettSmallCapWeekly` runs the full weekly screen every Friday at 16:00.
+  Test with `Start-ScheduledTask -TaskName 'BuffettSmallCapWeekly'`.
+- `BuffettSmallCapDaily` runs `refresh_daily.bat` every weekday at 15:45
+  (after the 15:30 market close). It downloads fresh daily prices, refreshes
+  the prediction calls and momentum rules, rebuilds `site/`, and runs the
+  optional deploy hook. On market holidays it still runs and republishes the
+  last close. Yahoo may need some minutes after 15:30 to publish the day's
+  final close.
+- Auto-deploy (Netlify): `src/deploy_netlify.py` uploads `site/` with the
+  Netlify deploy API after each scheduled run. One-time setup:
+  1. Create a free Netlify account and a personal access token
+     (User settings > Applications > Personal access tokens).
+  2. Put the token in `.env` as `NETLIFY_AUTH_TOKEN=...`. You do not need to
+     create a site by hand. If `NETLIFY_SITE_ID` is empty, the first run creates
+     a new site and writes its id into `.env`.
+     (To use an existing site, copy its Project ID, called Site ID on older
+     accounts: Project configuration > General > Project details.)
+  3. `.env` already contains `DEPLOY_CMD=.venv\Scripts\python.exe -m src.deploy_netlify`.
+  Check without uploading: `.venv\Scripts\python.exe -m src.deploy_netlify --dry-run`.
+  Publish now: `.venv\Scripts\python.exe -m src.deploy_netlify`.
+  Site name (first part of `<name>.netlify.app`): set `NETLIFY_SITE_NAME` in
+  `.env` before the first run, or rename later with
+  `.venv\Scripts\python.exe -m src.deploy_netlify --set-name my-site-name`.
+  The name must be free on Netlify: lowercase letters, digits and hyphens.
+  After any change to the page code or text, rebuild and upload with
+  `.venv\Scripts\python.exe -m src.site` and then the publish command above.
+- Freebuff Sites has no local upload command, so the existing Freebuff URL
+  still updates only with the Sites deploy step in Freebuff.
+
+## Archive, tip history and badges
+
+- The header shows the latest price date and the page build time.
+- The daily prediction section has a tip scoreboard (tips logged, target hits,
+  stop hits, average returns) and a day-by-day history for every call.
+- A small notice and `new` badges mark picks that arrived since your last visit
+  in the same browser (stored with localStorage).
+- `site/archive.html` keeps old weekly reports, weekly alerts with their returns,
+  the full daily call log, and saved daily prediction and momentum tip lists with
+  their returns (`state/pick_history.json`).
+
+## Notifications
+
+- **Email**: set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`,
+  `EMAIL_FROM`, `EMAIL_TO` in `.env` (Gmail needs an App Password).
+- **Telegram**: set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
+- If neither is set, it still writes the report and prints the alert summary.
+
+## Tuning
+
+All thresholds live in `config.py`: ROE/OPM/D/E/P/E bands, alert cut-offs,
+cooldown, market-cap bounds, shortlist size, plus the newer knobs —
+`BUFFETT_ERA` / `ERA_PROFILES` (the lens weights), `RISK_FREE_RATE` (the
+opportunity-cost hurdle), `ALERT_MIN_OWNER`, `ENABLE_OWNER`,
+`MAX_ALERTS_PER_RUN` and the `CONVICTION_A/B` tier cut-offs. Adjust to taste.
+
+## Notes & limitations
+
+- Yahoo Finance fundamentals for small caps can be stale or missing; the tool
+  records a **confidence** score and will not alert on low-confidence data.
+- ROCE/ROE history comes from Yahoo annual statements and is approximate.
+- Promoter holding and pledged shares come from a **scrape** of screener.in's
+  public page (cached daily). It works for most NSE names but is not an official
+  feed; verify on the exchange filing for any name you seriously consider.
+- Headlines come from a public RSS feed. They are a triage aid: a name can be
+  newsworthy for a reason no fundamental screen can see, and a noisy week can
+  produce irrelevant hits. Nothing in the news layer alters the score or the
+  alert decision.
+- The past-scenario study is a **small, overlapping sample**: a stock may have
+  traded in today's P/E band only a handful of times, and those episodes often
+  share the same market regime. Read it as "how the market treated this
+  multiple before", not as an expected return. P/E history only goes back as far
+  as Yahoo's annual statements (typically 4–5 years).
+- The dashboard is only as current as the last run. If the PC is asleep at the
+  scheduled time, the page keeps showing last week's screen — check the run date
+  in the header.
+- The one-dollar test uses **earnings** growth per rupee retained, not market
+  value at a past date, because historical market cap is not reliably available
+  from the data source. It is the conservative version of Buffett's test.
+- The owner layer needs multi-year statements; names without them get no owner
+  score and are therefore never alerted (the gate fails closed, like credibility).
+- This is a screen + alerting framework, not a completed due-diligence report.

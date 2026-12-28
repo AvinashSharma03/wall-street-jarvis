@@ -1,0 +1,86 @@
+[
+  {
+    "symbol": "SANDUMA",
+    "name": "The Sandur Manganese & Iron Ores Limited",
+    "tier": "A",
+    "composite": 87.7,
+    "alert_reason": "quality+valuation, 45% below 52w high, wonderful business at a fair price"
+  },
+  {
+    "symbol": "TANLA",
+    "name": "Tanla Platforms Limited",
+    "tier": "A",
+    "composite": 84.3,
+    "alert_reason": "quality+valuation"
+  },
+  {
+    "symbol": "BSOFT",
+    "name": "Birlasoft Limited",
+    "tier": "A",
+    "composite": 84.1,
+    "alert_reason": "quality+valuation, 44% below 52w high, wonderful business at a fair price"
+  },
+  {
+    "symbol": "GPPL",
+    "name": "Gujarat Pipavav Port Limited",
+    "tier": "A",
+    "composite": 84.0,
+    "alert_reason": "quality+valuation, wonderful business at a fair price"
+  },
+  {
+    "symbol": "BANCOINDIA",
+    "name": "Banco Products (India) Limited",
+    "tier": "A",
+    "composite": 83.4,
+    "alert_reason": "wonderful business at a fair price"
+  },
+  {
+    "symbol": "CRAMC",
+    "name": "Canara Robeco Asset Management Company Limited",
+    "tier": "A",
+    "composite": 82.8,
+    "alert_reason": "35% below 52w high, wonderful business at a fair price"
+  },
+  {
+    "symbol": "BAJAJCON",
+    "name": "Bajaj Consumer Care Limited",
+    "tier": "A",
+    "composite": 82.0,
+    "alert_reason": "49% below 52w high"
+  },
+  {
+    "symbol": "IEX",
+    "name": "Indian Energy Exchange Limited",
+    "tier": "A",
+    "composite": 81.0,
+    "alert_reason": "quality+valuation, 32% below 52w high, wonderful business at a fair price"
+  },
+  {
+    "symbol": "INDIAMART",
+    "name": "IndiaMART InterMESH Limited",
+    "tier": "A",
+    "composite": 80.6,
+    "alert_reason": "quality+valuation, 36% below 52w high, wonderful business at a fair price"
+  },
+  {
+    "symbol": "BLS",
+    "name": "BLS International Services Limited",
+    "tier": "B",
+    "composite": 79.4,
+    "alert_reason": "wonderful business at a fair price"
+  },
+  {
+    "symbol": "ECLERX",
+    "name": "eClerx Services Limited",
+    "tier": "B",
+    "composite": 79.3,
+    "alert_reason": "37% below 52w high, wonderful business at a fair price"
+  },
+  {
+    "symbol": "SCI",
+    "name": "The Shipping Corporation of India Limited",
+    "tier": "B",
+    "composite": 79.2,
+    "alert_reason": "quality+valuation, 44% below 52w high, wonderful business at a fair price"
+  }
+]

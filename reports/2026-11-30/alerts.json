@@ -1,0 +1,86 @@
+[
+  {
+    "symbol": "SCI",
+    "name": "The Shipping Corporation of India Limited",
+    "tier": "B",
+    "composite": 79.2,
+    "alert_reason": "quality+valuation, 32% below 52w high, wonderful business at a fair price"
+  },
+  {
+    "symbol": "PFIZER",
+    "name": "Pfizer Limited",
+    "tier": "B",
+    "composite": 78.6,
+    "alert_reason": "28% below 52w high"
+  },
+  {
+    "symbol": "JSLL",
+    "name": "Jeena Sikho Lifecare Limited",
+    "tier": "B",
+    "composite": 78.3,
+    "alert_reason": "59% below 52w high, wonderful business at a fair price"
+  },
+  {
+    "symbol": "TENNIND",
+    "name": "Tenneco Clean Air India Limited",
+    "tier": "B",
+    "composite": 77.5,
+    "alert_reason": "30% below 52w high"
+  },
+  {
+    "symbol": "SHARDACROP",
+    "name": "Sharda Cropchem Limited",
+    "tier": "B",
+    "composite": 76.9,
+    "alert_reason": "48% below 52w high"
+  },
+  {
+    "symbol": "IMFA",
+    "name": "Indian Metals and Ferro Alloys Limited",
+    "tier": "B",
+    "composite": 75.0,
+    "alert_reason": "41% below 52w high"
+  },
+  {
+    "symbol": "GRINDWELL",
+    "name": "Grindwell Norton Limited",
+    "tier": "B",
+    "composite": 74.7,
+    "alert_reason": "28% below 52w high"
+  },
+  {
+    "symbol": "EMMVEE",
+    "name": "Emmvee Photovoltaic Power Limited",
+    "tier": "B",
+    "composite": 74.4,
+    "alert_reason": "27% below 52w high, wonderful business at a fair price"
+  },
+  {
+    "symbol": "ZENSARTECH",
+    "name": "Zensar Technologies Limited",
+    "tier": "B",
+    "composite": 73.6,
+    "alert_reason": "31% below 52w high, wonderful business at a fair price"
+  },
+  {
+    "symbol": "ADVENZYMES",
+    "name": "Advanced Enzyme Technologies Limited",
+    "tier": "B",
+    "composite": 72.6,
+    "alert_reason": "32% below 52w high"
+  },
+  {
+    "symbol": "CAPLIPOINT",
+    "name": "Caplin Point Laboratories Limited",
+    "tier": "C",
+    "composite": 71.6,
+    "alert_reason": "31% below 52w high"
+  },
+  {
+    "symbol": "GOLDIAM",
+    "name": "Goldiam International Limited",
+    "tier": "C",
+    "composite": 71.1,
+    "alert_reason": "27% below 52w high"
+  }
+]

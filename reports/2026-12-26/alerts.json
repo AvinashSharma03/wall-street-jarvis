@@ -1,0 +1,86 @@
+[
+  {
+    "symbol": "OFSS",
+    "name": "Oracle Financial Services Software Limited",
+    "tier": "A",
+    "composite": 82.9,
+    "alert_reason": "25% below 52w high"
+  },
+  {
+    "symbol": "PFIZER",
+    "name": "Pfizer Limited",
+    "tier": "B",
+    "composite": 78.6,
+    "alert_reason": "30% below 52w high"
+  },
+  {
+    "symbol": "JSLL",
+    "name": "Jeena Sikho Lifecare Limited",
+    "tier": "B",
+    "composite": 78.3,
+    "alert_reason": "63% below 52w high, wonderful business at a fair price"
+  },
+  {
+    "symbol": "TENNIND",
+    "name": "Tenneco Clean Air India Limited",
+    "tier": "B",
+    "composite": 77.5,
+    "alert_reason": "31% below 52w high"
+  },
+  {
+    "symbol": "SHARDACROP",
+    "name": "Sharda Cropchem Limited",
+    "tier": "B",
+    "composite": 76.9,
+    "alert_reason": "52% below 52w high"
+  },
+  {
+    "symbol": "EMMVEE",
+    "name": "Emmvee Photovoltaic Power Limited",
+    "tier": "B",
+    "composite": 75.5,
+    "alert_reason": "36% below 52w high, wonderful business at a fair price"
+  },
+  {
+    "symbol": "IMFA",
+    "name": "Indian Metals and Ferro Alloys Limited",
+    "tier": "B",
+    "composite": 75.0,
+    "alert_reason": "43% below 52w high"
+  },
+  {
+    "symbol": "GRINDWELL",
+    "name": "Grindwell Norton Limited",
+    "tier": "B",
+    "composite": 74.7,
+    "alert_reason": "30% below 52w high"
+  },
+  {
+    "symbol": "ZENSARTECH",
+    "name": "Zensar Technologies Limited",
+    "tier": "B",
+    "composite": 73.6,
+    "alert_reason": "26% below 52w high, wonderful business at a fair price"
+  },
+  {
+    "symbol": "JAMNAAUTO",
+    "name": "Jamna Auto Industries Limited",
+    "tier": "B",
+    "composite": 73.2,
+    "alert_reason": "26% below 52w high"
+  },
+  {
+    "symbol": "GOLDIAM",
+    "name": "Goldiam International Limited",
+    "tier": "B",
+    "composite": 72.3,
+    "alert_reason": "29% below 52w high, wonderful business at a fair price"
+  },
+  {
+    "symbol": "CAPLIPOINT",
+    "name": "Caplin Point Laboratories Limited",
+    "tier": "C",
+    "composite": 71.6,
+    "alert_reason": "34% below 52w high"
+  }
+]

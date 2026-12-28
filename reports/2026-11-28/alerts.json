@@ -1,0 +1,86 @@
+[
+  {
+    "symbol": "SANDUMA",
+    "name": "The Sandur Manganese & Iron Ores Limited",
+    "tier": null,
+    "composite": 86.3,
+    "alert_reason": "quality+valuation, 41% below 52w high, wonderful business at a fair price"
+  },
+  {
+    "symbol": "TANLA",
+    "name": "Tanla Platforms Limited",
+    "tier": null,
+    "composite": 84.3,
+    "alert_reason": "quality+valuation"
+  },
+  {
+    "symbol": "BLS",
+    "name": "BLS International Services Limited",
+    "tier": null,
+    "composite": 84.1,
+    "alert_reason": "quality+valuation, 36% below 52w high, wonderful business at a fair price"
+  },
+  {
+    "symbol": "BANCOINDIA",
+    "name": "Banco Products (India) Limited",
+    "tier": null,
+    "composite": 83.4,
+    "alert_reason": "wonderful business at a fair price"
+  },
+  {
+    "symbol": "BSOFT",
+    "name": "Birlasoft Limited",
+    "tier": null,
+    "composite": 82.8,
+    "alert_reason": "quality+valuation, 37% below 52w high, wonderful business at a fair price"
+  },
+  {
+    "symbol": "CRAMC",
+    "name": "Canara Robeco Asset Management Company Limited",
+    "tier": null,
+    "composite": 82.0,
+    "alert_reason": "30% below 52w high, wonderful business at a fair price"
+  },
+  {
+    "symbol": "IEX",
+    "name": "Indian Energy Exchange Limited",
+    "tier": null,
+    "composite": 81.0,
+    "alert_reason": "quality+valuation, 31% below 52w high, wonderful business at a fair price"
+  },
+  {
+    "symbol": "GPPL",
+    "name": "Gujarat Pipavav Port Limited",
+    "tier": null,
+    "composite": 80.8,
+    "alert_reason": "quality+valuation, wonderful business at a fair price"
+  },
+  {
+    "symbol": "BAJAJCON",
+    "name": "Bajaj Consumer Care Limited",
+    "tier": null,
+    "composite": 80.1,
+    "alert_reason": "43% below 52w high"
+  },
+  {
+    "symbol": "TRANSRAILL",
+    "name": "Transrail Lighting Limited",
+    "tier": null,
+    "composite": 79.6,
+    "alert_reason": "quality+valuation"
+  },
+  {
+    "symbol": "INDIAMART",
+    "name": "IndiaMART InterMESH Limited",
+    "tier": null,
+    "composite": 79.4,
+    "alert_reason": "quality+valuation, 34% below 52w high, wonderful business at a fair price"
+  },
+  {
+    "symbol": "ECLERX",
+    "name": "eClerx Services Limited",
+    "tier": null,
+    "composite": 79.3,
+    "alert_reason": "38% below 52w high, wonderful business at a fair price"
+  }
+]

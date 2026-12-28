@@ -1,0 +1,323 @@
+{
+ "start": "2026-11-28",
+ "weekly": 10000,
+ "weeks": [
+  {
+   "date": "2026-11-28",
+   "contribution": 10000,
+   "buys": [
+    {
+     "symbol": "SANDUMA",
+     "name": "The Sandur Manganese & Iron Ores Limited",
+     "price": 161.86,
+     "amount": 2500,
+     "qty": 15.445,
+     "score": 86.3,
+     "tier": "A"
+    },
+    {
+     "symbol": "TANLA",
+     "name": "Tanla Platforms Limited",
+     "price": 617.05,
+     "amount": 2500,
+     "qty": 4.052,
+     "score": 84.3,
+     "tier": "A"
+    },
+    {
+     "symbol": "BLS",
+     "name": "BLS International Services Limited",
+     "price": 216.85,
+     "amount": 2500,
+     "qty": 11.529,
+     "score": 84.1,
+     "tier": "A"
+    },
+    {
+     "symbol": "BANCOINDIA",
+     "name": "Banco Products (India) Limited",
+     "price": 687.55,
+     "amount": 2500,
+     "qty": 3.636,
+     "score": 83.4,
+     "tier": "A"
+    }
+   ],
+   "spent": 10000
+  },
+  {
+   "date": "2026-11-30",
+   "contribution": 10000,
+   "buys": [],
+   "spent": 0
+  },
+  {
+   "date": "2026-12-07",
+   "contribution": 10000,
+   "buys": [],
+   "spent": 0
+  },
+  {
+   "date": "2026-12-12",
+   "contribution": 10000,
+   "buys": [
+    {
+     "symbol": "HEROMOTOCO",
+     "name": "Hero MotoCorp Limited",
+     "price": 5502.5,
+     "amount": 15000,
+     "qty": 2.726,
+     "score": 83.6,
+     "tier": "A"
+    },
+    {
+     "symbol": "HEXT",
+     "name": "Hexaware Technologies Limited",
+     "price": 487.65,
+     "amount": 15000,
+     "qty": 30.76,
+     "score": 83.1,
+     "tier": "A"
+    }
+   ],
+   "spent": 30000
+  },
+  {
+   "date": "2026-12-15",
+   "contribution": 10000,
+   "buys": [
+    {
+     "symbol": "DABUR",
+     "name": "Dabur India Limited",
+     "price": 396.35,
+     "amount": 10000,
+     "qty": 25.23,
+     "score": 68.3,
+     "tier": "C"
+    }
+   ],
+   "spent": 10000
+  },
+  {
+   "date": "2026-12-21",
+   "contribution": 10000,
+   "buys": [
+    {
+     "symbol": "TANLA",
+     "name": "Tanla Platforms Limited",
+     "price": 571.1,
+     "amount": 6192,
+     "qty": 10.843,
+     "score": 84.3,
+     "tier": "A"
+    },
+    {
+     "symbol": "GPPL",
+     "name": "Gujarat Pipavav Port Limited",
+     "price": 159.93,
+     "amount": 6192,
+     "qty": 38.72,
+     "score": 84.0,
+     "tier": "A"
+    }
+   ],
+   "spent": 12384
+  },
+  {
+   "date": "2026-12-26",
+   "contribution": 10000,
+   "buys": [],
+   "spent": 0
+  },
+  {
+   "date": "2026-12-28",
+   "contribution": 10000,
+   "buys": [
+    {
+     "symbol": "ADVENZYMES",
+     "name": "Advanced Enzyme Technologies Limited",
+     "price": 299.65,
+     "amount": 22573,
+     "qty": 75.33,
+     "score": 71.2,
+     "tier": "C"
+    }
+   ],
+   "spent": 22573
+  }
+ ],
+ "holdings": {
+  "SANDUMA": {
+   "symbol": "SANDUMA",
+   "name": "The Sandur Manganese & Iron Ores Limited",
+   "qty": 15.44544662407542,
+   "cost": 2500.0,
+   "first_buy": "2026-11-28",
+   "last_price": 149.13999938964844,
+   "last_price_date": "2026-12-28",
+   "last_buy": "2026-11-28",
+   "peak": 161.86000061035156
+  },
+  "BLS": {
+   "symbol": "BLS",
+   "name": "BLS International Services Limited",
+   "qty": 11.528706154643126,
+   "cost": 2500.0,
+   "first_buy": "2026-11-28",
+   "last_price": 274.1700134277344,
+   "last_price_date": "2026-12-28",
+   "last_buy": "2026-11-28",
+   "peak": 290.8299865722656
+  },
+  "HEROMOTOCO": {
+   "symbol": "HEROMOTOCO",
+   "name": "Hero MotoCorp Limited",
+   "qty": 2.7260336210813265,
+   "cost": 15000.0,
+   "first_buy": "2026-12-12",
+   "last_price": 5250.0,
+   "last_price_date": "2026-12-28",
+   "last_buy": "2026-12-12",
+   "peak": 5502.5
+  },
+  "HEXT": {
+   "symbol": "HEXT",
+   "name": "Hexaware Technologies Limited",
+   "qty": 30.75976661077149,
+   "cost": 15000.0,
+   "first_buy": "2026-12-12",
+   "last_price": 456.54998779296875,
+   "last_price_date": "2026-12-28",
+   "last_buy": "2026-12-12",
+   "peak": 506.79998779296875
+  },
+  "DABUR": {
+   "symbol": "DABUR",
+   "name": "Dabur India Limited",
+   "qty": 25.230225421992998,
+   "cost": 10000.0,
+   "first_buy": "2026-12-15",
+   "last_price": 379.0,
+   "last_price_date": "2026-12-28",
+   "last_buy": "2026-12-15",
+   "peak": 396.3500061035156
+  },
+  "TANLA": {
+   "symbol": "TANLA",
+   "name": "Tanla Platforms Limited",
+   "qty": 10.843054689575865,
+   "cost": 6192.468268493762,
+   "first_buy": "2026-12-21",
+   "last_price": 527.8499755859375,
+   "last_price_date": "2026-12-28",
+   "last_buy": "2026-12-21",
+   "peak": 571.0999755859375
+  },
+  "GPPL": {
+   "symbol": "GPPL",
+   "name": "Gujarat Pipavav Port Limited",
+   "qty": 38.719868392962844,
+   "cost": 6192.468268493762,
+   "first_buy": "2026-12-21",
+   "last_price": 160.10000610351562,
+   "last_price_date": "2026-12-28",
+   "last_buy": "2026-12-21",
+   "peak": 160.10000610351562
+  },
+  "ADVENZYMES": {
+   "symbol": "ADVENZYMES",
+   "name": "Advanced Enzyme Technologies Limited",
+   "qty": 75.32968691588816,
+   "cost": 22572.540224569966,
+   "first_buy": "2026-12-28",
+   "last_price": 299.6499938964844,
+   "last_price_date": "2026-12-28",
+   "last_buy": "2026-12-28",
+   "peak": 299.6499938964844
+  }
+ },
+ "cash": 0.0,
+ "history": [
+  {
+   "date": "2026-11-28",
+   "invested": 10000,
+   "value": 10000,
+   "cash": 0,
+   "holdings_value": 10000,
+   "n_holdings": 4
+  },
+  {
+   "date": "2026-11-30",
+   "invested": 20000,
+   "value": 20034,
+   "cash": 10000,
+   "holdings_value": 10034,
+   "n_holdings": 4
+  },
+  {
+   "date": "2026-12-07",
+   "invested": 30000,
+   "value": 30432,
+   "cash": 20000,
+   "holdings_value": 10432,
+   "n_holdings": 4
+  },
+  {
+   "date": "2026-12-12",
+   "invested": 40000,
+   "value": 40695,
+   "cash": 0,
+   "holdings_value": 40695,
+   "n_holdings": 6
+  },
+  {
+   "date": "2026-12-15",
+   "invested": 50000,
+   "value": 50509,
+   "cash": 2385,
+   "holdings_value": 48124,
+   "n_holdings": 6
+  },
+  {
+   "date": "2026-12-21",
+   "invested": 60000,
+   "value": 60007,
+   "cash": 2573,
+   "holdings_value": 57435,
+   "n_holdings": 7
+  },
+  {
+   "date": "2026-12-26",
+   "invested": 70000,
+   "value": 68449,
+   "cash": 12573,
+   "holdings_value": 55876,
+   "n_holdings": 7
+  },
+  {
+   "date": "2026-12-28",
+   "invested": 80000,
+   "value": 77877,
+   "cash": 0,
+   "holdings_value": 77877,
+   "n_holdings": 8
+  }
+ ],
+ "last_update": "2026-12-28",
+ "sells": [
+  {
+   "date": "2026-12-15",
+   "symbol": "TANLA",
+   "price": 588.65,
+   "amount": 2385,
+   "pnl_pct": -4.6
+  },
+  {
+   "date": "2026-12-21",
+   "symbol": "BANCOINDIA",
+   "price": 707.5,
+   "amount": 2573,
+   "pnl_pct": 2.9
+  }
+ ]
+}

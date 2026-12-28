@@ -1,0 +1,23 @@
+[
+  {
+    "symbol": "COLPAL",
+    "name": "Colgate-Palmolive (India) Limited",
+    "tier": "B",
+    "composite": 75.8,
+    "alert_reason": "25% below 52w high"
+  },
+  {
+    "symbol": "BLUEJET",
+    "name": "Blue Jet Healthcare Limited",
+    "tier": "B",
+    "composite": 72.1,
+    "alert_reason": "26% below 52w high"
+  },
+  {
+    "symbol": "DABUR",
+    "name": "Dabur India Limited",
+    "tier": "C",
+    "composite": 68.3,
+    "alert_reason": "26% below 52w high"
+  }
+]

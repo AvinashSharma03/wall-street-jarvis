@@ -1,0 +1,42 @@
+WALL STREET JARVIS - v3 vs v4 momentum rules
+Saved: 27 Dec 2026
+Note: research only, not investment advice. Exits and limits are the same in both rules.
+
+RULE COMPARISON
+===============
+Part          v3 (live, issues calls)                 v4 (test only, watchlist)
+------------  ---------------------------------------  ---------------------------------------------
+Breakout      New 52-week high (252-day lookback)      New 100-day high (shorter lookback)
+Trend         Close above 50-day average               Close above 50-day average
+Momentum      Not checked (the high is enough)        3-month return must be positive
+Market filter Nifty 50 above its 50-day average       Nifty 50 above its 50-day average AND
+                                                       market breadth at least 60% of stocks
+                                                       above their 50-day average
+Ranking       Nearest to the 52-week high              Highest 3-month return
+Same for both Price >= Rs 20, daily turnover >= Rs 5  Same
+              Cr, 1 call per day, exit at +6% target,
+              18% trailing stop below peak close,
+              18-day cap
+
+BACKTEST ON 2025-2026 PRICES (before costs)
+===========================================
+Item                      v3            v4
+------------------------  ------------  ------------
+Calls                     246           109
+Avg return                +2.84%        +2.93%
+Median return             +6.37%        +6.47%
+Win rate                  68.3%         66.1%
+Avg win / avg loss        +7.55% / -7.29%  +7.90% / -6.75%
+Worst call                -21.9%        -18.7%
+2025: calls, avg, win%    149, +2.56%, 63.8%  70, +1.97%, 57.1%
+2026: calls, avg, win%    97, +3.28%, 75.3%   39, +4.64%, 82.1%
+Active months / negative  20 / 2        12 / 1
+
+NOTES
+=====
+- v3 issues at most one buy call a day when no call on that stock is open.
+- v4 trades much less: the breadth filter (60%) blocks most days.
+- v4 is a watchlist test only and issues no calls. The live calls are v3.
+- Settings were chosen on the same 2025-2026 years, so live results can be weaker.
+- v3 exit split (246 calls): target 141 calls avg +8.56%, 18-day cap 97 calls avg
+  -3.67%, stop loss 8 calls avg -18.91%.

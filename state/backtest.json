@@ -1,0 +1,2252 @@
+{
+ "as_of": "2026-12-14",
+ "universe": 631,
+ "benchmark": "^CRSLDX",
+ "benchmark_curve": [
+  {
+   "date": "2024-04-01",
+   "invested": 10000,
+   "value": 10000
+  },
+  {
+   "date": "2024-04-08",
+   "invested": 20000,
+   "value": 20015
+  },
+  {
+   "date": "2024-04-15",
+   "invested": 30000,
+   "value": 29667
+  },
+  {
+   "date": "2024-04-22",
+   "invested": 40000,
+   "value": 40328
+  },
+  {
+   "date": "2024-04-29",
+   "invested": 50000,
+   "value": 50561
+  },
+  {
+   "date": "2024-05-06",
+   "invested": 60000,
+   "value": 59378
+  },
+  {
+   "date": "2024-05-13",
+   "invested": 70000,
+   "value": 71105
+  },
+  {
+   "date": "2024-05-20",
+   "invested": 80000,
+   "value": 82520
+  },
+  {
+   "date": "2024-05-27",
+   "invested": 90000,
+   "value": 91059
+  },
+  {
+   "date": "2024-06-03",
+   "invested": 100000,
+   "value": 103910
+  },
+  {
+   "date": "2024-06-10",
+   "invested": 110000,
+   "value": 116059
+  },
+  {
+   "date": "2024-06-17",
+   "invested": 120000,
+   "value": 126174
+  },
+  {
+   "date": "2024-06-24",
+   "invested": 130000,
+   "value": 138009
+  },
+  {
+   "date": "2024-07-01",
+   "invested": 140000,
+   "value": 150627
+  },
+  {
+   "date": "2024-07-08",
+   "invested": 150000,
+   "value": 161334
+  },
+  {
+   "date": "2024-07-15",
+   "invested": 160000,
+   "value": 169644
+  },
+  {
+   "date": "2024-07-22",
+   "invested": 170000,
+   "value": 182899
+  },
+  {
+   "date": "2024-07-29",
+   "invested": 180000,
+   "value": 192643
+  },
+  {
+   "date": "2024-08-05",
+   "invested": 190000,
+   "value": 199860
+  },
+  {
+   "date": "2024-08-12",
+   "invested": 200000,
+   "value": 211020
+  },
+  {
+   "date": "2024-08-19",
+   "invested": 210000,
+   "value": 224334
+  },
+  {
+   "date": "2024-08-26",
+   "invested": 220000,
+   "value": 237361
+  },
+  {
+   "date": "2024-09-02",
+   "invested": 230000,
+   "value": 244792
+  },
+  {
+   "date": "2024-09-09",
+   "invested": 240000,
+   "value": 259489
+  },
+  {
+   "date": "2024-09-16",
+   "invested": 250000,
+   "value": 272369
+  },
+  {
+   "date": "2024-09-23",
+   "invested": 260000,
+   "value": 285699
+  },
+  {
+   "date": "2024-09-30",
+   "invested": 270000,
+   "value": 284562
+  },
+  {
+   "date": "2024-10-07",
+   "invested": 280000,
+   "value": 295485
+  },
+  {
+   "date": "2024-10-14",
+   "invested": 290000,
+   "value": 303350
+  },
+  {
+   "date": "2024-10-21",
+   "invested": 300000,
+   "value": 301164
+  },
+  {
+   "date": "2024-10-28",
+   "invested": 310000,
+   "value": 315508
+  },
+  {
+   "date": "2024-11-04",
+   "invested": 320000,
+   "value": 323049
+  },
+  {
+   "date": "2024-11-11",
+   "invested": 330000,
+   "value": 323312
+  },
+  {
+   "date": "2024-11-18",
+   "invested": 340000,
+   "value": 337175
+  },
+  {
+   "date": "2024-11-25",
+   "invested": 350000,
+   "value": 354176
+  },
+  {
+   "date": "2024-12-02",
+   "invested": 360000,
+   "value": 373935
+  },
+  {
+   "date": "2024-12-09",
+   "invested": 370000,
+   "value": 384686
+  },
+  {
+   "date": "2024-12-16",
+   "invested": 380000,
+   "value": 377566
+  },
+  {
+   "date": "2024-12-23",
+   "invested": 390000,
+   "value": 389694
+  },
+  {
+   "date": "2024-12-30",
+   "invested": 400000,
+   "value": 404260
+  },
+  {
+   "date": "2025-01-06",
+   "invested": 410000,
+   "value": 398075
+  },
+  {
+   "date": "2025-01-13",
+   "invested": 420000,
+   "value": 405906
+  },
+  {
+   "date": "2025-01-20",
+   "invested": 430000,
+   "value": 409141
+  },
+  {
+   "date": "2025-01-27",
+   "invested": 440000,
+   "value": 424169
+  },
+  {
+   "date": "2025-02-03",
+   "invested": 450000,
+   "value": 435451
+  },
+  {
+   "date": "2025-02-10",
+   "invested": 460000,
+   "value": 425072
+  },
+  {
+   "date": "2025-02-17",
+   "invested": 470000,
+   "value": 436250
+  },
+  {
+   "date": "2025-02-24",
+   "invested": 480000,
+   "value": 429185
+  },
+  {
+   "date": "2025-03-03",
+   "invested": 490000,
+   "value": 451328
+  },
+  {
+   "date": "2025-03-10",
+   "invested": 500000,
+   "value": 455425
+  },
+  {
+   "date": "2025-03-17",
+   "invested": 510000,
+   "value": 490207
+  },
+  {
+   "date": "2025-03-24",
+   "invested": 520000,
+   "value": 501719
+  },
+  {
+   "date": "2025-03-31",
+   "invested": 530000,
+   "value": 499160
+  },
+  {
+   "date": "2025-04-07",
+   "invested": 540000,
+   "value": 507900
+  },
+  {
+   "date": "2025-04-14",
+   "invested": 550000,
+   "value": 540629
+  },
+  {
+   "date": "2025-04-21",
+   "invested": 560000,
+   "value": 554783
+  },
+  {
+   "date": "2025-04-28",
+   "invested": 570000,
+   "value": 568791
+  },
+  {
+   "date": "2025-05-05",
+   "invested": 580000,
+   "value": 570250
+  },
+  {
+   "date": "2025-05-12",
+   "invested": 590000,
+   "value": 611698
+  },
+  {
+   "date": "2025-05-19",
+   "invested": 600000,
+   "value": 619295
+  },
+  {
+   "date": "2025-05-26",
+   "invested": 610000,
+   "value": 629863
+  },
+  {
+   "date": "2025-06-02",
+   "invested": 620000,
+   "value": 649894
+  },
+  {
+   "date": "2025-06-09",
+   "invested": 630000,
+   "value": 652631
+  },
+  {
+   "date": "2025-06-16",
+   "invested": 640000,
+   "value": 666474
+  },
+  {
+   "date": "2025-06-23",
+   "invested": 650000,
+   "value": 693224
+  },
+  {
+   "date": "2025-06-30",
+   "invested": 660000,
+   "value": 701530
+  },
+  {
+   "date": "2025-07-07",
+   "invested": 670000,
+   "value": 703201
+  },
+  {
+   "date": "2025-07-14",
+   "invested": 680000,
+   "value": 712973
+  },
+  {
+   "date": "2025-07-21",
+   "invested": 690000,
+   "value": 714998
+  },
+  {
+   "date": "2025-07-28",
+   "invested": 700000,
+   "value": 714400
+  },
+  {
+   "date": "2025-08-04",
+   "invested": 710000,
+   "value": 717137
+  },
+  {
+   "date": "2025-08-11",
+   "invested": 720000,
+   "value": 734713
+  },
+  {
+   "date": "2025-08-18",
+   "invested": 730000,
+   "value": 754790
+  },
+  {
+   "date": "2025-08-25",
+   "invested": 740000,
+   "value": 747444
+  },
+  {
+   "date": "2025-09-01",
+   "invested": 750000,
+   "value": 769629
+  },
+  {
+   "date": "2025-09-08",
+   "invested": 760000,
+   "value": 791803
+  },
+  {
+   "date": "2025-09-15",
+   "invested": 770000,
+   "value": 811923
+  },
+  {
+   "date": "2025-09-22",
+   "invested": 780000,
+   "value": 795184
+  },
+  {
+   "date": "2025-09-29",
+   "invested": 790000,
+   "value": 816196
+  },
+  {
+   "date": "2025-10-06",
+   "invested": 800000,
+   "value": 837178
+  },
+  {
+   "date": "2025-10-13",
+   "invested": 810000,
+   "value": 856523
+  },
+  {
+   "date": "2025-10-20",
+   "invested": 820000,
+   "value": 869737
+  },
+  {
+   "date": "2025-10-27",
+   "invested": 830000,
+   "value": 880611
+  },
+  {
+   "date": "2025-11-03",
+   "invested": 840000,
+   "value": 883595
+  },
+  {
+   "date": "2025-11-10",
+   "invested": 850000,
+   "value": 905423
+  },
+  {
+   "date": "2025-11-17",
+   "invested": 860000,
+   "value": 913672
+  },
+  {
+   "date": "2025-11-24",
+   "invested": 870000,
+   "value": 929162
+  },
+  {
+   "date": "2025-12-01",
+   "invested": 880000,
+   "value": 935359
+  },
+  {
+   "date": "2025-12-08",
+   "invested": 890000,
+   "value": 941079
+  },
+  {
+   "date": "2025-12-15",
+   "invested": 900000,
+   "value": 949150
+  },
+  {
+   "date": "2025-12-22",
+   "invested": 910000,
+   "value": 963267
+  },
+  {
+   "date": "2025-12-29",
+   "invested": 920000,
+   "value": 986178
+  },
+  {
+   "date": "2026-01-05",
+   "invested": 930000,
+   "value": 970330
+  },
+  {
+   "date": "2026-01-12",
+   "invested": 940000,
+   "value": 981072
+  },
+  {
+   "date": "2026-01-19",
+   "invested": 950000,
+   "value": 958526
+  },
+  {
+   "date": "2026-01-26",
+   "invested": 960000,
+   "value": 984285
+  },
+  {
+   "date": "2026-02-02",
+   "invested": 970000,
+   "value": 1009403
+  },
+  {
+   "date": "2026-02-09",
+   "invested": 980000,
+   "value": 1014198
+  },
+  {
+   "date": "2026-02-16",
+   "invested": 990000,
+   "value": 1027758
+  },
+  {
+   "date": "2026-02-23",
+   "invested": 1000000,
+   "value": 1027736
+  },
+  {
+   "date": "2026-03-02",
+   "invested": 1010000,
+   "value": 1007323
+  },
+  {
+   "date": "2026-03-09",
+   "invested": 1020000,
+   "value": 968479
+  },
+  {
+   "date": "2026-03-16",
+   "invested": 1030000,
+   "value": 975613
+  },
+  {
+   "date": "2026-03-23",
+   "invested": 1040000,
+   "value": 971535
+  },
+  {
+   "date": "2026-03-30",
+   "invested": 1050000,
+   "value": 977755
+  },
+  {
+   "date": "2026-04-06",
+   "invested": 1060000,
+   "value": 1053522
+  },
+  {
+   "date": "2026-04-13",
+   "invested": 1070000,
+   "value": 1088162
+  },
+  {
+   "date": "2026-04-20",
+   "invested": 1080000,
+   "value": 1083919
+  },
+  {
+   "date": "2026-04-27",
+   "invested": 1090000,
+   "value": 1099370
+  },
+  {
+   "date": "2026-05-04",
+   "invested": 1100000,
+   "value": 1130312
+  },
+  {
+   "date": "2026-05-11",
+   "invested": 1110000,
+   "value": 1111731
+  },
+  {
+   "date": "2026-05-18",
+   "invested": 1120000,
+   "value": 1127659
+  },
+  {
+   "date": "2026-05-25",
+   "invested": 1130000,
+   "value": 1137943
+  },
+  {
+   "date": "2026-06-01",
+   "invested": 1140000,
+   "value": 1138317
+  },
+  {
+   "date": "2026-06-08",
+   "invested": 1150000,
+   "value": 1155130
+  },
+  {
+   "date": "2026-06-15",
+   "invested": 1160000,
+   "value": 1192955
+  },
+  {
+   "date": "2026-06-22",
+   "invested": 1170000,
+   "value": 1201383
+  },
+  {
+   "date": "2026-06-29",
+   "invested": 1180000,
+   "value": 1221126
+  },
+  {
+   "date": "2026-07-06",
+   "invested": 1190000,
+   "value": 1233603
+  },
+  {
+   "date": "2026-07-13",
+   "invested": 1200000,
+   "value": 1242963
+  },
+  {
+   "date": "2026-07-20",
+   "invested": 1210000,
+   "value": 1230433
+  },
+  {
+   "date": "2026-07-27",
+   "invested": 1220000,
+   "value": 1269828
+  },
+  {
+   "date": "2026-08-03",
+   "invested": 1230000,
+   "value": 1293435
+  },
+  {
+   "date": "2026-08-10",
+   "invested": 1240000,
+   "value": 1297042
+  },
+  {
+   "date": "2026-08-17",
+   "invested": 1250000,
+   "value": 1303491
+  },
+  {
+   "date": "2026-08-24",
+   "invested": 1260000,
+   "value": 1313394
+  },
+  {
+   "date": "2026-08-31",
+   "invested": 1270000,
+   "value": 1308077
+  },
+  {
+   "date": "2026-09-07",
+   "invested": 1280000,
+   "value": 1296271
+  },
+  {
+   "date": "2026-09-14",
+   "invested": 1290000,
+   "value": 1304800
+  },
+  {
+   "date": "2026-09-21",
+   "invested": 1300000,
+   "value": 1301258
+  },
+  {
+   "date": "2026-09-28",
+   "invested": 1310000,
+   "value": 1268326
+  },
+  {
+   "date": "2026-10-05",
+   "invested": 1320000,
+   "value": 1278843
+  },
+  {
+   "date": "2026-10-12",
+   "invested": 1330000,
+   "value": 1312435
+  },
+  {
+   "date": "2026-10-19",
+   "invested": 1340000,
+   "value": 1272787
+  },
+  {
+   "date": "2026-10-26",
+   "invested": 1350000,
+   "value": 1310604
+  },
+  {
+   "date": "2026-11-02",
+   "invested": 1360000,
+   "value": 1414042
+  },
+  {
+   "date": "2026-11-09",
+   "invested": 1370000,
+   "value": 1440756
+  },
+  {
+   "date": "2026-11-16",
+   "invested": 1380000,
+   "value": 1472281
+  },
+  {
+   "date": "2026-11-23",
+   "invested": 1390000,
+   "value": 1473758
+  },
+  {
+   "date": "2026-11-30",
+   "invested": 1400000,
+   "value": 1490952
+  },
+  {
+   "date": "2026-12-07",
+   "invested": 1410000,
+   "value": 1510926
+  },
+  {
+   "date": "2026-12-14",
+   "invested": 1420000,
+   "value": 1514365
+  }
+ ],
+ "windows": {
+  "full": {
+   "start": "2024-04-01",
+   "end": "2026-12-14",
+   "weeks": 142,
+   "invested": 1420000,
+   "value": 1750675,
+   "gain": 330675,
+   "return_pct": 23.3,
+   "xirr": 16.2,
+   "max_dd": -4.2,
+   "years": 2.7,
+   "bench_value": 1514365,
+   "bench_xirr": 4.8,
+   "bench_return": 6.6
+  },
+  "1y": {
+   "start": "2025-12-15",
+   "end": "2026-12-14",
+   "weeks": 53,
+   "invested": 530000,
+   "value": 727002,
+   "gain": 197002,
+   "return_pct": 37.2,
+   "xirr": 82.8,
+   "max_dd": -1.4,
+   "years": 1.0,
+   "bench_value": 575215,
+   "bench_xirr": 17.6,
+   "bench_return": 8.5
+  },
+  "2y": {
+   "start": "2024-12-16",
+   "end": "2026-12-14",
+   "weeks": 105,
+   "invested": 1050000,
+   "value": 1353403,
+   "gain": 303403,
+   "return_pct": 28.9,
+   "xirr": 27.7,
+   "max_dd": -1.9,
+   "years": 1.99,
+   "bench_value": 1146799,
+   "bench_xirr": 9.1,
+   "bench_return": 9.2
+  }
+ },
+ "yearly": [
+  {
+   "year": "2024",
+   "invested": 400000,
+   "value": 437572,
+   "return_pct": 9.4
+  },
+  {
+   "year": "2025",
+   "invested": 920000,
+   "value": 1117737,
+   "return_pct": 21.5
+  },
+  {
+   "year": "2026",
+   "invested": 1420000,
+   "value": 1750675,
+   "return_pct": 23.3
+  }
+ ],
+ "book": [
+  {
+   "symbol": "GPPL",
+   "qty": 715.48,
+   "cost": 113333,
+   "price": 162.09,
+   "value": 115972,
+   "pnl_pct": 2.3,
+   "first_buy": "2026-06-08"
+  },
+  {
+   "symbol": "GESHIP",
+   "qty": 48.337,
+   "cost": 73333,
+   "price": 1545.0,
+   "value": 74681,
+   "pnl_pct": 1.8,
+   "first_buy": "2026-09-07"
+  },
+  {
+   "symbol": "HEROMOTOCO",
+   "qty": 11.164,
+   "cost": 60000,
+   "price": 5338.0,
+   "value": 59592,
+   "pnl_pct": -0.7,
+   "first_buy": "2026-10-12"
+  },
+  {
+   "symbol": "ENGINERSIN",
+   "qty": 165.776,
+   "cost": 40000,
+   "price": 303.4,
+   "value": 50296,
+   "pnl_pct": 25.7,
+   "first_buy": "2026-10-19"
+  },
+  {
+   "symbol": "BLS",
+   "qty": 168.798,
+   "cost": 40000,
+   "price": 290.2,
+   "value": 48985,
+   "pnl_pct": 22.5,
+   "first_buy": "2026-12-07"
+  },
+  {
+   "symbol": "BALUFORGE",
+   "qty": 90.406,
+   "cost": 40000,
+   "price": 509.15,
+   "value": 46030,
+   "pnl_pct": 15.1,
+   "first_buy": "2026-10-26"
+  },
+  {
+   "symbol": "LUPIN",
+   "qty": 17.505,
+   "cost": 40000,
+   "price": 2285.0,
+   "value": 40000,
+   "pnl_pct": 0.0,
+   "first_buy": "2026-12-14"
+  },
+  {
+   "symbol": "ZENSARTECH",
+   "qty": 45.988,
+   "cost": 20000,
+   "price": 561.9,
+   "value": 25840,
+   "pnl_pct": 29.2,
+   "first_buy": "2026-09-21"
+  },
+  {
+   "symbol": "ASHOKA",
+   "qty": 176.243,
+   "cost": 20000,
+   "price": 106.02,
+   "value": 18685,
+   "pnl_pct": -6.6,
+   "first_buy": "2026-11-23"
+  }
+ ],
+ "holdings": 9,
+ "buys": 269,
+ "unique_names": 43,
+ "names": [
+  "ABSLAMC",
+  "AIIL",
+  "ASHOKA",
+  "BALUFORGE",
+  "BLS",
+  "CMPDI",
+  "CMSINFO",
+  "EMMVEE",
+  "ENGINERSIN",
+  "ESCORTS",
+  "FINPIPE",
+  "FORCEMOT",
+  "GESHIP",
+  "GODFRYPHLP",
+  "GPIL",
+  "GPPL",
+  "GRAPHITE",
+  "GRWRHITECH",
+  "HEROMOTOCO",
+  "IGL",
+  "IIFLCAPS",
+  "IMFA",
+  "JUSTDIAL",
+  "KANSAINER",
+  "KNRCON",
+  "LUPIN",
+  "MGL",
+  "MOIL",
+  "MSTCLTD",
+  "NATCOPHARM",
+  "NATIONALUM",
+  "NAVA",
+  "NMDC",
+  "OSWALPUMPS",
+  "SANDUMA",
+  "SHARDACROP",
+  "SHAREINDIA",
+  "SHRIPISTON",
+  "SUDARSCHEM",
+  "SUNTV",
+  "WEBELSOLAR",
+  "WELCORP",
+  "ZENSARTECH"
+ ],
+ "weeks": 142,
+ "weeks_with_buys": 116,
+ "hit_rate": 66.7,
+ "curve": [
+  {
+   "date": "2024-04-01",
+   "invested": 10000,
+   "value": 10000,
+   "cash": 0,
+   "holdings_value": 10000,
+   "n_holdings": 4
+  },
+  {
+   "date": "2024-04-08",
+   "invested": 20000,
+   "value": 19801,
+   "cash": 0,
+   "holdings_value": 19801,
+   "n_holdings": 8
+  },
+  {
+   "date": "2024-04-15",
+   "invested": 30000,
+   "value": 29811,
+   "cash": 0,
+   "holdings_value": 29811,
+   "n_holdings": 12
+  },
+  {
+   "date": "2024-04-22",
+   "invested": 40000,
+   "value": 41813,
+   "cash": 0,
+   "holdings_value": 41813,
+   "n_holdings": 16
+  },
+  {
+   "date": "2024-04-29",
+   "invested": 50000,
+   "value": 52017,
+   "cash": 0,
+   "holdings_value": 52017,
+   "n_holdings": 16
+  },
+  {
+   "date": "2024-05-06",
+   "invested": 60000,
+   "value": 60229,
+   "cash": 0,
+   "holdings_value": 60229,
+   "n_holdings": 15
+  },
+  {
+   "date": "2024-05-13",
+   "invested": 70000,
+   "value": 72781,
+   "cash": 0,
+   "holdings_value": 72781,
+   "n_holdings": 15
+  },
+  {
+   "date": "2024-05-20",
+   "invested": 80000,
+   "value": 82353,
+   "cash": 0,
+   "holdings_value": 82353,
+   "n_holdings": 17
+  },
+  {
+   "date": "2024-05-27",
+   "invested": 90000,
+   "value": 92800,
+   "cash": 0,
+   "holdings_value": 92800,
+   "n_holdings": 17
+  },
+  {
+   "date": "2024-06-03",
+   "invested": 100000,
+   "value": 109863,
+   "cash": 0,
+   "holdings_value": 109863,
+   "n_holdings": 18
+  },
+  {
+   "date": "2024-06-10",
+   "invested": 110000,
+   "value": 126664,
+   "cash": 0,
+   "holdings_value": 126664,
+   "n_holdings": 18
+  },
+  {
+   "date": "2024-06-17",
+   "invested": 120000,
+   "value": 137409,
+   "cash": 0,
+   "holdings_value": 137409,
+   "n_holdings": 18
+  },
+  {
+   "date": "2024-06-24",
+   "invested": 130000,
+   "value": 146086,
+   "cash": 0,
+   "holdings_value": 146086,
+   "n_holdings": 16
+  },
+  {
+   "date": "2024-07-01",
+   "invested": 140000,
+   "value": 160043,
+   "cash": 0,
+   "holdings_value": 160043,
+   "n_holdings": 17
+  },
+  {
+   "date": "2024-07-08",
+   "invested": 150000,
+   "value": 172473,
+   "cash": 0,
+   "holdings_value": 172473,
+   "n_holdings": 17
+  },
+  {
+   "date": "2024-07-15",
+   "invested": 160000,
+   "value": 179509,
+   "cash": 0,
+   "holdings_value": 179509,
+   "n_holdings": 16
+  },
+  {
+   "date": "2024-07-22",
+   "invested": 170000,
+   "value": 198089,
+   "cash": 0,
+   "holdings_value": 198089,
+   "n_holdings": 16
+  },
+  {
+   "date": "2024-07-29",
+   "invested": 180000,
+   "value": 215080,
+   "cash": 0,
+   "holdings_value": 215080,
+   "n_holdings": 15
+  },
+  {
+   "date": "2024-08-05",
+   "invested": 190000,
+   "value": 229069,
+   "cash": 0,
+   "holdings_value": 229069,
+   "n_holdings": 17
+  },
+  {
+   "date": "2024-08-12",
+   "invested": 200000,
+   "value": 234237,
+   "cash": 30181,
+   "holdings_value": 204056,
+   "n_holdings": 14
+  },
+  {
+   "date": "2024-08-19",
+   "invested": 210000,
+   "value": 257734,
+   "cash": 181,
+   "holdings_value": 257553,
+   "n_holdings": 15
+  },
+  {
+   "date": "2024-08-26",
+   "invested": 220000,
+   "value": 271644,
+   "cash": 0,
+   "holdings_value": 271644,
+   "n_holdings": 16
+  },
+  {
+   "date": "2024-09-02",
+   "invested": 230000,
+   "value": 283898,
+   "cash": 0,
+   "holdings_value": 283898,
+   "n_holdings": 16
+  },
+  {
+   "date": "2024-09-09",
+   "invested": 240000,
+   "value": 301138,
+   "cash": 0,
+   "holdings_value": 301138,
+   "n_holdings": 16
+  },
+  {
+   "date": "2024-09-16",
+   "invested": 250000,
+   "value": 314455,
+   "cash": 0,
+   "holdings_value": 314455,
+   "n_holdings": 15
+  },
+  {
+   "date": "2024-09-23",
+   "invested": 260000,
+   "value": 325647,
+   "cash": 0,
+   "holdings_value": 325647,
+   "n_holdings": 15
+  },
+  {
+   "date": "2024-09-30",
+   "invested": 270000,
+   "value": 325747,
+   "cash": 29192,
+   "holdings_value": 296555,
+   "n_holdings": 12
+  },
+  {
+   "date": "2024-10-07",
+   "invested": 280000,
+   "value": 335358,
+   "cash": 0,
+   "holdings_value": 335358,
+   "n_holdings": 12
+  },
+  {
+   "date": "2024-10-14",
+   "invested": 290000,
+   "value": 338284,
+   "cash": 17729,
+   "holdings_value": 320555,
+   "n_holdings": 10
+  },
+  {
+   "date": "2024-10-21",
+   "invested": 300000,
+   "value": 323968,
+   "cash": 247109,
+   "holdings_value": 76858,
+   "n_holdings": 6
+  },
+  {
+   "date": "2024-10-28",
+   "invested": 310000,
+   "value": 339298,
+   "cash": 217109,
+   "holdings_value": 122189,
+   "n_holdings": 7
+  },
+  {
+   "date": "2024-11-04",
+   "invested": 320000,
+   "value": 346820,
+   "cash": 193707,
+   "holdings_value": 153113,
+   "n_holdings": 7
+  },
+  {
+   "date": "2024-11-11",
+   "invested": 330000,
+   "value": 352398,
+   "cash": 163707,
+   "holdings_value": 188690,
+   "n_holdings": 7
+  },
+  {
+   "date": "2024-11-18",
+   "invested": 340000,
+   "value": 363642,
+   "cash": 173707,
+   "holdings_value": 189935,
+   "n_holdings": 7
+  },
+  {
+   "date": "2024-11-25",
+   "invested": 350000,
+   "value": 381918,
+   "cash": 143707,
+   "holdings_value": 238211,
+   "n_holdings": 9
+  },
+  {
+   "date": "2024-12-02",
+   "invested": 360000,
+   "value": 398698,
+   "cash": 113707,
+   "holdings_value": 284991,
+   "n_holdings": 10
+  },
+  {
+   "date": "2024-12-09",
+   "invested": 370000,
+   "value": 415092,
+   "cash": 88084,
+   "holdings_value": 327009,
+   "n_holdings": 9
+  },
+  {
+   "date": "2024-12-16",
+   "invested": 380000,
+   "value": 407272,
+   "cash": 145809,
+   "holdings_value": 261463,
+   "n_holdings": 9
+  },
+  {
+   "date": "2024-12-23",
+   "invested": 390000,
+   "value": 416002,
+   "cash": 175116,
+   "holdings_value": 240886,
+   "n_holdings": 8
+  },
+  {
+   "date": "2024-12-30",
+   "invested": 400000,
+   "value": 437572,
+   "cash": 145116,
+   "holdings_value": 292456,
+   "n_holdings": 9
+  },
+  {
+   "date": "2025-01-06",
+   "invested": 410000,
+   "value": 429294,
+   "cash": 221787,
+   "holdings_value": 207507,
+   "n_holdings": 7
+  },
+  {
+   "date": "2025-01-13",
+   "invested": 420000,
+   "value": 430759,
+   "cash": 351405,
+   "holdings_value": 79355,
+   "n_holdings": 1
+  },
+  {
+   "date": "2025-01-20",
+   "invested": 430000,
+   "value": 434596,
+   "cash": 394596,
+   "holdings_value": 40000,
+   "n_holdings": 1
+  },
+  {
+   "date": "2025-01-27",
+   "invested": 440000,
+   "value": 442948,
+   "cash": 364596,
+   "holdings_value": 78352,
+   "n_holdings": 2
+  },
+  {
+   "date": "2025-02-03",
+   "invested": 450000,
+   "value": 456556,
+   "cash": 374596,
+   "holdings_value": 81960,
+   "n_holdings": 2
+  },
+  {
+   "date": "2025-02-10",
+   "invested": 460000,
+   "value": 455883,
+   "cash": 417268,
+   "holdings_value": 38615,
+   "n_holdings": 1
+  },
+  {
+   "date": "2025-02-17",
+   "invested": 470000,
+   "value": 463215,
+   "cash": 423215,
+   "holdings_value": 40000,
+   "n_holdings": 3
+  },
+  {
+   "date": "2025-02-24",
+   "invested": 480000,
+   "value": 470420,
+   "cash": 433215,
+   "holdings_value": 37205,
+   "n_holdings": 3
+  },
+  {
+   "date": "2025-03-03",
+   "invested": 490000,
+   "value": 480949,
+   "cash": 443215,
+   "holdings_value": 37734,
+   "n_holdings": 3
+  },
+  {
+   "date": "2025-03-10",
+   "invested": 500000,
+   "value": 490144,
+   "cash": 465056,
+   "holdings_value": 25088,
+   "n_holdings": 2
+  },
+  {
+   "date": "2025-03-17",
+   "invested": 510000,
+   "value": 501962,
+   "cash": 435056,
+   "holdings_value": 66906,
+   "n_holdings": 2
+  },
+  {
+   "date": "2025-03-24",
+   "invested": 520000,
+   "value": 512964,
+   "cash": 405056,
+   "holdings_value": 107908,
+   "n_holdings": 4
+  },
+  {
+   "date": "2025-03-31",
+   "invested": 530000,
+   "value": 519091,
+   "cash": 415056,
+   "holdings_value": 104035,
+   "n_holdings": 4
+  },
+  {
+   "date": "2025-04-07",
+   "invested": 540000,
+   "value": 522406,
+   "cash": 414265,
+   "holdings_value": 108141,
+   "n_holdings": 5
+  },
+  {
+   "date": "2025-04-14",
+   "invested": 550000,
+   "value": 535007,
+   "cash": 384265,
+   "holdings_value": 150742,
+   "n_holdings": 7
+  },
+  {
+   "date": "2025-04-21",
+   "invested": 560000,
+   "value": 545215,
+   "cash": 354265,
+   "holdings_value": 190950,
+   "n_holdings": 8
+  },
+  {
+   "date": "2025-04-28",
+   "invested": 570000,
+   "value": 561496,
+   "cash": 324265,
+   "holdings_value": 237231,
+   "n_holdings": 8
+  },
+  {
+   "date": "2025-05-05",
+   "invested": 580000,
+   "value": 566661,
+   "cash": 294265,
+   "holdings_value": 272396,
+   "n_holdings": 8
+  },
+  {
+   "date": "2025-05-12",
+   "invested": 590000,
+   "value": 609081,
+   "cash": 264265,
+   "holdings_value": 344816,
+   "n_holdings": 10
+  },
+  {
+   "date": "2025-05-19",
+   "invested": 600000,
+   "value": 617283,
+   "cash": 234265,
+   "holdings_value": 383018,
+   "n_holdings": 12
+  },
+  {
+   "date": "2025-05-26",
+   "invested": 610000,
+   "value": 657039,
+   "cash": 204265,
+   "holdings_value": 452774,
+   "n_holdings": 14
+  },
+  {
+   "date": "2025-06-02",
+   "invested": 620000,
+   "value": 677874,
+   "cash": 214265,
+   "holdings_value": 463609,
+   "n_holdings": 14
+  },
+  {
+   "date": "2025-06-09",
+   "invested": 630000,
+   "value": 686774,
+   "cash": 184265,
+   "holdings_value": 502509,
+   "n_holdings": 15
+  },
+  {
+   "date": "2025-06-16",
+   "invested": 640000,
+   "value": 703963,
+   "cash": 154265,
+   "holdings_value": 549698,
+   "n_holdings": 15
+  },
+  {
+   "date": "2025-06-23",
+   "invested": 650000,
+   "value": 734801,
+   "cash": 124265,
+   "holdings_value": 610536,
+   "n_holdings": 15
+  },
+  {
+   "date": "2025-06-30",
+   "invested": 660000,
+   "value": 745965,
+   "cash": 134265,
+   "holdings_value": 611700,
+   "n_holdings": 15
+  },
+  {
+   "date": "2025-07-07",
+   "invested": 670000,
+   "value": 763664,
+   "cash": 104265,
+   "holdings_value": 659399,
+   "n_holdings": 15
+  },
+  {
+   "date": "2025-07-14",
+   "invested": 680000,
+   "value": 784554,
+   "cash": 74265,
+   "holdings_value": 710289,
+   "n_holdings": 15
+  },
+  {
+   "date": "2025-07-21",
+   "invested": 690000,
+   "value": 784127,
+   "cash": 192429,
+   "holdings_value": 591698,
+   "n_holdings": 11
+  },
+  {
+   "date": "2025-07-28",
+   "invested": 700000,
+   "value": 773386,
+   "cash": 269228,
+   "holdings_value": 504158,
+   "n_holdings": 10
+  },
+  {
+   "date": "2025-08-04",
+   "invested": 710000,
+   "value": 792646,
+   "cash": 261647,
+   "holdings_value": 530999,
+   "n_holdings": 10
+  },
+  {
+   "date": "2025-08-11",
+   "invested": 720000,
+   "value": 820471,
+   "cash": 251975,
+   "holdings_value": 568495,
+   "n_holdings": 9
+  },
+  {
+   "date": "2025-08-18",
+   "invested": 730000,
+   "value": 843093,
+   "cash": 221975,
+   "holdings_value": 621118,
+   "n_holdings": 9
+  },
+  {
+   "date": "2025-08-25",
+   "invested": 740000,
+   "value": 853487,
+   "cash": 306263,
+   "holdings_value": 547225,
+   "n_holdings": 8
+  },
+  {
+   "date": "2025-09-01",
+   "invested": 750000,
+   "value": 865870,
+   "cash": 429985,
+   "holdings_value": 435886,
+   "n_holdings": 7
+  },
+  {
+   "date": "2025-09-08",
+   "invested": 760000,
+   "value": 886013,
+   "cash": 399985,
+   "holdings_value": 486028,
+   "n_holdings": 7
+  },
+  {
+   "date": "2025-09-15",
+   "invested": 770000,
+   "value": 898345,
+   "cash": 388992,
+   "holdings_value": 509353,
+   "n_holdings": 7
+  },
+  {
+   "date": "2025-09-22",
+   "invested": 780000,
+   "value": 889419,
+   "cash": 398992,
+   "holdings_value": 490426,
+   "n_holdings": 7
+  },
+  {
+   "date": "2025-09-29",
+   "invested": 790000,
+   "value": 927330,
+   "cash": 408992,
+   "holdings_value": 518338,
+   "n_holdings": 7
+  },
+  {
+   "date": "2025-10-06",
+   "invested": 800000,
+   "value": 949116,
+   "cash": 378992,
+   "holdings_value": 570124,
+   "n_holdings": 7
+  },
+  {
+   "date": "2025-10-13",
+   "invested": 810000,
+   "value": 938170,
+   "cash": 406472,
+   "holdings_value": 531698,
+   "n_holdings": 7
+  },
+  {
+   "date": "2025-10-20",
+   "invested": 820000,
+   "value": 943256,
+   "cash": 416472,
+   "holdings_value": 526784,
+   "n_holdings": 7
+  },
+  {
+   "date": "2025-10-27",
+   "invested": 830000,
+   "value": 948341,
+   "cash": 564934,
+   "holdings_value": 383407,
+   "n_holdings": 9
+  },
+  {
+   "date": "2025-11-03",
+   "invested": 840000,
+   "value": 952459,
+   "cash": 534934,
+   "holdings_value": 417525,
+   "n_holdings": 9
+  },
+  {
+   "date": "2025-11-10",
+   "invested": 850000,
+   "value": 982741,
+   "cash": 514019,
+   "holdings_value": 468722,
+   "n_holdings": 9
+  },
+  {
+   "date": "2025-11-17",
+   "invested": 860000,
+   "value": 977064,
+   "cash": 547931,
+   "holdings_value": 429134,
+   "n_holdings": 7
+  },
+  {
+   "date": "2025-11-24",
+   "invested": 870000,
+   "value": 992336,
+   "cash": 517931,
+   "holdings_value": 474406,
+   "n_holdings": 10
+  },
+  {
+   "date": "2025-12-01",
+   "invested": 880000,
+   "value": 1015315,
+   "cash": 523528,
+   "holdings_value": 491786,
+   "n_holdings": 8
+  },
+  {
+   "date": "2025-12-08",
+   "invested": 890000,
+   "value": 1029804,
+   "cash": 493528,
+   "holdings_value": 536275,
+   "n_holdings": 8
+  },
+  {
+   "date": "2025-12-15",
+   "invested": 900000,
+   "value": 1033673,
+   "cash": 516630,
+   "holdings_value": 517043,
+   "n_holdings": 7
+  },
+  {
+   "date": "2025-12-22",
+   "invested": 910000,
+   "value": 1084209,
+   "cash": 486630,
+   "holdings_value": 597579,
+   "n_holdings": 9
+  },
+  {
+   "date": "2025-12-29",
+   "invested": 920000,
+   "value": 1117737,
+   "cash": 456630,
+   "holdings_value": 661107,
+   "n_holdings": 9
+  },
+  {
+   "date": "2026-01-05",
+   "invested": 930000,
+   "value": 1117650,
+   "cash": 445378,
+   "holdings_value": 672272,
+   "n_holdings": 7
+  },
+  {
+   "date": "2026-01-12",
+   "invested": 940000,
+   "value": 1141305,
+   "cash": 455378,
+   "holdings_value": 685927,
+   "n_holdings": 7
+  },
+  {
+   "date": "2026-01-19",
+   "invested": 950000,
+   "value": 1125483,
+   "cash": 537613,
+   "holdings_value": 587869,
+   "n_holdings": 4
+  },
+  {
+   "date": "2026-01-26",
+   "invested": 960000,
+   "value": 1138069,
+   "cash": 507613,
+   "holdings_value": 630456,
+   "n_holdings": 4
+  },
+  {
+   "date": "2026-02-02",
+   "invested": 970000,
+   "value": 1171339,
+   "cash": 477613,
+   "holdings_value": 693725,
+   "n_holdings": 4
+  },
+  {
+   "date": "2026-02-09",
+   "invested": 980000,
+   "value": 1167563,
+   "cash": 447613,
+   "holdings_value": 719949,
+   "n_holdings": 7
+  },
+  {
+   "date": "2026-02-16",
+   "invested": 990000,
+   "value": 1178053,
+   "cash": 417613,
+   "holdings_value": 760439,
+   "n_holdings": 7
+  },
+  {
+   "date": "2026-02-23",
+   "invested": 1000000,
+   "value": 1213762,
+   "cash": 399554,
+   "holdings_value": 814208,
+   "n_holdings": 7
+  },
+  {
+   "date": "2026-03-02",
+   "invested": 1010000,
+   "value": 1247777,
+   "cash": 386759,
+   "holdings_value": 861018,
+   "n_holdings": 6
+  },
+  {
+   "date": "2026-03-09",
+   "invested": 1020000,
+   "value": 1236322,
+   "cash": 381544,
+   "holdings_value": 854778,
+   "n_holdings": 5
+  },
+  {
+   "date": "2026-03-16",
+   "invested": 1030000,
+   "value": 1232964,
+   "cash": 351544,
+   "holdings_value": 881420,
+   "n_holdings": 5
+  },
+  {
+   "date": "2026-03-23",
+   "invested": 1040000,
+   "value": 1233536,
+   "cash": 349776,
+   "holdings_value": 883759,
+   "n_holdings": 5
+  },
+  {
+   "date": "2026-03-30",
+   "invested": 1050000,
+   "value": 1286937,
+   "cash": 319776,
+   "holdings_value": 967160,
+   "n_holdings": 6
+  },
+  {
+   "date": "2026-04-06",
+   "invested": 1060000,
+   "value": 1358160,
+   "cash": 289776,
+   "holdings_value": 1068384,
+   "n_holdings": 9
+  },
+  {
+   "date": "2026-04-13",
+   "invested": 1070000,
+   "value": 1423402,
+   "cash": 259776,
+   "holdings_value": 1163625,
+   "n_holdings": 12
+  },
+  {
+   "date": "2026-04-20",
+   "invested": 1080000,
+   "value": 1431936,
+   "cash": 229776,
+   "holdings_value": 1202160,
+   "n_holdings": 15
+  },
+  {
+   "date": "2026-04-27",
+   "invested": 1090000,
+   "value": 1414105,
+   "cash": 199776,
+   "holdings_value": 1214329,
+   "n_holdings": 15
+  },
+  {
+   "date": "2026-05-04",
+   "invested": 1100000,
+   "value": 1457653,
+   "cash": 169776,
+   "holdings_value": 1287877,
+   "n_holdings": 15
+  },
+  {
+   "date": "2026-05-11",
+   "invested": 1110000,
+   "value": 1479002,
+   "cash": 176275,
+   "holdings_value": 1302727,
+   "n_holdings": 13
+  },
+  {
+   "date": "2026-05-18",
+   "invested": 1120000,
+   "value": 1472167,
+   "cash": 181808,
+   "holdings_value": 1290359,
+   "n_holdings": 12
+  },
+  {
+   "date": "2026-05-25",
+   "invested": 1130000,
+   "value": 1492550,
+   "cash": 311069,
+   "holdings_value": 1181480,
+   "n_holdings": 10
+  },
+  {
+   "date": "2026-06-01",
+   "invested": 1140000,
+   "value": 1493381,
+   "cash": 281069,
+   "holdings_value": 1212312,
+   "n_holdings": 13
+  },
+  {
+   "date": "2026-06-08",
+   "invested": 1150000,
+   "value": 1472855,
+   "cash": 725278,
+   "holdings_value": 747576,
+   "n_holdings": 13
+  },
+  {
+   "date": "2026-06-15",
+   "invested": 1160000,
+   "value": 1484022,
+   "cash": 695278,
+   "holdings_value": 788744,
+   "n_holdings": 15
+  },
+  {
+   "date": "2026-06-22",
+   "invested": 1170000,
+   "value": 1476439,
+   "cash": 665278,
+   "holdings_value": 811161,
+   "n_holdings": 16
+  },
+  {
+   "date": "2026-06-29",
+   "invested": 1180000,
+   "value": 1498008,
+   "cash": 635278,
+   "holdings_value": 862729,
+   "n_holdings": 17
+  },
+  {
+   "date": "2026-07-06",
+   "invested": 1190000,
+   "value": 1504547,
+   "cash": 614361,
+   "holdings_value": 890186,
+   "n_holdings": 16
+  },
+  {
+   "date": "2026-07-13",
+   "invested": 1200000,
+   "value": 1499593,
+   "cash": 1060702,
+   "holdings_value": 438891,
+   "n_holdings": 14
+  },
+  {
+   "date": "2026-07-20",
+   "invested": 1210000,
+   "value": 1498349,
+   "cash": 1138416,
+   "holdings_value": 359934,
+   "n_holdings": 11
+  },
+  {
+   "date": "2026-07-27",
+   "invested": 1220000,
+   "value": 1516234,
+   "cash": 1184750,
+   "holdings_value": 331484,
+   "n_holdings": 9
+  },
+  {
+   "date": "2026-08-03",
+   "invested": 1230000,
+   "value": 1530055,
+   "cash": 1194750,
+   "holdings_value": 335305,
+   "n_holdings": 9
+  },
+  {
+   "date": "2026-08-10",
+   "invested": 1240000,
+   "value": 1540956,
+   "cash": 1164750,
+   "holdings_value": 376206,
+   "n_holdings": 10
+  },
+  {
+   "date": "2026-08-17",
+   "invested": 1250000,
+   "value": 1563567,
+   "cash": 1179380,
+   "holdings_value": 384187,
+   "n_holdings": 10
+  },
+  {
+   "date": "2026-08-24",
+   "invested": 1260000,
+   "value": 1577479,
+   "cash": 1200840,
+   "holdings_value": 376639,
+   "n_holdings": 9
+  },
+  {
+   "date": "2026-08-31",
+   "invested": 1270000,
+   "value": 1585382,
+   "cash": 1227898,
+   "holdings_value": 357484,
+   "n_holdings": 8
+  },
+  {
+   "date": "2026-09-07",
+   "invested": 1280000,
+   "value": 1590374,
+   "cash": 1244589,
+   "holdings_value": 345785,
+   "n_holdings": 7
+  },
+  {
+   "date": "2026-09-14",
+   "invested": 1290000,
+   "value": 1596554,
+   "cash": 1258625,
+   "holdings_value": 337929,
+   "n_holdings": 6
+  },
+  {
+   "date": "2026-09-21",
+   "invested": 1300000,
+   "value": 1617136,
+   "cash": 1228625,
+   "holdings_value": 388511,
+   "n_holdings": 8
+  },
+  {
+   "date": "2026-09-28",
+   "invested": 1310000,
+   "value": 1620833,
+   "cash": 1337011,
+   "holdings_value": 283822,
+   "n_holdings": 7
+  },
+  {
+   "date": "2026-10-05",
+   "invested": 1320000,
+   "value": 1631259,
+   "cash": 1324625,
+   "holdings_value": 306633,
+   "n_holdings": 6
+  },
+  {
+   "date": "2026-10-12",
+   "invested": 1330000,
+   "value": 1638968,
+   "cash": 1317140,
+   "holdings_value": 321828,
+   "n_holdings": 6
+  },
+  {
+   "date": "2026-10-19",
+   "invested": 1340000,
+   "value": 1638590,
+   "cash": 1347041,
+   "holdings_value": 291550,
+   "n_holdings": 6
+  },
+  {
+   "date": "2026-10-26",
+   "invested": 1350000,
+   "value": 1655390,
+   "cash": 1317041,
+   "holdings_value": 338350,
+   "n_holdings": 7
+  },
+  {
+   "date": "2026-11-02",
+   "invested": 1360000,
+   "value": 1695267,
+   "cash": 1287041,
+   "holdings_value": 408227,
+   "n_holdings": 7
+  },
+  {
+   "date": "2026-11-09",
+   "invested": 1370000,
+   "value": 1713011,
+   "cash": 1297041,
+   "holdings_value": 415970,
+   "n_holdings": 7
+  },
+  {
+   "date": "2026-11-16",
+   "invested": 1380000,
+   "value": 1722149,
+   "cash": 1307041,
+   "holdings_value": 415109,
+   "n_holdings": 7
+  },
+  {
+   "date": "2026-11-23",
+   "invested": 1390000,
+   "value": 1735908,
+   "cash": 1277041,
+   "holdings_value": 458867,
+   "n_holdings": 8
+  },
+  {
+   "date": "2026-11-30",
+   "invested": 1400000,
+   "value": 1739016,
+   "cash": 1247041,
+   "holdings_value": 491975,
+   "n_holdings": 8
+  },
+  {
+   "date": "2026-12-07",
+   "invested": 1410000,
+   "value": 1744240,
+   "cash": 1217041,
+   "holdings_value": 527199,
+   "n_holdings": 9
+  },
+  {
+   "date": "2026-12-14",
+   "invested": 1420000,
+   "value": 1750675,
+   "cash": 1270593,
+   "holdings_value": 480082,
+   "n_holdings": 9
+  }
+ ],
+ "recent_picks": [
+  {
+   "date": "2026-09-14",
+   "symbol": "HEROMOTOCO",
+   "amount": 40000,
+   "price": 5285.5,
+   "pe": 18.4,
+   "score": 60.7
+  },
+  {
+   "date": "2026-09-21",
+   "symbol": "NATIONALUM",
+   "amount": 20000,
+   "price": 353.82,
+   "pe": 11.2,
+   "score": 61.0
+  },
+  {
+   "date": "2026-09-21",
+   "symbol": "ZENSARTECH",
+   "amount": 20000,
+   "price": 434.9,
+   "pe": 12.8,
+   "score": 57.1
+  },
+  {
+   "date": "2026-10-05",
+   "symbol": "GESHIP",
+   "amount": 20000,
+   "price": 1518.46,
+   "pe": 7.4,
+   "score": 66.5
+  },
+  {
+   "date": "2026-10-05",
+   "symbol": "GPPL",
+   "amount": 20000,
+   "price": 164.93,
+   "pe": 15.5,
+   "score": 65.1
+  },
+  {
+   "date": "2026-10-12",
+   "symbol": "HEROMOTOCO",
+   "amount": 40000,
+   "price": 5225.0,
+   "pe": 18.2,
+   "score": 60.7
+  },
+  {
+   "date": "2026-10-19",
+   "symbol": "ENGINERSIN",
+   "amount": 40000,
+   "price": 241.29,
+   "pe": 19.6,
+   "score": 62.3
+  },
+  {
+   "date": "2026-10-26",
+   "symbol": "BALUFORGE",
+   "amount": 40000,
+   "price": 442.45,
+   "pe": 20.7,
+   "score": 59.0
+  },
+  {
+   "date": "2026-11-02",
+   "symbol": "GESHIP",
+   "amount": 20000,
+   "price": 1454.41,
+   "pe": 7.1,
+   "score": 66.5
+  },
+  {
+   "date": "2026-11-02",
+   "symbol": "GPPL",
+   "amount": 20000,
+   "price": 164.75,
+   "pe": 15.5,
+   "score": 65.1
+  },
+  {
+   "date": "2026-11-23",
+   "symbol": "ASHOKA",
+   "amount": 20000,
+   "price": 113.48,
+   "pe": 1.2,
+   "score": 64.6
+  },
+  {
+   "date": "2026-11-23",
+   "symbol": "HEROMOTOCO",
+   "amount": 20000,
+   "price": 5701.0,
+   "pe": 19.9,
+   "score": 58.2
+  },
+  {
+   "date": "2026-11-30",
+   "symbol": "GESHIP",
+   "amount": 20000,
+   "price": 1683.7,
+   "pe": 8.2,
+   "score": 66.5
+  },
+  {
+   "date": "2026-11-30",
+   "symbol": "GPPL",
+   "amount": 20000,
+   "price": 168.07,
+   "pe": 15.8,
+   "score": 65.1
+  },
+  {
+   "date": "2026-12-07",
+   "symbol": "BLS",
+   "amount": 40000,
+   "price": 236.97,
+   "pe": 14.2,
+   "score": 66.0
+  },
+  {
+   "date": "2026-12-14",
+   "symbol": "LUPIN",
+   "amount": 40000,
+   "price": 2285.0,
+   "pe": 19.6,
+   "score": 62.3
+  }
+ ],
+ "sells": 105,
+ "baseline": {
+  "windows": {
+   "full": {
+    "start": "2024-04-01",
+    "end": "2026-12-14",
+    "weeks": 142,
+    "invested": 1420000,
+    "value": 1261137,
+    "gain": -158863,
+    "return_pct": -11.2,
+    "xirr": -8.6,
+    "max_dd": -9.9,
+    "years": 2.7,
+    "bench_value": 1514365,
+    "bench_xirr": 4.8,
+    "bench_return": 6.6
+   },
+   "1y": {
+    "start": "2025-12-15",
+    "end": "2026-12-14",
+    "weeks": 53,
+    "invested": 530000,
+    "value": 408600,
+    "gain": -121400,
+    "return_pct": -22.9,
+    "xirr": -42.2,
+    "max_dd": -9.1,
+    "years": 1.0,
+    "bench_value": 575215,
+    "bench_xirr": 17.6,
+    "bench_return": 8.5
+   },
+   "2y": {
+    "start": "2024-12-16",
+    "end": "2026-12-14",
+    "weeks": 105,
+    "invested": 1050000,
+    "value": 911893,
+    "gain": -138107,
+    "return_pct": -13.2,
+    "xirr": -13.5,
+    "max_dd": -9.9,
+    "years": 1.99,
+    "bench_value": 1146799,
+    "bench_xirr": 9.1,
+    "bench_return": 9.2
+   }
+  },
+  "buys": 101,
+  "unique_names": 13,
+  "sells": 0,
+  "holdings": 13
+ },
+ "rules": {
+  "weekly": 10000,
+  "slots": 4,
+  "deploy_cap": 4.0,
+  "rebuy_weeks": 4,
+  "min_quality": 58.0,
+  "min_valuation": 25.0,
+  "min_composite": 55.0,
+  "trend_weeks": 0,
+  "mom_weeks": 13,
+  "stop_pct": 10
+ }
+}
