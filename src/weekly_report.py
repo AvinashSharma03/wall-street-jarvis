@@ -96,6 +96,7 @@ def payload():
         "weekly_amount": config.PORTFOLIO_WEEKLY,
         "slots": config.PORTFOLIO_SLOTS,
         "stop_pct": config.PORTFOLIO_STOP_PCT,
+        "mom_weeks": config.PORTFOLIO_MOM_WEEKS,
         "weeks": weeks,
         "portfolio": {"live": live, "weeks": ledger_weeks, "sells": sells,
                       "cash_by_date": cash_by_date},
@@ -203,16 +204,20 @@ footer{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid va
 <main class="wrap">
   <section>
     <h2 class="sec">The ₹10,000 this week <span class="count" id="pfWeekCount"></span></h2>
-    <p class="lede">Each week the paper portfolio adds ₹10,000 to cash and buys that week's alerts —
-      highest tier, then score — in equal slices, up to four names. A week with no alert keeps the
-      cash for the next signal.</p>
+    <p class="lede">Each week the paper portfolio adds ₹10,000 to cash and buys that week's research alerts —
+      highest tier, then score — in equal slices, up to four names. A buy also needs the price to be above
+      its level <span id="momWeeks"></span> weeks ago. A week with no qualifying name keeps the cash for
+      the next signal. This is a simulated paper book, not a buy list.</p>
     <div id="pfWeek"></div>
   </section>
 
   <section>
-    <h2 class="sec">This week's alerts <span class="count" id="alertsCount"></span></h2>
-    <p class="lede">Names that cleared every gate: quality, valuation, credibility, the owner-operating
-      tests and promoter holding. Click a name for the full breakdown of every parameter.</p>
+    <h2 class="sec">This week's research alerts <span class="count" id="alertsCount"></span></h2>
+    <p class="lede">Research alerts for this week. A name is an alert when it passes the hard filters
+      (size, credibility, owner test, promoter holding) and at least one alert rule: quality plus
+      valuation, a set fall from the 52-week high, or a wonderful business at a fair price. Some alerts
+      pass on the pullback or fair-price rule only, so they can score below the quality or valuation bar.
+      An alert is a research lead, not a buy call. Click a name for the full breakdown of every parameter.</p>
     <div id="alerts"></div>
   </section>
 
@@ -234,9 +239,8 @@ footer{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid va
 
   <footer>
     Built from the same data as the rankings page: Yahoo Finance fundamentals and price history,
-    screener.in governance data and Google News headlines. Small-cap fundamentals are often stale or
-    missing — check the confidence column on the rankings page. Research tool, not investment advice.
-  </footer>
+    screener.in governance data and Google News headlines.     Small-cap fundamentals are often stale or missing — check the key-fields column on the rankings page.
+    Research tool, not investment advice.</footer>
 </main>
 
 <script>const DATA = /*__DATA__*/;</script>
@@ -276,6 +280,8 @@ footer{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid va
   document.getElementById('stamp').innerHTML =
     'Latest price <b>' + fmtDay(D.price_as_of || D.as_of) + '</b> · Page built <b>' + fmtWhen(D.built_at) + '</b>';
   const sel = document.getElementById('weekSel');
+  const mw = document.getElementById('momWeeks');
+  if (mw) mw.textContent = String(D.mom_weeks || 13);
 
   (W.slice().reverse()).forEach(function(w){
     const o = document.createElement('option');
@@ -314,8 +320,9 @@ footer{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid va
             '<td>' + f1(b.price) + '</td><td>' + inr(b.amount) + '</td><td>' + f1(b.qty) + '</td></tr>').join('') +
           '</tbody></table></div>';
       } else {
-        pfh += '<div class="note">No alert cleared all the gates this week, so the ' +
-          inr(lw.contribution) + ' stayed in cash for the next signal.</div>';
+        pfh += '<div class="note">' + (lw.note ? esc(lw.note) :
+          'No purchase was recorded for this week. The paper buy rule buys only research alerts that also ' +
+          'pass the ' + (D.mom_weeks || 13) + '-week price filter. Earlier weeks did not save the reason.') + '</div>';
       }
     } else {
       pfh += '<div class="note">No paper-portfolio entry was recorded for this date. ' +
@@ -344,7 +351,7 @@ footer{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid va
           '<td><b>' + f1(a.composite) + '</b></td><td>' + pill(a.tier || tierOf(a.composite)) + '</td>' +
           '<td style="text-align:left">' + esc(a.alert_reason || '') + '</td></tr>').join('') +
         '</tbody></table></div>'
-      : '<div class="note">No name cleared every gate in this week\'s run.</div>';
+      : '<div class="note">No research alert in this week\'s run.</div>';
 
     // --- top 10 per cap group ---------------------------------------------
     let th = '';

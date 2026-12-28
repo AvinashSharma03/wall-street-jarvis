@@ -196,6 +196,11 @@ def durability_score(deep):
 
 
 KEY_FIELDS = ["mcap_cr", "roe", "de", "opm", "pe", "rev_g", "earn_g"]
+KEY_FIELD_LABELS = {
+    "mcap_cr": "Market cap", "roe": "ROE", "de": "Debt/equity",
+    "opm": "Operating margin", "pe": "P/E", "rev_g": "Sales growth",
+    "earn_g": "Profit growth",
+}
 
 
 def _blend(parts, weights):
@@ -275,6 +280,8 @@ def score_company(info, deep=None, gov=None, era=None):
         },
         "composite": round(composite, 1),
         "confidence": round(confidence, 2),
+        "missing_fields": [KEY_FIELD_LABELS.get(k, k) for k in KEY_FIELDS
+                           if m.get(k) is None],
         "deep": deep or {},
     })
     return row

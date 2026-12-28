@@ -452,6 +452,11 @@ def update_week(alerts, ranked=None, run_date=None, prices=None, verbose=True):
         return _revalue(state, prices, run_date, verbose)
 
     picks = _pick_names(alerts, ranked)
+    note = ""
+    if not alerts:
+        note = "No research alert this week, so the new cash stays for the next signal."
+    elif not picks:
+        note = "No alert qualified for the paper buy list this week."
     if picks and config.PORTFOLIO_MOM_WEEKS:
         keep = momentum_ok([p.get("symbol") for p in picks])
         dropped = [p.get("symbol") for p in picks if p.get("symbol") not in keep]
@@ -459,6 +464,10 @@ def update_week(alerts, ranked=None, run_date=None, prices=None, verbose=True):
             print(f"Portfolio: no {config.PORTFOLIO_MOM_WEEKS}-week momentum in "
                   f"{', '.join(dropped)}; skipped")
         picks = [p for p in picks if p.get("symbol") in keep]
+        if dropped and not picks:
+            note = ("The paper buy rule skipped " + ", ".join(dropped) +
+                    ": the price is not above its level " +
+                    f"{config.PORTFOLIO_MOM_WEEKS} weeks ago.")
     needed = [p.get("symbol") for p in picks] + list(state["holdings"].keys())
     qty_map = prices if prices is not None else last_prices(needed)
     if verbose:
@@ -471,6 +480,9 @@ def update_week(alerts, ranked=None, run_date=None, prices=None, verbose=True):
     deploy = min(state["cash"],
                  config.PORTFOLIO_WEEKLY * config.PORTFOLIO_DEPLOY_CAP)
     affordable = [p for p in picks if (qty_map.get(p.get("symbol")) or 0) > 0]
+    if picks and not affordable:
+        note = ("No fresh price was found for " +
+                ", ".join(str(p.get("symbol")) for p in picks) + ", so no buy.")
     buys = []
     if affordable:
         per = deploy / len(affordable)
@@ -500,7 +512,8 @@ def update_week(alerts, ranked=None, run_date=None, prices=None, verbose=True):
                          "tier": _tier_of(p)})
 
     state["weeks"].append({"date": run_date, "contribution": config.PORTFOLIO_WEEKLY,
-                           "buys": buys, "spent": round(sum(b["amount"] for b in buys))})
+                           "buys": buys, "spent": round(sum(b["amount"] for b in buys)),
+                           "note": note})
     return _revalue(state, qty_map, run_date, verbose)
 
 

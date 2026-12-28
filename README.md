@@ -200,7 +200,7 @@ S3 bucket) and it becomes a bookmarkable weekly screen.
 
 The page has four parts:
 
-- **This week's alerts** — one card per name that cleared every gate, with the
+- **This week's research alerts** — one card per name that passed the hard filters and at least one alert rule, with the
   tier, the trigger reason, the key scores and any risk-tagged headline.
 - **Market context** — Nifty/Smallcap/RBI/rupee headlines for the week, plus the
   headlines around each name on the screen. Red tags (`probe`, `downgrade`,

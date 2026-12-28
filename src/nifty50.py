@@ -42,7 +42,7 @@ ROW_KEYS = (
     "fcf", "fcf_yield", "rev_g", "earn_g", "div_yield", "promoter_holding",
     "pledged", "retained_return", "incr_roce", "capex_intensity",
     "consistency_years", "dilution", "lens_graham", "lens_franchise",
-    "confidence", "red_flags", "owner_flags", "era",
+    "confidence", "missing_fields", "red_flags", "owner_flags", "era",
 )
 
 

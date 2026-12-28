@@ -22,6 +22,7 @@ from datetime import date, datetime, timedelta
 
 import config
 from .report import COLUMNS
+from .scoring import KEY_FIELDS, KEY_FIELD_LABELS
 from . import news as news_mod
 
 LABEL_TO_KEY = {label: key for key, label in COLUMNS}
@@ -55,6 +56,8 @@ def _parse_csv(path):
                     row[key] = (value or "").strip() or None
                 else:
                     row[key] = _num(value)
+            row["missing_fields"] = [KEY_FIELD_LABELS.get(k, k) for k in KEY_FIELDS
+                                     if row.get(k) is None]
             if row.get("symbol"):
                 rows.append(row)
     return rows
@@ -290,7 +293,12 @@ def _nifty50_payload():
     """Saved Nifty 50 large-cap screen (state/nifty50.json), or {} if absent."""
     try:
         from . import nifty50
-        return nifty50.load()
+        data = nifty50.load()
+        for r in data.get("rows") or []:
+            if "missing_fields" not in r:
+                r["missing_fields"] = [KEY_FIELD_LABELS.get(k, k) for k in KEY_FIELDS
+                                       if r.get(k) is None]
+        return data
     except Exception:
         return {}
 

@@ -1109,7 +1109,7 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
       <h2>The best gems in the small and micro caps (Buffett score)</h2>
       <p>Every company in the Nifty Smallcap 250 and Nifty Microcap 250 is scored on the Buffett checklist:
         quality, valuation, growth, durability and what management does with the cash it keeps. A gold badge
-        marks a name that cleared every gate and is an alert this week. A lower rank is a research lead, not a buy.</p>
+        marks this week's research alert: a name that passed the hard filters and at least one alert rule. An alert is a research lead, not a buy call.</p>
       <div class="heroStats" id="gemHeroStats"></div>
     </div>
     <div class="heroPickHost" id="gemPick"></div>
@@ -1201,7 +1201,7 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
     <p>This tab is deliberately different from the other two. It holds stocks for <b>3 to 20 trading days</b>,
       ranks them by price momentum alone, and exits on a trailing stop. There is no business-quality,
       valuation, owner or governance test here — Buffett's rules are for years, not days. Seven rules are
-      backtested on this year's daily prices, and a daily breakout model (v3) issues high-confidence buy calls.
+      backtested on this year's daily prices, and a daily breakout model (v3) issues rule-qualified buy calls.
       Treat it as research, not advice.</p>
     <div class="heroStats" id="moStats"></div>
     <div class="jump">
@@ -1225,7 +1225,7 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
       It reads daily prices, volume and the Nifty 50 only. It issues at most one call a day and exits on a fixed target, a wide
       trailing stop, or an 18-day cap.</p>
     <div id="prBest"></div>
-    <h3 class="subhead">Buy calls — high-confidence only</h3>
+    <h3 class="subhead">Buy calls — rule-qualified (model v3)</h3>
     <p class="lede" id="prCallIntro"></p>
     <div class="callgrid" id="prCalls"></div>
     <h3 class="subhead">Momentum watchlist — strongest 3-month returns today (v4 test rule)</h3>
@@ -1419,8 +1419,8 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
 
 <footer>
   Generated automatically from Yahoo Finance fundamentals and price history, screener.in governance data
-  and Google News headlines. Small-cap fundamentals are often stale or missing — the confidence column says
-  how complete the data was. The momentum lab uses price data only and is not investment advice. Research
+  and Google News headlines. Small-cap fundamentals are often stale or missing — the key-fields column says
+  how many key fields were found. The momentum lab uses price data only and is not investment advice. Research
   tool, not investment advice; verify anything you act on with a SEBI-registered adviser and the company's
   own filings.
 </footer>
@@ -1595,8 +1595,8 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
   try { localStorage.setItem(VISIT_KEY, JSON.stringify({price: PRICE_AS_OF, run: D.as_of, seen_at: new Date().toISOString()})); } catch (err) { }
   document.getElementById('chips').innerHTML = [
     ['Universe', D.universe ? D.universe + ' names' : '—'],
-    ['Scored', D.scored != null ? D.scored : '—'],
-    ['Deep + audited', D.deep != null ? D.deep : '—'],
+    ['Scored', D.scored != null ? D.scored + (D.universe ? ' of ' + D.universe : '') : '—'],
+    ['With multi-year data', D.deep != null ? D.deep + (D.universe ? ' of ' + D.universe : '') : '—'],
     ['Alerts this week', (D.alerts||[]).length],
     ['News as of', esc(N.as_of || D.as_of)]
   ].map(([k,v]) => '<span class="chip">'+k+' <b>'+esc(v)+'</b></span>').join('') +
@@ -1715,12 +1715,14 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
     ? gemSorted.slice(0, 12).map(r => stockCard(r, {news:true})).join('')
     : '<div class="emptybox">No small or micro cap names were scored in this run.</div>';
   const gemTop = gemSorted[0], gemAlertTop = gemAlerts[0];
+  const gemTopAll = GEMS.slice().sort(function(a,b){ return (b.composite||0) - (a.composite||0); })[0];
   document.getElementById('gemHeroStats').innerHTML =
     '<div class="hstat"><b>' + GEMS.length + '</b>small &amp; micro names scored</div>' +
-    '<div class="hstat"><b>' + gemAlerts.length + '</b>alerts cleared every gate</div>' +
-    (gemTop ? '<div class="hstat"><b>' + esc(gemTop.symbol) + ' · ' + f1(gemTop.composite) + '</b>top score in this group</div>' : '') +
-    (gemAlertTop ? '<div class="hstat"><b>' + esc(gemAlertTop.symbol) + '</b>best alert in this group</div>' : '');
-  document.getElementById('gemPick').innerHTML = heroPickHTML(gemSorted[0], {label:'Top pick this week'});
+    '<div class="hstat"><b>' + gemAlerts.length + '</b>research alerts this week</div>' +
+    (gemTopAll ? '<div class="hstat"><b>' + esc(gemTopAll.symbol) + ' · ' + f1(gemTopAll.composite) + '</b>highest score in this group</div>' : '') +
+    (gemAlertTop ? '<div class="hstat"><b>' + esc(gemAlertTop.symbol) + ' · ' + f1(gemAlertTop.composite) + '</b>highest-scoring alert</div>' : '');
+  document.getElementById('gemPick').innerHTML = heroPickHTML(gemAlertTop || gemTop,
+    {label: gemAlertTop ? 'Highest-scoring alert' : 'Highest score in this group'});
 
   // gems table (old global renderer, restricted to small + micro)
   const COLS = [
@@ -1862,7 +1864,7 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
       '<div class="hstat"><b>' + MIDS.length + '</b>Midcap 150 companies scored</div>' +
       (n50Top ? '<div class="hstat"><b>' + esc(n50Top.symbol) + ' · ' + f1(n50Top.composite) + '</b>top Nifty 50 score</div>' : '') +
       (midTop1 ? '<div class="hstat"><b>' + esc(midTop1.symbol) + ' · ' + f1(midTop1.composite) + '</b>top Midcap 150 score</div>' : '') +
-      '<div class="hstat"><b>' + midAlerts.length + '</b>mid cap alerts this week</div>';
+      '<div class="hstat"><b>' + midAlerts.length + '</b>Midcap 150 research alerts this week</div>';
     document.getElementById('largePick').innerHTML = heroPickHTML(n50Top, {label:'Top Nifty 50 name', cls:'large'});
 
     const BIGCOLS = [
@@ -2218,6 +2220,7 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
       'a stock closing at a new 52-week high and above its 50-day average; no call already open on that stock; and at most ' + MPD + ' new call a day. ' +
       '<b>Entry</b> is the latest close. <b>Target</b> is +' + f1(TP) + '% above entry. <b>Stop loss</b> starts ' + f1(STOP) + '% below entry and then trails ' + f1(STOP) + '% under the highest close since the buy. ' +
       '<b>Exit</b> at target, at the stop, or after ' + CAP + ' trading days. ' +
+      'Older calls keep the target, stop and day cap saved at tip time; their cards show those saved terms. ' +
       (EST && EST.n ? '<b>Typical hold</b> comes from past calls in the 2025–2026 test (median ' + EST.hold_med + ' days, middle half ' + EST.hold_lo + '–' + EST.hold_hi + ' days). It is a rough guide, not a promise.' : '');
     const todayCalls = picks.filter(function(p){ return p.call_today; });
     document.getElementById('prCalls').innerHTML = todayCalls.length
@@ -2241,7 +2244,13 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
             ' (the ' + f1(cSTOP) + '% trailing stop), or after ' + cCAP + ' trading days.' +
             (p.est_days != null && p.est_lo != null ? ' Half of past calls closed in ' + p.est_lo + '–' + p.est_hi + ' days.' : '') +
             (p.est_ret != null ? ' Past calls averaged ' + signed(p.est_ret) + '% at exit (win ' + f1(p.est_win) + '%, n=' + p.est_n + ').' : '') +
-            '</div></article>';
+            '</div>' +
+            ((saved && (cTP !== TP || cSTOP !== STOP || cCAP !== CAP))
+              ? '<div class="cc-exit"><b>Saved terms:</b> this call keeps its saved +' + f1(cTP) + '% target, ' +
+                f1(cSTOP) + '% trailing stop and ' + cCAP + '-day cap. The current v3 rule is +' + f1(TP) +
+                '% / ' + f1(STOP) + '% / ' + CAP + ' days.</div>'
+              : '') +
+            '</article>';
         }).join('')
       : '<div class="emptybox"><b>No new call today</b> (as of ' + esc(PR.as_of) + '). ' +
         (MT.gate_open
@@ -2250,12 +2259,12 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
         ' Open calls stay in the call log below.</div>';
 
     document.getElementById('prLogText').textContent = CL.length
-      ? (CS.total || CL.length) + ' v3 calls saved since ' + (CS.first_tip_date || '') + '. ' + (CS.open || 0) + ' open, ' + (CS.closed || 0) + ' closed. Old calls stay in the log for review and keep the target and stop saved at tip time.'
+      ? (CS.total || CL.length) + ' v3 calls saved since ' + (CS.first_tip_date || '') + '. ' + (CS.open || 0) + ' open, ' + (CS.closed || 0) + ' closed. Old calls stay in the log for review and keep the target, stop and day cap saved at tip time. The current v3 rule is +' + f1(TP) + '% target, ' + f1(STOP) + '% trailing stop and a ' + CAP + '-day cap. The scoreboard counts each call on its own saved terms.'
       : 'No call saved yet. A new call needs the market filter ON and a stock closing at a new 52-week high, above its 50-day average, with no call already open on it.';
     document.getElementById('prCallStats').innerHTML = CL.length ? '<div class="pfstats">' +
       statBox('Tips logged', (CS.total || CL.length), 'since ' + (CS.first_tip_date || '—')) +
-      statBox('Hit +6% target', (CS.target_hits || 0), 'closed at the target') +
-      statBox('Hit stop loss', (CS.stop_hits || 0), 'closed at the trailing stop') +
+      statBox('Target hits', (CS.target_hits || 0), 'closed at its saved target') +
+      statBox('Stop-loss hits', (CS.stop_hits || 0), 'closed at its saved trailing stop') +
       statBox('Avg return closed', CS.closed_avg_pct == null ? '—' : signed(CS.closed_avg_pct) + '%', (CS.closed || 0) + ' closed · win ' + (CS.closed_win_pct == null ? '—' : f1(CS.closed_win_pct) + '%'), (CS.closed_avg_pct || 0) >= 0 ? 'pos' : 'neg') +
       statBox('Avg return, all tips', CS.all_avg_pct == null ? '—' : signed(CS.all_avg_pct) + '%', 'closed + open at latest price', (CS.all_avg_pct || 0) >= 0 ? 'pos' : 'neg') +
       statBox('Open now', (CS.open || 0), CS.open_avg_pct == null ? 'no open calls' : 'avg ' + signed(CS.open_avg_pct) + '% so far', (CS.open_avg_pct || 0) >= 0 ? 'pos' : 'neg') +
@@ -2305,7 +2314,7 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
 
     if (CTT.calls) {
       document.getElementById('prCallTestLede').textContent =
-        'Every v3 call from the 2025 and 2026 test: entry at the tip-day close, exit at the +' + f1(TP) + '% target, the ' + f1(STOP) +
+        'Every v3 call from the 2025 and 2026 test, using the current v3 rule: entry at the tip-day close, exit at the +' + f1(TP) + '% target, the ' + f1(STOP) +
         '% trailing stop, or the ' + CAP + '-day cap. Before costs. Calls still open at the end are left out.';
       document.getElementById('prCallTestStats').innerHTML = '<div class="pfstats">' +
         statBox('Calls tested', CTT.calls.toLocaleString('en-IN'), '2 years · model v3') +
@@ -2854,7 +2863,9 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
       '<div class="kv"><div><span>Graham (1960s)</span>' + f1(r.lens_graham) + '</div>' +
       '<div><span>Franchise (1980s–90s)</span>' + f1(r.lens_franchise) + '</div>' +
       '<div><span>Modern (ranked on)</span>' + f1(r.composite) + '</div>' +
-      '<div><span>Data confidence</span>' + (r.confidence==null?'—':Math.round(r.confidence*100)+'%') + '</div></div>' +
+      '<div><span>Key fields found</span>' + (r.confidence==null?'—':Math.round(r.confidence*100)+'%') + '</div></div>' +
+      ((r.missing_fields && r.missing_fields.length) ? '<p class="muted" style="font-size:12px">Key fields missing: ' + esc(r.missing_fields.join(', ')) + '.</p>' : '') +
+      ((r.durability == null || r.owner == null || r.credibility == null) ? (function(){ var miss = [r.durability == null ? 'durability' : '', r.owner == null ? 'the owner test' : '', r.credibility == null ? 'credibility' : ''].filter(Boolean); return '<p class="muted" style="font-size:12px">Multi-year statement data is not available for this name, so ' + miss.join(', ') + (miss.length > 1 ? ' are' : ' is') + ' left out of the score blend.</p>'; })() : '') +
       '<h4>Owner-operating tests</h4>' +
       '<p class="muted" style="font-size:12px">The tests Buffett actually applies to retained cash. ' +
       'Value created is measured with earnings growth per rupee retained — the conservative version.</p>' +

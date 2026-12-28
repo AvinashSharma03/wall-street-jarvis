@@ -315,15 +315,17 @@ footer{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid va
   <section>
     <h2 class="sec">Daily prediction tip scoreboard <span class="count" id="sbCount"></span></h2>
     <p class="lede">Counts cover every saved daily prediction call. A call counts as a target hit when it closed at its
-      +6% target, and a stop hit when it closed at the trailing stop. The average return of open calls is
-      marked at the latest close. Returns are before costs.</p>
+      saved target (6% for current v3 calls; older calls keep the target saved at tip time), and a stop hit
+      when it closed at its saved trailing stop. The average return of open calls is marked at the latest close.
+      Returns are before costs.</p>
     <div class="pfstats" id="scoreboard"></div>
   </section>
 
   <section>
     <h2 class="sec">Weekly alerts — old tips and results <span class="count" id="alertsCount"></span></h2>
-    <p class="lede">Each row is a name that cleared every gate in that week's run. Return is from the price
-      shown on that run to the latest close. It is not a sell rule; the weekly alert has no target or stop.</p>
+    <p class="lede">Each row is a research alert from that week's run. Alerts pass the hard filters and at
+      least one alert rule. An alert is a research lead, not a buy call. Return is from the price shown on
+      that run to the latest close. The weekly alert has no target or stop.</p>
     <div id="weeklyAlerts"></div>
   </section>
 
@@ -336,7 +338,7 @@ footer{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid va
 
   <section>
     <h2 class="sec">Daily prediction tips — full history and results <span class="count" id="callsCount"></span></h2>
-    <p class="lede">Each tip shows the entry date and price, the highest close since the tip, the latest
+    <p class="lede">Each tip shows the entry date and price, the terms saved at tip time, the highest close since the tip, the latest
       (or exit) price, and the current profit or loss. Open a tip for its day-by-day history.</p>
     <div id="callList"></div>
   </section>
@@ -399,8 +401,8 @@ footer{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid va
   document.getElementById('sbCount').textContent = (S.total || 0) + ' tips logged';
   document.getElementById('scoreboard').innerHTML =
     '<div class="pfstat"><span>Tips logged</span><b>' + (S.total || 0) + '</b><small>since ' + esc(S.first_tip_date || '—') + '</small></div>' +
-    '<div class="pfstat"><span>Hit +6% target</span><b class="pos">' + (S.target_hits || 0) + '</b><small>closed at target</small></div>' +
-    '<div class="pfstat"><span>Hit stop loss</span><b class="neg">' + (S.stop_hits || 0) + '</b><small>closed at trailing stop</small></div>' +
+    '<div class="pfstat"><span>Target hits</span><b class="pos">' + (S.target_hits || 0) + '</b><small>closed at its saved target</small></div>' +
+    '<div class="pfstat"><span>Stop-loss hits</span><b class="neg">' + (S.stop_hits || 0) + '</b><small>closed at its saved trailing stop</small></div>' +
     '<div class="pfstat"><span>Avg return closed</span><b>' + (S.closed_avg_pct == null ? '—' : signed(S.closed_avg_pct) + '%') + '</b><small>' + (S.closed || 0) + ' closed · win ' + (S.closed_win_pct == null ? '—' : f1(S.closed_win_pct) + '%') + '</small></div>' +
     '<div class="pfstat"><span>Average return, all tips</span><b class="' + ((S.all_avg_pct || 0) >= 0 ? 'pos' : 'neg') + '">' + (S.all_avg_pct == null ? '—' : signed(S.all_avg_pct) + '%') + '</b><small>closed + open at latest price</small></div>' +
     '<div class="pfstat"><span>Open now</span><b>' + (S.open || 0) + '</b><small>' + (S.open_avg_pct == null ? 'no open calls' : 'avg ' + signed(S.open_avg_pct) + '% so far') + '</small></div>';
@@ -453,6 +455,7 @@ footer{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid va
       '<div><span>Highest close</span><b>' + rup(peak) + (c.peak_date ? ' <span class="muted" style="font-size:11px">(' + day(c.peak_date) + ')</span>' : '') + '</b></div>' +
       '<div><span>' + (c.status === 'closed' ? 'Exit' : 'Latest') + ' price</span><b>' + rup(c.last_price) + '</b></div>' +
       '<div><span>Profit / loss</span><b class="' + ((c.ret_pct || 0) >= 0 ? 'pos' : 'neg') + '">' + signed(c.ret_pct) + '%</b></div>' +
+      '<div><span>Saved terms</span><b>+' + f1(c.tp_pct) + '% target · ' + f1(c.stop_pct) + '% stop · ' + (c.max_hold_days || '—') + '-day cap</b></div>' +
       '<div><span>Target / stop</span><b>' + rup(c.target_price) + ' / ' + rup(c.initial_sl) + '</b></div>' +
       '<div><span>Days held</span><b>' + (c.days == null ? '—' : c.days) + ' of ' + (c.max_hold_days || '—') + '</b></div>' +
       '<div><span>Status</span><b>' + badge(c) + (c.exit_date ? ' <span class="muted" style="font-size:11px">' + day(c.exit_date) + '</span>' : '') + '</b></div>' +
