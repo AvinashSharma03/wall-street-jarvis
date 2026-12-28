@@ -356,6 +356,60 @@ def _predict_payload():
         return {}
 
 
+def _inr(value):
+    """Format a crore number in the Indian digit grouping (2,00,000)."""
+    s = str(int(round(value)))
+    if len(s) <= 3:
+        return s
+    last3, rest = s[-3:], s[:-3]
+    groups = []
+    while len(rest) > 2:
+        groups.insert(0, rest[-2:])
+        rest = rest[:-2]
+    if rest:
+        groups.insert(0, rest)
+    return ",".join(groups) + "," + last3
+
+
+def _lens_weights(name):
+    w = config.ERA_PROFILES[name]
+    order = ["quality", "growth", "valuation", "durability", "owner"]
+    return ", ".join("%s %d%%" % (k, round(w[k] * 100)) for k in order if k in w)
+
+
+def _methodology_tokens():
+    """Fill the method page numbers at build time so the static HTML is complete."""
+    labels = ", ".join(KEY_FIELD_LABELS[k].lower() for k in KEY_FIELDS)
+    return {
+        "__MCAP_MIN__": "%s" % (_inr(config.MIN_MCAP_CR) if config.MIN_MCAP_CR >= 100 else config.MIN_MCAP_CR),
+        "__MCAP_MAX__": _inr(config.MAX_MCAP_CR),
+        "__MAX_DE__": "%g" % config.MAX_DE_HARD,
+        "__MIN_COVER__": "60",
+        "__KEY_FIELDS__": labels,
+        "__MIN_Q__": "%d" % round(config.ALERT_MIN_QUALITY),
+        "__MIN_V__": "%d" % round(config.ALERT_MIN_VALUATION),
+        "__MIN_C__": "%d" % round(config.ALERT_MIN_COMPOSITE),
+        "__MIN_CRED__": "%d" % round(config.ALERT_MIN_CREDIBILITY),
+        "__MIN_OWNER__": "%d" % round(config.ALERT_MIN_OWNER),
+        "__MIN_PROM__": "%d" % round(config.MIN_PROMOTER_HOLDING),
+        "__PLEDGE_MAX__": "%d" % round(config.PLEDGE_MAX),
+        "__MAX_ALERTS__": "%d" % config.MAX_ALERTS_PER_RUN,
+        "__COOLDOWN__": "%d" % config.ALERT_COOLDOWN_DAYS,
+        "__DD_PCT__": "%d" % round(config.DRAWDOWN_PCT),
+        "__DD_Q__": "%d" % round(config.DRAWDOWN_MIN_QUALITY),
+        "__W_Q__": "%d" % round(config.WONDERFUL_MIN_QUALITY),
+        "__W_OWN__": "%d" % round(config.WONDERFUL_MIN_OWNER),
+        "__W_V__": "%d" % round(config.WONDERFUL_MIN_VALUATION),
+        "__W_C__": "%d" % round(config.WONDERFUL_MIN_COMPOSITE),
+        "__GOV_W__": "%d" % round(config.GOV_WEIGHT * 100),
+        "__W_MODERN__": _lens_weights(config.BUFFETT_ERA),
+        "__W_GRAHAM__": _lens_weights("graham"),
+        "__W_FRANCHISE__": _lens_weights("franchise"),
+        "__TIER_A__": "%d" % round(config.CONVICTION_A),
+        "__TIER_B__": "%d" % round(config.CONVICTION_B),
+    }
+
+
 def build(rows=None, alerts=None, meta=None, news=None, tech=None):
     runs = load_runs()
     if not runs:
@@ -443,6 +497,8 @@ def build(rows=None, alerts=None, meta=None, news=None, tech=None):
 
     payload = json.dumps(data, ensure_ascii=False, default=str).replace("</", "<\\/")
     doc = TEMPLATE.replace("/*__DATA__*/", payload)
+    for key, value in _methodology_tokens().items():
+        doc = doc.replace(key, value)
     os.makedirs(config.SITE_DIR, exist_ok=True)
     path = os.path.join(config.SITE_DIR, "index.html")
     with open(path, "w", encoding="utf-8") as f:

@@ -1411,14 +1411,30 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
     </ul>
     <h4>The gates (a name below any of these is never alerted, however cheap)</h4>
     <ul>
-      <li>Inside the size band (₹300–2,00,000 Cr), debt/equity ≤ 1.5, enough data (60% of key fields).</li>
-      <li>Credibility ≥ <b id="gCred"></b>, owner score ≥ <b id="gOwner"></b>,
-        promoter holding ≥ <b id="gProm"></b>% (when known), pledge ≤ <b id="gPledge"></b>%.</li>
+      <li>Size band ₹__MCAP_MIN__–__MCAP_MAX__ Cr; debt/equity ≤ __MAX_DE__ (when debt/equity is missing, this gate does not block).</li>
+      <li>Data cover: at least __MIN_COVER__% of the 7 key fields (__KEY_FIELDS__). A missing field lowers data cover; it is never filled with a guess.</li>
+      <li>Quality ≥ <b>__MIN_Q__</b>, valuation ≥ <b>__MIN_V__</b>, final score (composite) ≥ <b>__MIN_C__</b>.</li>
+      <li>Credibility ≥ <b>__MIN_CRED__</b> and owner score ≥ <b>__MIN_OWNER__</b>. These two need the multi-year check; if it was not computed, the name fails closed and is not alerted.</li>
+      <li>Promoter holding ≥ <b>__MIN_PROM__</b>% and pledge ≤ <b>__PLEDGE_MAX__</b>%. These apply only when data exists; missing promoter or pledge data does not block.</li>
+      <li>At most __MAX_ALERTS__ alerts per run, and the same company is not alerted again for __COOLDOWN__ days.</li>
+    </ul>
+    <h4>Two other alert reasons</h4>
+    <p>Besides quality + valuation + composite, a name alerts if either of these holds and it passes the gates above:</p>
+    <ul>
+      <li>Pullback: price ≥ __DD_PCT__% below its 52-week high, with quality ≥ __DD_Q__.</li>
+      <li>Wonderful business at a fair price: quality ≥ __W_Q__, owner ≥ __W_OWN__, valuation ≥ __W_V__, composite ≥ __W_C__.</li>
+    </ul>
+    <h4>How the score is blended</h4>
+    <ul>
+      <li>Modern lens (the score used for ranking): __W_MODERN__.</li>
+      <li>Credibility, when computed, is blended in at 20%: the five scores carry 80%. Governance, when known, is blended in at __GOV_W__%.</li>
+      <li>Graham lens: __W_GRAHAM__. Franchise lens: __W_FRANCHISE__.</li>
+      <li>Each sub-score is the sum of points for its parameters. Open any company to see every parameter, its points, its rule and the gate result. A missing sub-score is left out and the other weights are re-scaled; it is never counted as zero.</li>
     </ul>
     <h4>Tiers</h4>
     <ul>
-      <li><b>A</b> (score ≥ <b id="gA"></b>) — act on it now: do the annual report and concall work this week.</li>
-      <li><b>B</b> (≥ <b id="gB"></b>) — shortlist; watch the next quarterly result before acting.</li>
+      <li><b>A</b> (score ≥ <b>__TIER_A__</b>) — act on it now: do the annual report and concall work this week.</li>
+      <li><b>B</b> (≥ <b>__TIER_B__</b>) — shortlist; watch the next quarterly result before acting.</li>
       <li><b>C</b> — passed the gates but ranks lower; a research lead, not a buy.</li>
     </ul>
     <h4>Why three lenses</h4>
@@ -1650,8 +1666,6 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
   ].map(([k,v]) => '<span class="chip">'+k+' <b>'+esc(v)+'</b></span>').join('') +
   '<span class="chip warn">' + esc(D.lens) + ' lens · research only, not investment advice</span>';
 
-  ['gCred','gOwner','gProm','gA','gB'].forEach(function(id){ const el = document.getElementById(id); if (el) el.textContent = ({gCred:D.min_credibility,gOwner:D.min_owner,gProm:D.min_promoter,gA:D.tier_a,gB:D.tier_b})[id]; });
-  const gp = document.getElementById('gPledge'); if (gp) gp.textContent = 5;
 
   // ---- tab switching ----
   const tabBtns = Array.prototype.slice.call(document.querySelectorAll('.maintab'));
