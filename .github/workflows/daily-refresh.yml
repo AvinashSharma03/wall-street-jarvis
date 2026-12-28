@@ -73,8 +73,8 @@ jobs:
           python -m src.predict --no-site
           python -m src.momentum
 
-      - name: Daily mode - rebuild page and deploy
-        if: steps.plan.outputs.skip != 'true' && steps.plan.outputs.mode == 'daily'
+      - name: Rebuild page and deploy (daily)
+        if: steps.plan.outputs.skip != 'true'
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
@@ -82,7 +82,26 @@ jobs:
           python -m src.site
           python -m src.deploy_netlify
 
-      - name: Weekly mode - full screen (Friday), rebuild page and deploy
+      - name: Save daily state to the repo
+        if: steps.plan.outputs.skip != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No daily data changes to save."
+          else
+            git commit -m "Daily refresh ${{ steps.plan.outputs.today }}"
+            for i in 1 2 3; do
+              if git pull --rebase origin "${GITHUB_REF_NAME}" && git push; then
+                break
+              fi
+              git rebase --abort || true
+              sleep 10
+            done
+          fi
+
+      - name: Weekly mode - full screen on Friday, rebuild page and deploy again
         if: steps.plan.outputs.skip != 'true' && steps.plan.outputs.mode == 'weekly'
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
