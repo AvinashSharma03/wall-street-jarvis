@@ -171,6 +171,14 @@ def run(limit=None, refresh=False, no_deep=False, dry_run=False, era=None):
         except Exception as exc:  # noqa: BLE001
             print(f"[warn] Prediction model not refreshed: {type(exc).__name__}: {exc}")
 
+    if getattr(config, "PREDICT_ENABLED", False):
+        try:
+            from . import replay as replay_mod
+            rp = replay_mod.run(verbose=False)
+            print(f"Realistic v3 check: saved as of {rp.get('as_of')}")
+        except Exception as exc:  # noqa: BLE001 - keep the weekly run alive
+            print(f"[warn] Realistic v3 check not refreshed: {type(exc).__name__}: {exc}")
+
     site_path = ""
     if config.BUILD_SITE:
         from . import site

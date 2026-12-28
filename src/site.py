@@ -338,6 +338,15 @@ def _momentum_payload():
         return {}
 
 
+def _replay_payload():
+    """Realistic v3 check: next-day entry with costs (state/replay.json)."""
+    try:
+        with open(os.path.join(config.STATE_DIR, "replay.json"), "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
 def _predict_payload():
     """Daily prediction model output (state/predict.json)."""
     try:
@@ -415,6 +424,7 @@ def build(rows=None, alerts=None, meta=None, news=None, tech=None):
         "backtests": _bucket_backtests_payload(),
         "momentum": momentum_payload,
         "predict": predict_payload,
+        "replay": _replay_payload(),
         "nifty50": _nifty50_payload(),
         "runs": [{"date": r["date"], "scored": r["meta"].get("scored"),
                   "deep": r["meta"].get("deep"),

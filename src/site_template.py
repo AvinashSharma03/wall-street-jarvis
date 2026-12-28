@@ -1061,8 +1061,27 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
 .repblock{margin-top:24px;padding-top:2px;border-top:1px solid var(--line)}
 .repblock>h3{font-family:var(--sans);font-size:15px;font-weight:650;letter-spacing:-.015em;margin:14px 0 6px}
 @media(max-width:700px){.repsum{grid-template-columns:1fr}.repcard{padding:15px}.repcard h2{font-size:22px}}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#0c1210;padding:8px 12px;z-index:999;border:1px solid var(--line);border-radius:6px}
+.skip:focus{left:10px;top:10px}
+.quicksearch{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.quicksearch label{font:650 11.5px/1.3 var(--sans);color:#66716c}
+.quicksearch input{flex:1 1 220px;max-width:360px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff;color:#0c1210}
+.quicksearch button{background:#0a3a2b;color:#fff;border:1px solid #0a3a2b;border-radius:6px;padding:7px 12px;font:650 12px/1.2 var(--sans);cursor:pointer}
+.clrbtn{background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 10px;font:600 12px/1.2 var(--sans);color:#0c1210;cursor:pointer}
+.clrbtn:hover{border-color:#8bb9a3;background:#f4f8f5}
+th[role="button"]{cursor:pointer}
+tr[tabindex="0"]:focus,article[tabindex="0"]:focus,.heroPick[tabindex="0"]:focus{outline:2px solid #0a6a46;outline-offset:-2px}
+th[role="button"]:focus-visible{outline:2px solid #0a6a46;outline-offset:-2px}
+@media(max-width:700px){
+#gemTableWrap:not(.showall) [data-k]:not(.m-key),#bigTableWrap:not(.showall) [data-k]:not(.m-key){display:none}
+#gemTableWrap:not(.showall) table,#bigTableWrap:not(.showall) table{min-width:0}
+#gemTableWrap table th,#gemTableWrap table td,#bigTableWrap table th,#bigTableWrap table td{white-space:normal}
+tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color:#0a6a46;font-weight:700}
+.quicksearch input{max-width:none}
+}
 </style></head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <header class="top"><div class="wrap">
   <div class="brandrow">
     <div>
@@ -1078,6 +1097,12 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
   </div>
   <div class="chips" id="chips"></div>
   <div id="newNotice" class="newnotice" hidden></div>
+  <div class="quicksearch">
+    <label for="siteSearch">Find a company</label>
+    <input id="siteSearch" type="search" list="siteSearchList" placeholder="Symbol or company name…" autocomplete="off">
+    <datalist id="siteSearchList"></datalist>
+    <button type="button" id="siteSearchBtn">Open report</button>
+  </div>
 </div></header>
 
 <nav class="tabsbar" aria-label="Sections"><div class="wrap tabbuttons">
@@ -1103,7 +1128,7 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
   </button>
 </div></nav>
 
-<main class="wrap">
+<main class="wrap" id="main">
 
 <!-- ============ TAB 1: SMALL & MICRO GEMS ============ -->
 <section class="pane" id="pane-gems">
@@ -1120,6 +1145,25 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
   </div>
 
   <section>
+    <h2 class="sec">Full small &amp; micro ranking (Buffett score) <span class="count" id="gemRowCount"></span></h2>
+    <p class="lede">All scored Smallcap 250 and Microcap 250 names, ranked by Buffett score inside their own
+      index. Search, filter, sort, and click any row for the full breakdown. <b>1W</b>, <b>1M</b>, <b>1Y</b>
+      show how far a name moved inside its group; a <span class="star">★</span> marks a consistent top ranker
+      across the last three months of runs. On a small screen, the key columns show first; tick
+      <b>Show all columns</b> for the rest, or tap a row for everything.</p>
+    <div class="tabs" id="gemTabs"></div>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search symbol, company or industry…" aria-label="Search small and micro ranking">
+      <label class="toggle"><input type="checkbox" id="onlyAlerts"> Alerts only</label>
+      <label class="toggle"><input type="checkbox" id="onlyDeep"> With multi-year data</label>
+      <label class="toggle"><input type="checkbox" id="allCols"> Show all columns</label>
+      <button type="button" class="clrbtn" id="gemClear">Clear filters</button>
+      <span class="muted" style="font-size:12px" aria-live="polite">Sorted by <b id="sortLabel">Buffett score</b> — click or press Enter on a column to change</span>
+    </div>
+    <div class="tablewrap" id="gemTableWrap"><table id="gemTable"><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
+  </section>
+
+  <section>
     <h2 class="sec">The gems this week (Buffett score) <span class="count" id="gemCount"></span></h2>
     <p class="lede">The highest-scoring small and micro cap names, alerts first. Click any card for the
       parameter-by-parameter score build-up, the owner tests, the gates and the company's news.</p>
@@ -1133,22 +1177,6 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
       dates, compared with the Nifty 500 index.</p>
     <div id="bt-small"></div>
     <div id="smallLive" class="livebox"></div>
-  </section>
-
-  <section>
-    <h2 class="sec">Full small &amp; micro ranking (Buffett score) <span class="count" id="gemRowCount"></span></h2>
-    <p class="lede">All scored Smallcap 250 and Microcap 250 names, ranked by Buffett score inside their own
-      index. Search, filter, sort, and click any row for the full breakdown. <b>1W</b>, <b>1M</b>, <b>1Y</b>
-      show how far a name moved inside its group; a <span class="star">★</span> marks a consistent top ranker
-      across the last three months of runs.</p>
-    <div class="tabs" id="gemTabs"></div>
-    <div class="controls">
-      <input id="search" type="search" placeholder="Search symbol, company or industry…">
-      <label class="toggle"><input type="checkbox" id="onlyAlerts"> Alerts only</label>
-      <label class="toggle"><input type="checkbox" id="onlyDeep"> With multi-year data</label>
-      <span class="muted" style="font-size:12px">Sorted by <b id="sortLabel">Buffett score</b> — click a column to change</span>
-    </div>
-    <div class="tablewrap"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
   </section>
 </section>
 
@@ -1168,6 +1196,21 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
   </div>
 
   <section>
+    <h2 class="sec">Full large &amp; mid ranking (Buffett score) <span class="count" id="bigCount"></span></h2>
+    <p class="lede">Pick the Nifty 50 or the Midcap 150, search, sort, and click any row for the full
+      breakdown. Rank moves and ★ stars cover the small/micro screen only; Nifty 50 rows show the same score
+      build-up and gates as every other company. On a small screen, the key columns show first; tick
+      <b>Show all columns</b> for the rest.</p>
+    <div class="tabs" id="bigTabs"></div>
+    <div class="controls">
+      <input id="bigSearch" type="search" placeholder="Search symbol, company or sector…" aria-label="Search large and mid ranking">
+      <button type="button" class="clrbtn" id="bigClear">Clear search</button>
+      <span class="muted" style="font-size:12px" aria-live="polite">Sorted by <b id="bigSortLabel">Buffett score</b> — click or press Enter on a column to change</span>
+    </div>
+    <div class="tablewrap" id="bigTableWrap"><table id="bigTable"><thead><tr id="bigHead"></tr></thead><tbody id="bigBody"></tbody></table></div>
+  </section>
+
+  <section>
     <h2 class="sec">This week's spotlight companies (Buffett score) <span class="count" id="largeCount"></span></h2>
     <p class="lede">The top Nifty 50 watchlist names and the top Midcap 150 names by Buffett score. Click any
       card for the full parameter breakdown and gates. A spotlight is a research shortlist, not a buy order:
@@ -1181,19 +1224,6 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
       buys the top-scoring names that pass the quality and valuation gates, ranked inside the large and mid
       cap group. Point-in-time data only, compared with the Nifty 500 index.</p>
     <div id="bt-large"></div>
-  </section>
-
-  <section>
-    <h2 class="sec">Full large &amp; mid ranking (Buffett score) <span class="count" id="bigCount"></span></h2>
-    <p class="lede">Pick the Nifty 50 or the Midcap 150, search, sort, and click any row for the full
-      breakdown. Rank moves and ★ stars cover the small/micro screen only; Nifty 50 rows show the same score
-      build-up and gates as every other company.</p>
-    <div class="tabs" id="bigTabs"></div>
-    <div class="controls">
-      <input id="bigSearch" type="search" placeholder="Search symbol, company or sector…">
-      <span class="muted" style="font-size:12px">Sorted by <b id="bigSortLabel">Buffett score</b> — click a column to change</span>
-    </div>
-    <div class="tablewrap"><table><thead><tr id="bigHead"></tr></thead><tbody id="bigBody"></tbody></table></div>
   </section>
 </section>
 
@@ -1214,6 +1244,7 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
       <a href="#s-strategies" data-jump="s-strategies">Strategies &amp; picks</a>
       <a href="#s-compare" data-jump="s-compare">Rule comparison</a>
       <a href="#s-twoyear" data-jump="s-twoyear">Two-year check</a>
+      <a href="#s-real" data-jump="s-real">Next-day check</a>
       <a href="#s-limits" data-jump="s-limits">Limits</a>
     </div>
   </div>
@@ -1255,6 +1286,13 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
     <p class="pfnote" id="prCallTestNote"></p>
     <h3 class="subhead">How v3 works, what changed, and its limits</h3>
     <details class="pfmore" open><summary>Rule, old vs new, and limits</summary><div id="prMore" class="morebody"></div></details>
+  </section>
+
+  <section id="s-real">
+    <h2 class="sec">Realistic v3 check — next-day entry and costs <span class="count">new</span></h2>
+    <p class="lede" id="replayLede"></p>
+    <div class="tablewrap" style="max-height:none"><table class="picktable" id="replayTable"></table></div>
+    <p class="pfnote" id="replayNote"></p>
   </section>
 
   <section id="s-best">
@@ -1432,7 +1470,7 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
 </main>
 
 <div class="backdrop" id="backdrop"></div>
-<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Company breakdown" aria-hidden="true"></aside>
 
 <script>const DATA = /*__DATA__*/;</script>
 <script>
@@ -1669,7 +1707,7 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
       ? (rs.length ? '<div class="newsflag risk">⚠ ' + rs.length + ' risk headline' + (rs.length>1?'s':'') + ': ' + esc(rs[0].title) + '</div>'
         : (headline(a.symbol).length ? '<div class="newsflag ok">In the news: ' + esc(headline(a.symbol)[0].title) + '</div>' : ''))
       : '';
-    return '<article class="card' + (ALERT.has(a.symbol) ? ' alertcard' : '') + '" data-sym="' + esc(a.symbol) + '">' +
+    return '<article class="card' + (ALERT.has(a.symbol) ? ' alertcard' : '') + '" data-sym="' + esc(a.symbol) + '" tabindex="0">' +
       '<span class="tier t' + t + '">' + t + '</span>' +
       '<div class="sym">' + esc(a.symbol) + ((isNew(a.symbol) || FRESH_ALERTS.has(a.symbol)) ? '<span class="newbadge">new</span>' : '') +
         (ALERT.has(a.symbol) ? '<span class="alertpill">Alert</span>' : '') +
@@ -1699,7 +1737,7 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
       '<div class="hp-bar"><span>' + p[0] + '</span><i><em style="width:' + Math.max(0, Math.min(100, r[p[1]])) + '%"></em></i><b>' + f1(r[p[1]]) + '</b></div>').join('');
     const am = ALERTMAP.get(r.symbol);
     const why = (am && am.alert_reason) ? ('Why now: ' + am.alert_reason) : ('Why it fits: ' + (r.why || quickWhy(r)));
-    return '<div class="heroPick' + (opts.cls ? ' ' + opts.cls : '') + '" data-sym="' + esc(r.symbol) + '">' +
+    return '<div class="heroPick' + (opts.cls ? ' ' + opts.cls : '') + '" data-sym="' + esc(r.symbol) + '" tabindex="0">' +
       '<div class="hp-top"><span class="hp-label">' + esc(opts.label || 'Top pick') + '</span>' +
       '<span class="hp-rank">Tier ' + t + (ALERT.has(r.symbol) ? ' · alert' : '') + '</span></div>' +
       '<h3>' + esc(r.name || r.symbol) + '</h3>' +
@@ -1762,15 +1800,22 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
   let sortKey = 'composite', sortDir = -1;
   const thead = document.getElementById('thead');
   const tbody = document.getElementById('tbody');
+  const GEM_MKEY = new Set(['rank','symbol','name','cap','composite','tier']);
   function drawHead(){
-    thead.innerHTML = COLS.map(c => '<th data-k="' + c.k + '"' +
+    thead.innerHTML = COLS.map(c => '<th data-k="' + c.k + '" class="' + (GEM_MKEY.has(c.k) ? 'm-key' : '') + '"' +
       (c.rc ? ' title="' + esc(refTitle(c.rc)) + '"' : '') +
+      ' tabindex="0" role="button" aria-sort="' + (sortKey===c.k ? (sortDir<0?'descending':'ascending') : 'none') + '"' +
       ' style="text-align:' + (c.s?'left':'right') + '">' +
       c.t + (sortKey===c.k ? (sortDir<0?' ▾':' ▴') : '') + '</th>').join('');
-    thead.querySelectorAll('th').forEach(th => th.onclick = () => {
-      const k = th.dataset.k;
-      if (k === sortKey) sortDir = -sortDir; else { sortKey = k; sortDir = (k==='symbol'||k==='name') ? 1 : -1; }
-      drawHead(); drawBody();
+    thead.querySelectorAll('th').forEach(th => {
+      const act = () => {
+        const k = th.dataset.k;
+        if (k === sortKey) sortDir = -sortDir; else { sortKey = k; sortDir = (k==='symbol'||k==='name') ? 1 : -1; }
+        drawHead(); drawBody();
+        const nh = thead.querySelector('th[data-k="' + k + '"]'); if (nh) nh.focus();
+      };
+      th.onclick = act;
+      th.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } };
     });
   }
   let bucket = 'gems';
@@ -1840,14 +1885,37 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
     const rows = filtered();
     document.getElementById('gemRowCount').textContent = rows.length + ' of ' + GEMS.length;
     document.getElementById('sortLabel').textContent = (COLS.find(c=>c.k===sortKey)||{t:sortKey}).t;
-    tbody.innerHTML = rows.map(r => '<tr data-sym="' + esc(r.symbol) + '"' +
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="' + COLS.length + '" style="text-align:left;white-space:normal">' +
+        'No small or micro cap name matches these filters. <button type="button" class="clrbtn" data-clear="gems">Clear filters</button></td></tr>';
+      return;
+    }
+    tbody.innerHTML = rows.map(r => '<tr data-sym="' + esc(r.symbol) + '" tabindex="0"' +
       ' class="' + (ALERT.has(r.symbol) ? 'alertrow' : '') + (risks(r.symbol).length ? ' flagged' : '') + '">' +
-      COLS.map(c => '<td>' + cell(r, c) + '</td>').join('') + '</tr>').join('');
+      COLS.map(c => '<td data-k="' + c.k + '" class="' + (GEM_MKEY.has(c.k) ? 'm-key' : '') + '">' + cell(r, c) + '</td>').join('') + '</tr>').join('');
+  }
+  function clearGemFilters(){
+    document.getElementById('search').value = '';
+    document.getElementById('onlyAlerts').checked = false;
+    document.getElementById('onlyDeep').checked = false;
+    bucket = 'gems'; drawTabs(); drawBody();
   }
   drawHead(); drawTabs(); drawBody();
   document.getElementById('search').oninput = drawBody;
   document.getElementById('onlyAlerts').onchange = drawBody;
   document.getElementById('onlyDeep').onchange = drawBody;
+  document.getElementById('gemClear').onclick = clearGemFilters;
+  document.addEventListener('click', function(e){
+    const b = e.target.closest && e.target.closest('[data-clear="gems"]');
+    if (b) clearGemFilters();
+  });
+  const allColsBox = document.getElementById('allCols');
+  if (allColsBox) allColsBox.onchange = function(){
+    const gw = document.getElementById('gemTableWrap');
+    const bw = document.getElementById('bigTableWrap');
+    if (gw) gw.classList.toggle('showall', allColsBox.checked);
+    if (bw) bw.classList.toggle('showall', allColsBox.checked);
+  };
 
   // ============================================================
   // TAB 2: LARGE & MID CAPS
@@ -1907,15 +1975,21 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
         bigGroup = b.dataset.bg; drawBigTabs(); drawBigHead(); drawBigBody();
       });
     }
+    const BIG_MKEY = new Set(['rank','symbol','name','composite','tier']);
     function drawBigHead(){
-      bigHead.innerHTML = BIGCOLS.map(c => '<th' +
-        ' style="text-align:' + (c.s?'left':'right') + '">' + c.t +
+      bigHead.innerHTML = BIGCOLS.map(c => '<th data-k="' + c.k + '" class="' + (BIG_MKEY.has(c.k) ? 'm-key' : '') + '" tabindex="0" role="button" aria-sort="' +
+        (bigSort===c.k ? (bigDir<0?'descending':'ascending') : 'none') + '" style="text-align:' + (c.s?'left':'right') + '">' + c.t +
         (bigSort===c.k ? (bigDir<0?' ▾':' ▴') : '') + '</th>').join('');
-      bigHead.querySelectorAll('th').forEach((th,i) => th.onclick = () => {
-        const k = BIGCOLS[i].k;
-        if (k === bigSort) bigDir = -bigDir;
-        else { bigSort = k; bigDir = (k==='symbol'||k==='name'||k==='industry') ? 1 : -1; }
-        drawBigHead(); drawBigBody();
+      bigHead.querySelectorAll('th').forEach((th,i) => {
+        const act = () => {
+          const k = BIGCOLS[i].k;
+          if (k === bigSort) bigDir = -bigDir;
+          else { bigSort = k; bigDir = (k==='symbol'||k==='name'||k==='industry') ? 1 : -1; }
+          drawBigHead(); drawBigBody();
+          const nh = bigHead.querySelector('th[data-k="' + k + '"]'); if (nh) nh.focus();
+        };
+        th.onclick = act;
+        th.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } };
       });
     }
     function drawBigBody(){
@@ -1934,12 +2008,23 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
       });
       document.getElementById('bigCount').textContent = rows.length + ' of ' + bigRows().length;
       document.getElementById('bigSortLabel').textContent = (BIGCOLS.find(c => c.k === bigSort) || {t:bigSort}).t;
-      bigBody.innerHTML = rows.map(r => '<tr data-sym="' + esc(r.symbol) + '"' +
+      if (!rows.length) {
+        bigBody.innerHTML = '<tr><td colspan="' + BIGCOLS.length + '" style="text-align:left;white-space:normal">' +
+          'No large or mid cap name matches "' + esc(bigSearch.value || '') + '". ' +
+          '<button type="button" class="clrbtn" data-clear-big="1">Clear search</button></td></tr>';
+        return;
+      }
+      bigBody.innerHTML = rows.map(r => '<tr data-sym="' + esc(r.symbol) + '" tabindex="0"' +
         ' class="' + (ALERT.has(r.symbol) ? 'alertrow' : '') + '">' +
-        BIGCOLS.map(c => '<td>' + cell(r, c) + '</td>').join('') + '</tr>').join('');
+        BIGCOLS.map(c => '<td data-k="' + c.k + '" class="' + (BIG_MKEY.has(c.k) ? 'm-key' : '') + '">' + cell(r, c) + '</td>').join('') + '</tr>').join('');
     }
     drawBigTabs(); drawBigHead(); drawBigBody();
     bigSearch.oninput = drawBigBody;
+    document.getElementById('bigClear').onclick = function(){ bigSearch.value = ''; drawBigBody(); };
+    document.addEventListener('click', function(e){
+      const b = e.target.closest && e.target.closest('[data-clear-big]');
+      if (b) { bigSearch.value = ''; drawBigBody(); }
+    });
   })();
 
   // ============================================================
@@ -2591,6 +2676,50 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
     renderBest(); renderTabs(); renderDetail(); renderCompare(); renderTwoYear();
   })();
 
+  // ---- realistic v3 check (next-day entry, costs) ----
+  (function(){
+    const host = document.getElementById('replayTable');
+    const RP = D.replay || {};
+    const lede = document.getElementById('replayLede');
+    const note = document.getElementById('replayNote');
+    if (!host) return;
+    const VS = RP.variants || [];
+    if (!VS.length) {
+      if (lede) lede.textContent = 'This check is not built yet.';
+      return;
+    }
+    const NEW = VS.find(v => v.id === 'next_close_costs') || VS[0];
+    const OLD = VS.find(v => v.id === 'same_close_nocost') || {};
+    if (lede) lede.textContent = (RP.method || '') +
+      ' Exit: +' + f1(RP.exit && RP.exit.tp_pct) + '% target, ' + f1(RP.exit && RP.exit.stop_pct) +
+      '% trailing stop, ' + ((RP.exit && RP.exit.max_hold_days) || 18) + '-day cap.';
+    const cell = (p, k, kind) => {
+      const v = p ? p[k] : null;
+      if (v == null || isNaN(v)) return '<span class="muted">—</span>';
+      if (kind === 'pct') return (v > 0 ? '+' : '') + f1(v) + '%';
+      return f1(v);
+    };
+    host.innerHTML = '<tr><th>Period</th><th>Calls</th><th>Avg exit (next day + costs)</th>' +
+      '<th>Median</th><th>Win rate</th><th>Avg hold</th><th>Worst</th>' +
+      '<th>Avg exit (old test)</th><th>Win rate (old)</th></tr>' +
+      (RP.periods || []).map(function(name){
+        const n = (NEW.periods || {})[name] || {};
+        const o = (OLD.periods || {})[name] || {};
+        const cls = v => ((v || 0) >= 0 ? 'pos' : 'neg');
+        return '<tr><td><b>' + esc(name) + '</b>' + (name === '2024' ? ' <span class="muted" style="font-size:10.5px">not used to tune</span>' : '') + '</td>' +
+          '<td>' + (n.calls == null ? '—' : n.calls) + '</td>' +
+          '<td class="' + cls(n.avg_pct) + '"><b>' + cell(n, 'avg_pct', 'pct') + '</b></td>' +
+          '<td>' + cell(n, 'median_pct', 'pct') + '</td>' +
+          '<td>' + (n.win_pct == null ? '—' : f1(n.win_pct) + '%') + '</td>' +
+          '<td>' + (n.avg_days == null ? '—' : f1(n.avg_days) + ' d') + '</td>' +
+          '<td class="neg">' + cell(n, 'worst_pct', 'pct') + '</td>' +
+          '<td>' + cell(o, 'avg_pct', 'pct') + '</td>' +
+          '<td>' + (o.win_pct == null ? '—' : f1(o.win_pct) + '%') + '</td></tr>';
+      }).join('');
+    if (note) note.textContent = (RP.note || '') +
+      ' The older 2025-2026 test beside it uses the same close for the signal and the buy, and no costs.';
+  })();
+
   // ---- news ----
   const _newsDatesNode = document.getElementById('newsDates');
   if (_newsDatesNode) _newsDatesNode.textContent = 'Newest headline dated ' + NEWEST_NEWS +
@@ -2899,27 +3028,36 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
   }
   const drawer = document.getElementById('drawer');
   const backdrop = document.getElementById('backdrop');
+  let drawerReturnFocus = null;
   function open(sym){
     const r = bySym.get(sym);
     if (!r) return;
+    drawerReturnFocus = document.activeElement;
     drawer.innerHTML = drawerHTML(r);
     drawer.classList.add('open'); backdrop.classList.add('open');
     drawer.setAttribute('aria-hidden','false');
     const c = document.getElementById('closeDrawer');
-    if (c) c.onclick = close;
+    if (c) { c.onclick = close; try { c.focus(); } catch (err) { } }
     const b = document.getElementById('backDrawer');
     if (b) b.onclick = close;
   }
   function close(){
     drawer.classList.remove('open'); backdrop.classList.remove('open');
     drawer.setAttribute('aria-hidden','true');
+    if (drawerReturnFocus && drawerReturnFocus.focus) { try { drawerReturnFocus.focus(); } catch (err) { } }
+    drawerReturnFocus = null;
   }
   document.addEventListener('click', function(e){
     const el = e.target.closest('[data-sym]');
     if (el) { e.preventDefault(); open(el.dataset.sym); }
   });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const el = e.target.closest && e.target.closest('[data-sym][tabindex="0"]');
+    if (el) { e.preventDefault(); open(el.dataset.sym); }
+  });
   backdrop.onclick = close;
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
 
   // ============================================================
   // TAB 4: COMPANY REPORT (Warren meter + v3)
@@ -3194,12 +3332,47 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
       hits.innerHTML = '';
       showReport(b.dataset.rep, true);
     });
+    window.__wsjOpenReport = function(sym){
+      const s = String(sym || '').trim().toUpperCase();
+      if (!s) return;
+      showTab('report', true);
+      input.value = s;
+      lookup(s);
+      const pane = document.getElementById('pane-report');
+      if (pane && pane.scrollIntoView) pane.scrollIntoView({block:'start'});
+      try { input.focus({preventScroll:true}); input.select(); } catch (err) { }
+    };
     const h0 = decodeURIComponent((location.hash || '').slice(1));
     if (/^report\//i.test(h0)) {
       const s = h0.split('/')[1].toUpperCase();
       input.value = s;
       lookup(s);
     }
+  })();
+
+  // global company search in the header
+  (function(){
+    const inp = document.getElementById('siteSearch');
+    const dl = document.getElementById('siteSearchList');
+    const btn = document.getElementById('siteSearchBtn');
+    if (!inp) return;
+    const seen = {};
+    const opts = [];
+    bySym.forEach(function(r){
+      if (!r || !r.symbol || seen[r.symbol]) return;
+      seen[r.symbol] = 1;
+      opts.push({s: r.symbol, n: r.name || r.symbol});
+    });
+    dl.innerHTML = opts.sort(function(a,b){ return a.s.localeCompare(b.s); }).map(function(o){
+      return '<option value="' + esc(o.s) + '">' + esc(o.n) + '</option>';
+    }).join('');
+    function go(){
+      const q = (inp.value || '').trim();
+      if (!q) return;
+      if (typeof window.__wsjOpenReport === 'function') window.__wsjOpenReport(q);
+    }
+    btn.onclick = go;
+    inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); go(); } });
   })();
 
   // initial tab from hash; a company symbol hash still opens the drawer
