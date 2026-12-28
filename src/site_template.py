@@ -1016,12 +1016,13 @@ border-radius:8px;padding:24px 26px 22px;margin:20px 0 6px}
 .cstatus.cap{background:#eaf0f7;border-color:#c1d3e6;color:#1f4777}
 /* last updated badge, new-since-last-visit notice, tip history */
 .headmeta .stamp{display:inline-block;margin-top:5px;padding:4px 9px;border-radius:8px;
-background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);
-font-size:11px;line-height:1.45;color:#e7f1ec;text-align:left}
-.headmeta .stamp b{color:#fff;font-weight:650}
-.newnotice{margin-top:10px;display:inline-block;background:rgba(240,198,108,.16);
-border:1px solid rgba(240,198,108,.55);color:#ffe3a8;border-radius:8px;padding:6px 10px;font-size:12px}
-.newnotice b{color:#fff}
+background:#f2f4f2;border:1px solid var(--line);
+font-size:11px;line-height:1.45;color:#4a544f;text-align:left}
+.headmeta .stamp b{color:#0c1210;font-weight:650}
+.newnotice{margin-top:10px;display:inline-block;background:#fbf5e6;
+border:1px solid #e6d4a8;color:#57431a;border-radius:8px;padding:6px 10px;font-size:12px}
+.newnotice b{color:#3d2e0c}
+.newnotice[hidden]{display:none}
 .tip-hist{background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:9px 0}
 .tip-hist summary{cursor:pointer;font-size:12.5px;color:#0c1210;line-height:1.5}
 .tip-hist .tip-hist-table{margin-top:8px;overflow:auto}
@@ -1653,7 +1654,7 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
         (FRESH_ALERT_COUNT ? FRESH_ALERT_COUNT + ' new weekly ' + (FRESH_ALERT_COUNT === 1 ? 'alert' : 'alerts') : '') + '.';
     } else {
       newNotice.hidden = false;
-      newNotice.innerHTML = '<span style="color:#cfe2d9">No new picks since your last visit (' + seenTxt + ').</span>';
+      newNotice.innerHTML = 'No new picks since your last visit (' + seenTxt + ').';
     }
   }
   try { localStorage.setItem(VISIT_KEY, JSON.stringify({price: PRICE_AS_OF, run: D.as_of, seen_at: new Date().toISOString()})); } catch (err) { }
