@@ -128,19 +128,19 @@
     "last_composite": 66.0
   },
   "HBLENGINE": {
-    "last_alert": "2026-12-07",
+    "last_alert": "2026-12-28",
     "last_composite": 65.3
   },
   "KIRLPNU": {
-    "last_alert": "2026-12-07",
-    "last_composite": 65.1
+    "last_alert": "2026-12-28",
+    "last_composite": 64.3
   },
   "LATENTVIEW": {
     "last_alert": "2026-12-28",
     "last_composite": 69.0
   },
   "NETWEB": {
-    "last_alert": "2026-12-07",
+    "last_alert": "2026-12-28",
     "last_composite": 63.6
   },
   "NATIONALUM": {
@@ -270,5 +270,17 @@
   "MANORAMA": {
     "last_alert": "2026-12-28",
     "last_composite": 67.1
+  },
+  "KEI": {
+    "last_alert": "2026-12-28",
+    "last_composite": 65.9
+  },
+  "BERGEPAINT": {
+    "last_alert": "2026-12-28",
+    "last_composite": 64.3
+  },
+  "CARTRADE": {
+    "last_alert": "2026-12-28",
+    "last_composite": 58.5
   }
 }
