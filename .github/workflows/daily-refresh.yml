@@ -1,52 +1,113 @@
-name: Daily refresh and Netlify deploy
+name: Daily refresh, weekly screen and Netlify deploy
 
 on:
   schedule:
-    # 15:45 IST (UTC+5:30) = 10:15 UTC, Monday to Friday.
-    # GitHub Actions runs on UTC; it can start a few minutes late at busy times.
-    - cron: "15 10 * * 1-5"
+    # GitHub cron uses UTC. 15:45 IST (UTC+5:30) = 10:15 UTC, Monday to Friday.
+    # GitHub can start cron runs late, or drop them when busy. The extra slots
+    # are backups. Each run first checks state/ci_last_run.txt and stops at
+    # once when today's run (IST date) is already done, so only one run works.
+    - cron: "15 10 * * 1-5"   # 15:45 IST (main slot)
+    - cron: "45 10 * * 1-5"   # 16:15 IST (backup 1)
+    - cron: "15 11 * * 1-5"   # 16:45 IST (backup 2)
+    - cron: "15 12 * * 1-5"   # 17:45 IST (last backup)
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "auto = weekly on Friday, daily on other days"
+        type: choice
+        options:
+          - auto
+          - daily
+          - weekly
+        default: auto
 
 permissions:
   contents: write
 
 concurrency:
-  group: daily-refresh
+  group: refresh
   cancel-in-progress: false
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
+      - name: Plan the run (IST date, daily or weekly, already done?)
+        id: plan
+        env:
+          MODE_INPUT: ${{ github.event.inputs.mode }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          today=$(TZ=Asia/Kolkata date +%F)
+          dow=$(TZ=Asia/Kolkata date +%u)
+          mode="${MODE_INPUT:-auto}"
+          if [ "$mode" = "auto" ]; then
+            if [ "$dow" = "5" ]; then mode=weekly; else mode=daily; fi
+          fi
+          skip=false
+          if [ "$EVENT_NAME" = "schedule" ] && [ -f state/ci_last_run.txt ] \
+             && [ "$(cat state/ci_last_run.txt)" = "$today" ]; then
+            skip=true
+          fi
+          echo "IST date: $today, weekday: $dow, mode: $mode, skip: $skip"
+          echo "today=$today" >> "$GITHUB_OUTPUT"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+
       - uses: actions/setup-python@v5
+        if: steps.plan.outputs.skip != 'true'
         with:
           python-version: "3.12"
           cache: pip
 
       - name: Install dependencies
+        if: steps.plan.outputs.skip != 'true'
         run: pip install -r requirements.txt
 
-      - name: Refresh prices, prediction, momentum and site, then deploy
+      - name: Daily refresh (prices, prediction, momentum)
+        if: steps.plan.outputs.skip != 'true'
+        run: |
+          python -m src.predict --no-site
+          python -m src.momentum
+
+      - name: Daily mode - rebuild page and deploy
+        if: steps.plan.outputs.skip != 'true' && steps.plan.outputs.mode == 'daily'
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
         run: |
-          python -m src.predict --no-site
-          python -m src.momentum
           python -m src.site
           python -m src.deploy_netlify
 
-      - name: Save updated state back to the repo
+      - name: Weekly mode - full screen (Friday), rebuild page and deploy
+        if: steps.plan.outputs.skip != 'true' && steps.plan.outputs.mode == 'weekly'
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
         run: |
+          python -m src.main
+          python -m src.site
+          python -m src.deploy_netlify
+
+      - name: Mark today done and save updated state back to the repo
+        if: steps.plan.outputs.skip != 'true'
+        run: |
+          echo "${{ steps.plan.outputs.today }}" > state/ci_last_run.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then
             echo "No data changes to save."
           else
-            git commit -m "Daily refresh $(date -u +%Y-%m-%d)"
-            git push
+            git commit -m "Refresh ${{ steps.plan.outputs.mode }} ${{ steps.plan.outputs.today }}"
+            for i in 1 2 3; do
+              if git pull --rebase origin "${GITHUB_REF_NAME}" && git push; then
+                break
+              fi
+              git rebase --abort || true
+              sleep 10
+            done
           fi

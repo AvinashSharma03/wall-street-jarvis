@@ -412,10 +412,20 @@ One-time setup:
 5. When it works, you can disable the local `BuffettSmallCapDaily` task:
    `Disable-ScheduledTask -TaskName 'BuffettSmallCapDaily'`.
 
-Notes: GitHub can start scheduled runs a few minutes late. The repo tracks
-`cache/prices_daily.json` (about 21 MB) and the latest news caches, so the
-first push is tens of MB. The weekly `src.main` run is still the local
-Friday 16:00 task; move it the same way if you want that in the cloud too.
+Notes: GitHub can start scheduled runs late, or drop them at busy times.
+The workflow has four weekday slots (15:45, 16:15, 16:45 and 17:45 IST).
+After one run finishes, it writes the IST date to `state/ci_last_run.txt`,
+and the later slots see that and stop at once. So only one run does work.
+On Friday the run also does the full weekly screen (`python -m src.main`).
+If all slots fail, open the Actions tab, click "Run workflow" and pick
+`daily` or `weekly`.
+
+The repo tracks `cache/prices_daily.json` (about 21 MB) and the latest news
+caches, so the first push is tens of MB. The local `BuffettSmallCapWeekly`
+task is no longer needed when the cloud run works.
+
+Notifications (email / Telegram) are not sent from GitHub. Add `SMTP_*`,
+`TELEGRAM_*` and other keys as repo secrets only if you want them.
 
 - `BuffettSmallCapWeekly` runs the full weekly screen every Friday at 16:00.
   Test with `Start-ScheduledTask -TaskName 'BuffettSmallCapWeekly'`.
