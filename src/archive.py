@@ -345,15 +345,16 @@ footer{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid va
 
   <section>
     <h2 class="sec">Saved prediction watchlists — old tip lists <span class="count" id="plCount"></span></h2>
-    <p class="lede">The top 10 watchlist saved from each price date. Return is from the saved price to the
-      latest close. These are watchlists, not buy calls.</p>
+    <p class="lede">The top 10 of the v3 daily prediction list, saved from each price date: names closest to a
+      new 52-week high under the v3 rule. Return is from the saved price to the latest close. These are
+      watchlists, not buy calls. A separate v4 test watchlist is not saved here.</p>
     <div id="predictLists"></div>
   </section>
 
   <section>
     <h2 class="sec">Saved momentum picks — old tip lists <span class="count" id="mlCount"></span></h2>
-    <p class="lede">The picks shown by each momentum rule on the saved date. Return is from the saved price
-      to the latest close. Short-term momentum rules, not Buffett scores.</p>
+    <p class="lede">The picks shown by each named momentum strategy on the saved date. Return is from the saved
+      price to the latest close. Short-term momentum rules, not Buffett scores.</p>
     <div id="momentumLists"></div>
   </section>
 
@@ -468,7 +469,7 @@ footer{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid va
   const pl = D.predict_lists || [];
   document.getElementById('plCount').textContent = pl.length + ' lists';
   document.getElementById('predictLists').innerHTML = pl.length ? pl.map(entry =>
-    '<details class="tip"' + (entry === pl[0] ? ' open' : '') + '><summary><b>Watchlist for ' + day(entry.as_of) + ' close</b>' +
+    '<details class="tip"' + (entry === pl[0] ? ' open' : '') + '><summary><b>v3 daily watchlist for ' + day(entry.as_of) + ' close</b>' +
     ' · saved ' + day(entry.picked_at || entry.as_of) + ' · ' + (entry.picks || []).length + ' names</summary>' +
     '<div class="inner"><div class="tablewrap"><table><thead><tr><th>#</th><th>Symbol</th><th>Company</th><th>Price then ₹</th><th>Now ₹</th><th>Return since</th><th>Call</th></tr></thead><tbody>' +
     (entry.picks || []).map((p, i) => '<tr><td>' + (i + 1) + '</td><td><b>' + esc(p.symbol) + '</b></td><td>' + esc(p.name || '') + '</td>' +
@@ -489,7 +490,7 @@ footer{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid va
         '<td>' + rup(p.price) + '</td><td>' + rup(p.now) + '</td><td>' + retCell(p.ret_pct) + '</td>' +
         '<td>' + (p.hold_days == null ? '—' : p.hold_days + ' days') + '</td><td>' + rup(p.stop) + '</td></tr>').join('') +
       '</tbody></table></div></div></details>').join('');
-    return '<details class="tip"' + (idx === 0 ? ' open' : '') + '><summary><b>Momentum picks for ' + day(entry.as_of) + ' close</b>' +
+    return '<details class="tip"' + (idx === 0 ? ' open' : '') + '><summary><b>Momentum strategy picks for ' + day(entry.as_of) + ' close</b>' +
       ' · ' + (entry.strategies || []).length + ' rules with picks</summary><div class="inner">' + inner + '</div></details>';
   }).join('') : '<div class="note">No saved momentum lists yet.</div>';
 })();

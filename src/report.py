@@ -69,7 +69,8 @@ def write_html(rows, alerts, path, meta):
             for a in alerts)
         alert_block = f"<h2>🔔 Interesting valuations this week ({len(alerts)})</h2><ul>{items}</ul>"
 
-    doc = f"""<!doctype html><html><head><meta charset="utf-8">
+    doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wall Street Jarvis — small-cap report {meta['date']}</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -77,7 +78,8 @@ def write_html(rows, alerts, path, meta):
 <style>
 body{{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:24px;color:#1a1a1a}}
 h1{{margin:0 0 4px}} .muted{{color:#666;font-size:13px}}
-table{{border-collapse:collapse;width:100%;font-size:12px;margin-top:16px}}
+.scroll{{overflow-x:auto;-webkit-overflow-scrolling:touch}}
+table{{border-collapse:collapse;width:100%;min-width:720px;font-size:12px;margin-top:16px}}
 th,td{{border:1px solid #ddd;padding:5px 7px;text-align:right}}
 th{{background:#f4f4f4;position:sticky;top:0}}
 td:nth-child(2),td:nth-child(3){{text-align:left}}
@@ -87,9 +89,11 @@ tr.alert:nth-child(even){{background:#fff2c2}}
 </style></head><body>
 <h1>Wall Street Jarvis — Indian Small/Micro-Cap Report</h1>
 <div class="muted">{meta['date']} · universe {meta['universe']} · scored {meta['scored']} · deep-analysed {meta['deep']} · lens {html.escape(str(meta.get('era', 'modern')))} · fetched {meta['fetched']}s</div>
+<p><a href="../index.html">← Dashboard</a> · <a href="{meta['date']}.csv">Download CSV</a> · <a href="../weekly.html?week={meta['date']}">Weekly report</a></p>
 {alert_block}
 <h2>Ranked shortlist</h2>
-<table><thead><tr>{head}</tr></thead><tbody>{''.join(body)}</tbody></table>
+<p class="muted">Wide table: scroll sideways on a small screen.</p>
+<div class="scroll"><table><thead><tr>{head}</tr></thead><tbody>{''.join(body)}</tbody></table></div>
 <p class="muted">Research only, not investment advice. Verify with a SEBI-registered adviser.</p>
 </body></html>"""
     with open(path, "w", encoding="utf-8") as f:

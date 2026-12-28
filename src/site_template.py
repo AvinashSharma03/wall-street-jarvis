@@ -908,6 +908,10 @@ header.top{background:#fff;border-bottom:1px solid var(--line);padding:26px 0 20
 h1{color:#0c1210;font-size:30px;font-weight:700;letter-spacing:-.03em}
 .tagline{color:#4a544f;font-size:13.5px;margin-top:9px;max-width:78ch}
 .headmeta{color:#66716c}
+.headmeta .stamp{background:#f2f4f2;border:1px solid var(--line);color:#4a544f}
+.headmeta .stamp b{color:#0c1210}
+.newnotice{background:#fbf5e6;border:1px solid #e6d4a8;color:#57431a}
+.newnotice b{color:#3d2e0c}
 #asof b{color:#0c1210}
 .headlinks a{color:#0a3a2b;border-bottom:1px solid #b9d5c8}
 .chips{gap:6px;margin-top:16px}
@@ -1321,8 +1325,9 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
 <!-- ============ SHARED: NEWS ============ -->
 <section>
   <h2 class="sec">What the market is talking about (news headlines)</h2>
-  <p class="lede">Headlines for the week — index and smallcap context, plus the news around each name on
-    this screen. A red tag is a reason to look before buying, not a sell signal. News never changes a score.</p>
+  <p class="lede"><span id="newsDates"></span>Index and smallcap context, plus the news around each name on
+    this screen. Each story shows its source and date. A red tag is a reason to look before buying, not a sell
+    signal. News never changes a score.</p>
   <div class="newsgrid">
     <div class="newsbox"><h4>Market context</h4><ul class="newslist" id="marketNews"></ul></div>
     <div class="newsbox"><h4>Company headlines</h4><ul class="newslist" id="companyNews"></ul></div>
@@ -1434,6 +1439,11 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
 (function(){
   'use strict';
   const D = DATA, R = D.rows || [], H = D.history || {}, N = D.news || {market:[], companies:{}};
+  const _allNews = (N.market || []).slice();
+  Object.keys(N.companies || {}).forEach(function(k){ _allNews.push.apply(_allNews, N.companies[k] || []); });
+  const _newsDates = _allNews.map(function(h){ return h && h.date; }).filter(Boolean).sort();
+  const NEWEST_NEWS = _newsDates.length ? _newsDates[_newsDates.length-1] : (N.as_of || D.as_of);
+  const NEWS_STALE = !!(NEWEST_NEWS && D.as_of && (new Date(D.as_of) - new Date(NEWEST_NEWS)) > 7*86400000);
   const T = D.tech || {};
   const N50D = D.nifty50 || {}, N50 = N50D.rows || [];
   const ALERT = new Set((D.alerts||[]).map(a => a.symbol));
@@ -1598,7 +1608,7 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
     ['Scored', D.scored != null ? D.scored + (D.universe ? ' of ' + D.universe : '') : '—'],
     ['With multi-year data', D.deep != null ? D.deep + (D.universe ? ' of ' + D.universe : '') : '—'],
     ['Alerts this week', (D.alerts||[]).length],
-    ['News as of', esc(N.as_of || D.as_of)]
+    ['Headlines as of', NEWEST_NEWS + (NEWS_STALE ? ' (older)' : '')]
   ].map(([k,v]) => '<span class="chip">'+k+' <b>'+esc(v)+'</b></span>').join('') +
   '<span class="chip warn">' + esc(D.lens) + ' lens · research only, not investment advice</span>';
 
@@ -2582,6 +2592,9 @@ padding:10px 18px;font:650 13px/1.2 var(--sans);cursor:pointer}
   })();
 
   // ---- news ----
+  const _newsDatesNode = document.getElementById('newsDates');
+  if (_newsDatesNode) _newsDatesNode.textContent = 'Newest headline dated ' + NEWEST_NEWS +
+    (NEWS_STALE ? ' (more than a week before this run)' : '') + '. ';
   function newsLI(h){
     const tag = h.tag ? '<span class="tag ' + h.tag + '">' + h.tag + '</span>' : '';
     return '<li><a href="' + esc(h.link) + '" target="_blank" rel="noopener">' + esc(h.title) + '</a>' + tag +
