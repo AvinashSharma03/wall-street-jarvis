@@ -1116,6 +1116,8 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
 .askbtns{display:flex;flex-wrap:wrap;gap:6px}
 .askbtns .clrbtn.on{background:#e7f1ec;border-color:#9fc9b4;color:#0a3a2b}
 .askout{margin-top:8px;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+.askfree{display:flex;gap:6px;margin-top:8px}
+.askfree input{flex:1 1 auto;min-width:0;padding:6px 9px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:12.5px;background:#fff;color:#0c1210}
 /* module accents: gems gold, large blue, momentum violet, report teal */
 .panehero.gems{border-top:3px solid #c8962e;background:linear-gradient(135deg,#fbf6e8 0%,#fbfaf5 65%)}
 .panehero.gems .overline{color:#8a6412}
@@ -1504,9 +1506,10 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
         growth to see a value per share from a simple earnings-discount model. Rough check only.</li>
       <li><b>My watchlist</b>: save names from a drawer; they stay in this browser with the score and date
         saved at the time, next to the score now. No alerts, nothing leaves the browser.</li>
-      <li><b>Ask about this company</b> (drawer): five questions answered from the saved data for that
-        name — score, weaknesses, valuation, data reliability and the change since the last run. It is
-        not an AI chatbot and calls no outside service.</li>
+      <li><b>Ask about this company</b> (drawer): five preset questions, or type your own question
+        (for example "is it cheap?", "what is the debt?", "when are the results?"). Answers come from
+        the saved data for that name and follow simple keyword rules. It is not an AI chatbot and
+        calls no outside service.</li>
       <li><b>Upcoming events</b>: results dates and dividend dates from Yahoo Finance for the alerts and
         top names. Dates are often estimates — check the exchange filing. Events never change a score.</li>
       <li><b>Walk-forward check</b> (backtest): 400 rules tested on the older weeks only, then the best one
@@ -3635,6 +3638,68 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
     }
     return '';
   }
+  function askFree(q, sym){
+    const r = bySym.get(sym);
+    if (!r) return '';
+    q = String(q || '').toLowerCase().trim();
+    if (!q) return '<span class="muted">Type a question, for example: is it cheap?</span>';
+    const has = (...ws) => ws.some(w => q.indexOf(w) >= 0);
+    const n1 = v => (v == null || isNaN(v)) ? '—' : (Math.round(v * 10) / 10).toFixed(1);
+    const n2 = v => (v == null || isNaN(v)) ? '—' : (Math.round(v * 100) / 100).toFixed(2);
+    const pp = v => v == null ? '—' : n1(v) + '%';
+    if (has('change', 'since the last', 'last run', 'moved', 'update')) return askAnswer('change', sym);
+    if (has('weak', 'risk', 'problem', 'flag', 'concern', 'red flag', 'bad', 'danger')) {
+      let t = askAnswer('weak', sym);
+      const rs = risks(sym);
+      if (rs.length) t += ' ' + esc('Risk headlines this week: ' + rs.slice(0, 2).map(h => h.title).join('; ') + '.');
+      return t;
+    }
+    if (has('cheap', 'expensive', 'valuation', 'value', 'intrinsic', 'margin of safety', 'price to', 'p/e', 'pe ratio')) return askAnswer('value', sym);
+    if (has('reliable', 'missing', 'source', 'data')) return askAnswer('data', sym);
+    if (has('debt', 'borrow', 'pledge', 'promoter', 'governance', 'balance sheet')) {
+      return esc('Debt/equity ' + n2(r.de) + ', ROE ' + pp(r.roe) + ', average ROCE ' + pp(r.roce_avg) + '. Promoter holding ' +
+        (r.promoter_holding == null ? 'not known' : n1(r.promoter_holding) + '%') + '; pledged ' +
+        (r.pledged == null ? 'none reported' : n1(r.pledged) + '%') + '. Governance score ' +
+        (r.governance == null ? 'not available' : n1(r.governance)) + '. Check the pledge on the exchange filing.');
+    }
+    if (has('grow', 'sales', 'revenue', 'profit', 'earnings', 'roce', 'roe', 'return on')) {
+      return esc('Revenue growth ' + pp(r.rev_g) + ', earnings growth ' + pp(r.earn_g) + ', ROE ' + pp(r.roe) +
+        ', average ROCE ' + pp(r.roce_avg) + (r.fcf_yield != null ? ', free-cash-flow yield ' + n1(r.fcf_yield) + '%' : '') + '.');
+    }
+    if (has('event', 'result', 'earning', 'dividend', 'calendar')) {
+      const e = EVBY[sym] || {};
+      const iso = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+      const t0 = iso(new Date());
+      const ev = [];
+      (e.earnings || []).forEach(d => { if (d >= t0) ev.push('results around ' + fmtDay(d) + ' (estimate)'); });
+      if (e.ex_div && e.ex_div >= t0) ev.push('ex-dividend ' + fmtDay(e.ex_div));
+      if (e.div_date && e.div_date >= t0) ev.push('dividend pay date ' + fmtDay(e.div_date));
+      return ev.length ? esc('Upcoming: ' + ev.join('; ') + '. Dates from Yahoo Finance, often estimates — check the exchange filing.')
+        : 'No upcoming results or dividend dates in Yahoo\'s calendar for this name.';
+    }
+    if (has('price', 'trend', 'technical', 'rsi', 'chart', 'momentum', 'moving average', '52')) {
+      const t = T[sym];
+      if (!t) return 'No price history saved for this name.';
+      return esc('Last close ₹' + n2(t.price) + ', RSI ' + n1(t.rsi) + ', ' +
+        (t.vs200 == null ? '' : (t.vs200 > 0 ? '+' : '') + n1(t.vs200) + '% vs its 200-day average, ') +
+        'trend: ' + (t.trend || 'n/a') + (t.dd_high == null ? '' : ', ' + n1(t.dd_high) + '% below its high') +
+        '. Technicals never change the score.');
+    }
+    if (has('label', 'opportunity', 'watchlist', 'trap', 'good business', 'good investment', 'view')) {
+      const l = rsOf(sym).label;
+      return l ? esc('View: ' + l.t + ' — ' + l.why + ' This label joins the quality score with the price, not just the total score.')
+        : 'No View label saved for this name.';
+    }
+    if (has('score', 'rating', 'rank', 'why did', 'strength', 'strong')) return askAnswer('score', sym);
+    return esc('I can answer from this page\'s data on: score, weaknesses and risks, valuation, growth, debt and cash, ' +
+      'promoter and governance, events, price trend, View label, data reliability, and what changed since the last run. ' +
+      'Try: "Is it cheap?", "What is the debt?", "When are the results?"');
+  }
+  function runAsk(box, q, sym){
+    const out = box.querySelector('.askout');
+    if (out) out.innerHTML = askFree(q, sym);
+    box.querySelectorAll('[data-ask]').forEach(x => x.classList.remove('on'));
+  }
   function askHTML(r){
     const qs = [['score', 'Why did it score ' + f1(r.composite) + '?'], ['weak', 'What are its main weaknesses?'],
       ['value', 'Why is it cheap or expensive?'], ['data', 'How reliable is the data?'], ['change', 'What changed since the last run?']];
@@ -3643,16 +3708,36 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
       esc(r.symbol) + '. No outside AI service is called.</p>' +
       '<div class="askbox"><div class="askbtns">' + qs.map(q => '<button type="button" class="clrbtn" data-ask="' + q[0] +
         '" data-asksym="' + esc(r.symbol) + '">' + esc(q[1]) + '</button>').join('') + '</div>' +
+      '<div class="askfree"><input type="text" data-askinput="' + esc(r.symbol) +
+        '" placeholder="Or type a question: is it cheap? what is the debt? when are results?" aria-label="Type a question about this company">' +
+        '<button type="button" class="clrbtn" data-askgo="' + esc(r.symbol) + '">Ask</button></div>' +
       '<div class="askout" aria-live="polite"><span class="muted">Pick a question to see the answer from the data.</span></div></div>';
   }
   document.addEventListener('click', function(e){
     const b = e.target.closest && e.target.closest('[data-ask]');
-    if (!b) return;
-    const box = b.closest('.askbox');
-    if (!box) return;
-    box.querySelectorAll('[data-ask]').forEach(x => x.classList.toggle('on', x === b));
-    const out = box.querySelector('.askout');
-    if (out) out.innerHTML = askAnswer(b.dataset.ask, b.dataset.asksym);
+    if (b) {
+      const box = b.closest('.askbox');
+      if (!box) return;
+      box.querySelectorAll('[data-ask]').forEach(x => x.classList.toggle('on', x === b));
+      const out = box.querySelector('.askout');
+      if (out) out.innerHTML = askAnswer(b.dataset.ask, b.dataset.asksym);
+      return;
+    }
+    const g = e.target.closest && e.target.closest('[data-askgo]');
+    if (g) {
+      const box = g.closest('.askbox');
+      const inp = box && box.querySelector('[data-askinput]');
+      if (inp) runAsk(box, inp.value, inp.dataset.askinput);
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter') return;
+    const inp = e.target.closest && e.target.closest('[data-askinput]');
+    if (inp) {
+      e.preventDefault();
+      const box = inp.closest('.askbox');
+      if (box) runAsk(box, inp.value, inp.dataset.askinput);
+    }
   });
   function drawerHTML(r, opts){
     opts = opts || {};

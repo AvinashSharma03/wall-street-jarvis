@@ -17,11 +17,12 @@ publishes `site/`: on the next weekday run, or at once from the Actions tab
 (Run workflow on "Daily refresh, weekly screen and Pages deploy"). The push
 itself does not start a deploy.
 
-The Freebuff Site link does not update with this command. It updates only
-through a Freebuff Sites deploy in the Freebuff client.
+The GitHub Pages site is the only public site. The old Netlify site and the
+Freebuff site are retired. Do not deploy to them. `src/deploy_netlify.py`,
+`deploy.json` and `deploy/worker.mjs` stay in the repo but are not used.
 
-Scheduled runs (`refresh_daily.bat`, `run_weekly.ps1`) rebuild and call
-`src.deploy_after_run`, so they do not need these steps by hand.
+Scheduled runs (`refresh_daily.bat`, `run_weekly.ps1`) rebuild the page, so
+they do not need the `src.site` step by hand.
 
 ## Cloud runs (GitHub Actions)
 

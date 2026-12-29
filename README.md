@@ -198,8 +198,8 @@ portfolio's current book always links to the latest breakdown.
 
 Every run rebuilds one self-contained HTML page — no server, no database, no
 build step — from everything in `reports/`. Open it in a browser, or upload the
-`site/` folder to any static host (GitHub Pages, Cloudflare Pages, Netlify, an
-S3 bucket) and it becomes a bookmarkable weekly screen.
+`site/` folder to GitHub Pages (the live site) or any static host, and it
+becomes a bookmarkable weekly screen.
 
 The page has four parts:
 
@@ -280,10 +280,11 @@ alert or the v3/v4 rules.
   the score and date saved when you added each name, and shows the score now
   and the change. It appears above the small & micro ranking. Nothing is sent
   anywhere and there are no alerts.
-- **Ask about this company** (drawer) — five fixed questions answered from the
-  saved data for that name: why it scored as it did, its weakest parameters,
-  the valuation checks, data reliability, and what changed since the last run.
-  It is not an AI chatbot; it calls no outside service.
+- **Ask about this company** (drawer) — five fixed questions, plus a text box
+  for your own question ("is it cheap?", "what is the debt?", "when are the
+  results?", "what is the price trend?", and more). Answers come from the saved
+  data for that name through simple keyword rules. It is not an AI chatbot;
+  it calls no outside service.
 
 ### Upcoming events
 
@@ -549,26 +550,9 @@ Notifications (email / Telegram) are not sent from GitHub. Add `SMTP_*`,
   optional deploy hook. On market holidays it still runs and republishes the
   last close. Yahoo may need some minutes after 15:30 to publish the day's
   final close.
-- Auto-deploy (Netlify, optional, not used by the workflow): `src/deploy_netlify.py` uploads `site/` with the
-  Netlify deploy API after each scheduled run. One-time setup:
-  1. Create a free Netlify account and a personal access token
-     (User settings > Applications > Personal access tokens).
-  2. Put the token in `.env` as `NETLIFY_AUTH_TOKEN=...`. You do not need to
-     create a site by hand. If `NETLIFY_SITE_ID` is empty, the first run creates
-     a new site and writes its id into `.env`.
-     (To use an existing site, copy its Project ID, called Site ID on older
-     accounts: Project configuration > General > Project details.)
-  3. `.env` already contains `DEPLOY_CMD=.venv\Scripts\python.exe -m src.deploy_netlify`.
-  Check without uploading: `.venv\Scripts\python.exe -m src.deploy_netlify --dry-run`.
-  Publish now: `.venv\Scripts\python.exe -m src.deploy_netlify`.
-  Site name (first part of `<name>.netlify.app`): set `NETLIFY_SITE_NAME` in
-  `.env` before the first run, or rename later with
-  `.venv\Scripts\python.exe -m src.deploy_netlify --set-name my-site-name`.
-  The name must be free on Netlify: lowercase letters, digits and hyphens.
-  After any change to the page code or text, rebuild and upload with
-  `.venv\Scripts\python.exe -m src.site` and then the publish command above.
-- Freebuff Sites has no local upload command, so the existing Freebuff URL
-  still updates only with the Sites deploy step in Freebuff.
+- GitHub Pages is the only public site. The old Netlify site and the old
+  Freebuff site are retired. `src/deploy_netlify.py`, `deploy.json` and
+  `deploy/worker.mjs` stay in the repo for history but are not used.
 
 ## Archive, tip history and badges
 
