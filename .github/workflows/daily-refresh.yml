@@ -77,6 +77,7 @@ jobs:
         run: |
           python -m src.predict --no-site
           python -m src.momentum
+          python -m src.events || echo "Events fetch skipped (old state/events.json is kept)"
 
       - name: Rebuild page (daily)
         if: steps.plan.outputs.skip != 'true'

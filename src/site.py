@@ -370,6 +370,24 @@ def _predict_payload():
         return {}
 
 
+def _events_payload():
+    """Upcoming results and dividend dates (state/events.json, src/events.py)."""
+    try:
+        from . import events
+        return events.load()
+    except Exception:
+        return {}
+
+
+def _walkforward_payload():
+    """Walk-forward check of the backtest rule (state/walkforward.json)."""
+    try:
+        with open(os.path.join(config.STATE_DIR, "walkforward.json"), "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
 def _research_payload(rows, tech, history, as_of, price_as_of, backtest):
     """Intrinsic value range, valuation reasons, labels, data reliability,
     sector scorecard and backtest metrics (src/research.py)."""
@@ -511,6 +529,8 @@ def build(rows=None, alerts=None, meta=None, news=None, tech=None):
         "portfolio": _portfolio_payload(),
         "backtests": backtests,
         "research": research_payload,
+        "events": _events_payload(),
+        "walkforward": _walkforward_payload(),
         "momentum": momentum_payload,
         "predict": predict_payload,
         "replay": _replay_payload(),

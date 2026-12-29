@@ -1,0 +1,285 @@
+{
+ "fetched_at": "2026-12-29T12:22:25+05:30",
+ "source": "Yahoo Finance ticker calendar",
+ "by_symbol": {
+  "SANDUMA": {
+   "ex_div": "2026-08-12"
+  },
+  "NATIONALUM": {
+   "earnings": [
+    "2027-01-28"
+   ],
+   "ex_div": "2026-11-06"
+  },
+  "HEXT": {
+   "ex_div": "2026-10-26"
+  },
+  "TANLA": {
+   "earnings": [
+    "2027-01-21"
+   ],
+   "ex_div": "2026-11-02"
+  },
+  "BSOFT": {
+   "earnings": [
+    "2027-01-27"
+   ],
+   "ex_div": "2026-11-05"
+  },
+  "HINDCOPPER": {
+   "ex_div": "2026-09-16"
+  },
+  "GPPL": {
+   "ex_div": "2026-11-12"
+  },
+  "HEROMOTOCO": {
+   "earnings": [
+    "2027-01-28"
+   ],
+   "ex_div": "2026-07-24"
+  },
+  "BANCOINDIA": {
+   "ex_div": "2026-09-11"
+  },
+  "BAJAJCON": {
+   "ex_div": "2024-02-16"
+  },
+  "AJANTPHARM": {
+   "ex_div": "2026-08-05"
+  },
+  "OFSS": {
+   "earnings": [
+    "2027-01-20"
+   ],
+   "ex_div": "2026-05-07"
+  },
+  "CRAMC": {
+   "ex_div": "2026-10-16"
+  },
+  "PETRONET": {
+   "earnings": [
+    "2027-02-11"
+   ],
+   "ex_div": "2026-11-06"
+  },
+  "IEX": {
+   "earnings": [
+    "2027-01-28"
+   ],
+   "ex_div": "2026-05-15"
+  },
+  "INDIAMART": {
+   "earnings": [
+    "2027-01-19"
+   ],
+   "ex_div": "2026-06-19"
+  },
+  "GLAXO": {
+   "ex_div": "2026-05-29"
+  },
+  "TRANSRAILL": {
+   "ex_div": "2026-09-11"
+  },
+  "LALPATHLAB": {
+   "earnings": [
+    "2027-02-05"
+   ],
+   "ex_div": "2026-11-11"
+  },
+  "TIPSMUSIC": {
+   "ex_div": "2026-10-22"
+  },
+  "BLS": {
+   "ex_div": "2026-09-16"
+  },
+  "SCI": {
+   "ex_div": "2026-11-16"
+  },
+  "GESHIP": {
+   "ex_div": "2026-11-13"
+  },
+  "WEBELSOLAR": {
+   "ex_div": "2026-09-15"
+  },
+  "PFIZER": {
+   "earnings": [
+    "2027-02-09"
+   ],
+   "ex_div": "2026-07-17"
+  },
+  "JSLL": {
+   "ex_div": "2026-09-21"
+  },
+  "NAM-INDIA": {
+   "ex_div": "2026-10-28"
+  },
+  "SHARDACROP": {
+   "ex_div": "2026-08-07"
+  },
+  "GVT&D": {
+   "ex_div": "2026-08-21"
+  },
+  "EMAMILTD": {
+   "earnings": [
+    "2027-02-04"
+   ],
+   "ex_div": "2026-11-13"
+  },
+  "MASTEK": {
+   "earnings": [
+    "2027-01-19"
+   ],
+   "ex_div": "2026-08-31"
+  },
+  "CHENNPETRO": {
+   "ex_div": "2026-10-30"
+  },
+  "SJS": {
+   "ex_div": "2026-06-25"
+  },
+  "IRCTC": {
+   "earnings": [
+    "2027-02-11"
+   ],
+   "ex_div": "2027-01-01"
+  },
+  "ECLERX": {
+   "ex_div": "2026-08-21"
+  },
+  "COLPAL": {
+   "earnings": [
+    "2027-01-28"
+   ],
+   "ex_div": "2026-11-02"
+  },
+  "MARKSANS": {
+   "ex_div": "2026-08-20"
+  },
+  "EMMVEE": {
+   "ex_div": "2026-09-18"
+  },
+  "SAGILITY": {
+   "ex_div": "2026-10-30"
+  },
+  "IMFA": {
+   "ex_div": "2026-11-12"
+  },
+  "MSTCLTD": {
+   "ex_div": "2026-09-17"
+  },
+  "GRINDWELL": {
+   "earnings": [
+    "2027-02-05"
+   ],
+   "ex_div": "2026-07-10"
+  },
+  "KEI": {
+   "earnings": [
+    "2027-01-27"
+   ],
+   "ex_div": "2026-01-28"
+  },
+  "HBLENGINE": {
+   "ex_div": "2026-09-11"
+  },
+  "KIRLPNU": {
+   "ex_div": "2026-07-03"
+  },
+  "BERGEPAINT": {
+   "earnings": [
+    "2027-02-04"
+   ],
+   "ex_div": "2026-08-05"
+  },
+  "NETWEB": {
+   "ex_div": "2026-08-07"
+  },
+  "COALINDIA": {
+   "earnings": [
+    "2027-02-11"
+   ],
+   "ex_div": "2026-11-04"
+  },
+  "TCS": {
+   "earnings": [
+    "2027-01-12"
+   ],
+   "ex_div": "2026-10-14"
+  },
+  "INFY": {
+   "earnings": [
+    "2027-01-13"
+   ],
+   "ex_div": "2026-11-03"
+  },
+  "EICHERMOT": {
+   "earnings": [
+    "2027-02-10"
+   ],
+   "ex_div": "2026-07-31"
+  },
+  "NESTLEIND": {
+   "earnings": [
+    "2027-01-29"
+   ],
+   "ex_div": "2026-07-10"
+  },
+  "BSE": {
+   "ex_div": "2026-07-10"
+  },
+  "HCLTECH": {
+   "earnings": [
+    "2027-01-12"
+   ],
+   "ex_div": "2026-10-16"
+  },
+  "ONGC": {
+   "earnings": [
+    "2027-02-11"
+   ],
+   "ex_div": "2026-11-12"
+  },
+  "ITC": {
+   "earnings": [
+    "2027-01-28"
+   ],
+   "ex_div": "2026-05-27"
+  },
+  "TRENT": {
+   "earnings": [
+    "2027-02-04"
+   ],
+   "ex_div": "2026-06-12"
+  },
+  "JSWSTEEL": {
+   "earnings": [
+    "2027-01-22"
+   ],
+   "ex_div": "2026-07-07"
+  },
+  "BAJAJ-AUTO": {
+   "earnings": [
+    "2027-01-28"
+   ],
+   "ex_div": "2026-05-29"
+  },
+  "BEL": {
+   "earnings": [
+    "2027-01-28"
+   ],
+   "ex_div": "2026-08-13"
+  },
+  "HINDUNILVR": {
+   "earnings": [
+    "2027-02-18"
+   ],
+   "ex_div": "2026-11-12"
+  },
+  "TECHM": {
+   "earnings": [
+    "2027-01-14"
+   ],
+   "ex_div": "2026-10-23"
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "as_of": "2026-12-28",
+ "weeks": 144,
+ "universe": 681,
+ "train": {
+  "start": "2024-04-01",
+  "end": "2025-11-17",
+  "weeks": 86
+ },
+ "test": {
+  "start": "2025-11-24",
+  "end": "2026-12-28",
+  "weeks": 58
+ },
+ "tried": 400,
+ "min_names": 5,
+ "min_buys": 8,
+ "chosen": {
+  "min_quality": 58.0,
+  "min_valuation": 25.0,
+  "min_composite": 55.0,
+  "min_growth": 0.0,
+  "ma_w": 0,
+  "mom_w": 13,
+  "stop": 0.1,
+  "slots": 4,
+  "regime_w": 0,
+  "train_ret": 22.3,
+  "train_names": 30,
+  "train_buys": 182,
+  "test_ret": 35.5,
+  "test_xirr": 69.8,
+  "test_max_dd": -1.4,
+  "test_names": 27,
+  "test_buys": 99
+ },
+ "shipped": {
+  "min_quality": 58.0,
+  "min_valuation": 25.0,
+  "min_composite": 55.0,
+  "min_growth": 0.0,
+  "ma_w": 0,
+  "mom_w": 13,
+  "stop": 0.1,
+  "slots": 4,
+  "regime_w": 0,
+  "train_ret": 22.3,
+  "train_names": 30,
+  "train_buys": 182,
+  "test_ret": 35.5,
+  "test_xirr": 69.8,
+  "test_max_dd": -1.4,
+  "test_names": 27,
+  "test_buys": 99
+ },
+ "shipped_params": {
+  "min_quality": 58.0,
+  "min_valuation": 25.0,
+  "min_composite": 55.0,
+  "min_growth": 0.0,
+  "ma_w": 0,
+  "mom_w": 13,
+  "stop": 0.1,
+  "slots": 4,
+  "regime_w": 0
+ },
+ "bench_test": {
+  "return_pct": 0.6,
+  "xirr": 1.1,
+  "max_dd": -5.8
+ },
+ "note": "Rules were chosen on the train weeks only and then judged on the test weeks. One split is a check on the selection process, not proof of future returns. Costs and dividends are not modelled; the universe is today's index list."
+}

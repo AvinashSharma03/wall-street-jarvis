@@ -280,6 +280,40 @@ alert or the v3/v4 rules.
   the score and date saved when you added each name, and shows the score now
   and the change. It appears above the small & micro ranking. Nothing is sent
   anywhere and there are no alerts.
+- **Ask about this company** (drawer) — five fixed questions answered from the
+  saved data for that name: why it scored as it did, its weakest parameters,
+  the valuation checks, data reliability, and what changed since the last run.
+  It is not an AI chatbot; it calls no outside service.
+
+### Upcoming events
+
+`src/events.py` fetches Yahoo Finance's ticker calendar (next earnings date,
+ex-dividend date, dividend pay date) for this week's alerts, the top ranked
+names and the momentum watchlist (up to 80 names). It saves
+`state/events.json` once a day; the daily workflow runs it, and a manual run is
+`python -m src.events [--refresh]`. The page lists events in the next 90 days
+on the small & micro tab and shows each company's next dates in its drawer.
+Small caps often have no dates, and the dates are estimates: check the
+exchange filing. Events never change a score.
+
+### Walk-forward check
+
+`src/walkforward.py` tests the backtest rule honestly: 400 rules (the shipped
+rule, the two anchors and random draws from the same grid as `src.sweep`) are
+scored on the first 60% of replay weeks only. The rule with the best train
+result (at least 5 names, 8 buys, positive train return) is then judged on the
+last 40%, which it never saw during selection, next to the shipped rule and
+the Nifty 500. Output: `state/walkforward.json`, shown under the small & micro
+backtest. One split on 2.7 years is a check on the selection process, not
+proof of future returns; costs and dividends are not modelled. Re-run with
+`python -m src.walkforward --trials 400` (needs the cached statements from
+`python -m src.portfolio --fetch`; the result is committed, so the daily
+workflow does not need to rebuild it).
+
+### Module accents
+
+Each tab has a subtle accent: gold for Small & micro gems, blue for Large &
+mid caps, violet for the Momentum lab and teal for the Company report.
 
 ### Backtest risk, cost and consistency check
 

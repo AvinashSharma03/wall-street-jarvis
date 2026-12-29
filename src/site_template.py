@@ -1109,6 +1109,36 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
 @media(max-width:520px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #gemTable td[data-k="reliability"],#bigTable td[data-k="reliability"]{min-width:72px;padding-right:10px}
 #gemTable td[data-k="label"],#bigTable td[data-k="label"]{min-width:150px;padding-right:10px}
+#eventsTable td,#eventsTable th{white-space:nowrap}
+.askbox{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:6px;background:#fbfdfb}
+.askbtns{display:flex;flex-wrap:wrap;gap:6px}
+.askbtns .clrbtn.on{background:#e7f1ec;border-color:#9fc9b4;color:#0a3a2b}
+.askout{margin-top:8px;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+/* module accents: gems gold, large blue, momentum violet, report teal */
+.panehero.gems{border-top:3px solid #c8962e;background:linear-gradient(135deg,#fbf6e8 0%,#fbfaf5 65%)}
+.panehero.gems .overline{color:#8a6412}
+#pane-gems .heroPick{border-top-color:#c8962e}
+#pane-gems .heroPick .hp-label{color:#8a6412}
+#tabbtn-gems.on{box-shadow:inset 0 -2px 0 #c8962e}
+.panehero.large{border-top:3px solid #2f6aa6;background:linear-gradient(135deg,#eaf1f8 0%,#fbfaf5 65%)}
+.panehero.large .overline{color:#1f4777}
+#tabbtn-large.on{box-shadow:inset 0 -2px 0 #2f6aa6}
+.panehero.scalp{border-top:3px solid #6b4aa0;background:linear-gradient(135deg,#f1ecf8 0%,#fbfaf5 65%)}
+.panehero.scalp .overline{color:#5b3a8a}
+.maintab.scalp .ico{background:#efe9f7}
+.maintab.scalp .ico svg{stroke:#5b3a8a}
+.maintab.scalp.on .ico{background:#5b3a8a}
+.maintab.scalp.on .ico svg{stroke:#f4eefb}
+#tabbtn-scalp.on{box-shadow:inset 0 -2px 0 #6b4aa0}
+.panehero.report{border-top:3px solid #147a7a;background:linear-gradient(135deg,#e7f3f2 0%,#fbfaf5 65%);border-color:var(--line)}
+.panehero.report .overline{color:#0f6b6b}
+.maintab.report .ico{background:#e2f1f0}
+.maintab.report .ico svg{stroke:#0f6b6b}
+.maintab.report.on .ico{background:#0f6b6b}
+.maintab.report.on .ico svg{stroke:#effaf9}
+#tabbtn-report.on{box-shadow:inset 0 -2px 0 #147a7a}
+.maintab.report.on{background:#fff;border-color:var(--line2);color:var(--ink);box-shadow:var(--shadow)}
+.maintab.report.on .t2{color:var(--muted)}
 </style></head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -1210,6 +1240,14 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
     <div class="tablewrap"><table id="sectorTable"><thead><tr><th>Sector</th><th>Names</th>
       <th>Median score</th><th>Median quality</th><th>Median valuation</th><th>Cheap share</th><th>Best name</th></tr></thead>
       <tbody id="sectorBody"></tbody></table></div>
+  </section>
+
+  <section id="eventsSec" hidden>
+    <h2 class="sec">Upcoming company events — next 90 days <span class="count" id="eventsCount"></span></h2>
+    <p class="lede">Next results dates and dividend dates for this week's alerts and the top ranked names, from
+      Yahoo Finance. Dates are often estimates: check the exchange filing. An event changes nothing in the score.</p>
+    <div class="tablewrap"><table id="eventsTable"><thead><tr><th>Date</th><th>Company</th><th>Event</th></tr></thead>
+      <tbody id="eventsBody"></tbody></table></div>
   </section>
 
   <section>
@@ -1454,6 +1492,13 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
         growth to see a value per share from a simple earnings-discount model. Rough check only.</li>
       <li><b>My watchlist</b>: save names from a drawer; they stay in this browser with the score and date
         saved at the time, next to the score now. No alerts, nothing leaves the browser.</li>
+      <li><b>Ask about this company</b> (drawer): five questions answered from the saved data for that
+        name — score, weaknesses, valuation, data reliability and the change since the last run. It is
+        not an AI chatbot and calls no outside service.</li>
+      <li><b>Upcoming events</b>: results dates and dividend dates from Yahoo Finance for the alerts and
+        top names. Dates are often estimates — check the exchange filing. Events never change a score.</li>
+      <li><b>Walk-forward check</b> (backtest): 400 rules tested on the older weeks only, then the best one
+        judged on the newer weeks. One split is a check on the process, not proof of future returns.</li>
     </ul>
     <ul>
       <li><b>Small &amp; micro gems</b> — the Buffett checklist on the Nifty Smallcap 250 and Microcap 250,
@@ -1587,6 +1632,7 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
   const CAPSHORT = {mid:'Midcap', small:'Smallcap', micro:'Microcap', nifty:'Nifty 50', other:'—'};
   const EX = D.explain || {}, XM = EX.meta || {};
   const RS = D.research || {}, RSROW = RS.rows || {}, SECT = RS.sector || [], RBT = RS.backtest || {}, RBT_L = RS.backtest_large || {};
+  const EV = D.events || {}, EVBY = EV.by_symbol || {}, WF = D.walkforward || {};
   const rsOf = sym => RSROW[sym] || {};
   const LABEL_CLS = {opportunity:'lb-opp', fair:'lb-fair', watchlist:'lb-watch', investigate:'lb-inv', trap:'lb-trap', decent:'lb-dec', weak:'lb-weak', average:'lb-avg'};
   function labelPill(sym){
@@ -2059,6 +2105,33 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
     }).join('');
   })();
 
+  // upcoming company events (next 90 days) from state/events.json
+  (function(){
+    const sec = document.getElementById('eventsSec'), body = document.getElementById('eventsBody'), cnt = document.getElementById('eventsCount');
+    if (!sec || !body) return;
+    const iso = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    const now = new Date(), t0 = iso(now), t1 = iso(new Date(now.getTime() + 90 * 86400000));
+    const list = [];
+    Object.keys(EVBY).forEach(function(sym){
+      const e = EVBY[sym] || {};
+      (e.earnings || []).forEach(d => { if (d >= t0 && d <= t1) list.push([d, sym, 'Results (estimated date)']); });
+      if (e.ex_div && e.ex_div >= t0 && e.ex_div <= t1) list.push([e.ex_div, sym, 'Ex-dividend date']);
+      if (e.div_date && e.div_date >= t0 && e.div_date <= t1) list.push([e.div_date, sym, 'Dividend pay date']);
+    });
+    list.sort((a,b) => a[0].localeCompare(b[0]));
+    if (!list.length) { sec.hidden = true; return; }
+    sec.hidden = false;
+    if (cnt) cnt.textContent = list.length + ' events';
+    body.innerHTML = list.slice(0, 40).map(function(x){
+      const r = bySym.get(x[1]);
+      const days = Math.round((new Date(x[0] + 'T00:00:00') - new Date(t0 + 'T00:00:00')) / 86400000);
+      return '<tr><td style="text-align:left"><b>' + fmtDay(x[0]) + '</b> <span class="muted">' +
+        (days === 0 ? 'today' : days === 1 ? 'tomorrow' : 'in ' + days + ' days') + '</span></td>' +
+        '<td style="text-align:left"><b>' + esc(x[1]) + '</b>' + (r && r.name ? ' <span class="muted">' + esc(r.name) + '</span>' : '') + '</td>' +
+        '<td style="text-align:left">' + esc(x[2]) + '</td></tr>';
+    }).join('');
+  })();
+
   // ============================================================
   // TAB 2: LARGE & MID CAPS
   // ============================================================
@@ -2363,6 +2436,25 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
         html += '<p class="pfnote">Cost check: ' + MM.cost_side + '% on each buy and each sell (delivery STT, brokerage, GST, stamp duty and slippage), spread over the average account value. ' +
           'No dividends. The rule was chosen by testing many rules on this same window, so none of these numbers is out-of-sample. ' +
           'The split halves test consistency, not proof. Per-trade win rate and profit factor need a trade log the replay does not keep.</p>';
+      }
+      if (WF && WF.chosen && B.key !== 'large') {
+        const c = WF.chosen, sh = WF.shipped || {}, b = WF.bench_test || {};
+        const ruleTxt = p => 'quality ≥ ' + p.min_quality + ', valuation ≥ ' + p.min_valuation + ', score ≥ ' + p.min_composite +
+          (p.min_growth ? ', growth ≥ ' + p.min_growth : '') + (p.ma_w ? ', ' + p.ma_w + '-week average entry' : '') +
+          (p.mom_w ? ', ' + p.mom_w + '-week momentum' : '') + (p.stop ? ', ' + Math.round(p.stop * 100) + '% stop' : ', no stop') +
+          ', ' + p.slots + ' names a week' + (p.regime_w ? ', index filter' : '');
+        html += '<h4 style="margin:18px 0 4px;font-size:14px">Walk-forward check — rule chosen on older weeks, judged on newer weeks</h4>' +
+          '<p class="muted" style="font-size:12px;margin:0 0 6px">' + WF.tried + ' rules were tested on the train weeks only (' +
+          esc(WF.train.start) + ' to ' + esc(WF.train.end) + '). The best one was then run on the test weeks (' +
+          esc(WF.test.start) + ' to ' + esc(WF.test.end) + '), which it had not seen while being chosen.</p>' +
+          '<table class="runs"><tr><th>Rule</th><th>Train weeks</th><th>Test weeks</th><th>Test XIRR</th></tr>' +
+          '<tr><td><b>Chosen on train weeks:</b> ' + esc(ruleTxt(c)) + '</td><td>' + signed(c.train_ret) + '%</td><td><b>' +
+          signed(c.test_ret) + '%</b></td><td>' + signed(c.test_xirr) + '% a year</td></tr>' +
+          (sh.test_ret != null ? '<tr><td><b>The shipped rule:</b> ' + esc(ruleTxt(WF.shipped_params || {})) +
+            '</td><td>—</td><td><b>' + signed(sh.test_ret) + '%</b></td><td>' + signed(sh.test_xirr) + '% a year</td></tr>' : '') +
+          (b.return_pct != null ? '<tr><td>Nifty 500, same money</td><td>—</td><td>' + signed(b.return_pct) +
+            '%</td><td>' + signed(b.xirr) + '% a year</td></tr>' : '') + '</table>' +
+          '<p class="pfnote">' + esc(WF.note || '') + ' One split only.</p>';
       }
       // by year
       if (wc.curve.length > 1) {
@@ -3387,6 +3479,105 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
       '</div>' +
       '<p class="muted" style="font-size:11.5px;margin:8px 0 0">' + esc((d.sources || []).map(function(s){ return s[0] + ': ' + s[1]; }).join(' · ')) + '.</p>';
   }
+  function eventsBlock(r){
+    const e = EVBY[r.symbol] || {};
+    const today = new Date();
+    const iso = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    const t0 = iso(today);
+    const rows = [];
+    (e.earnings || []).forEach(d => { if (d >= t0) rows.push([d, 'Results (estimated date)']); });
+    if (e.ex_div && e.ex_div >= t0) rows.push([e.ex_div, 'Ex-dividend date']);
+    if (e.div_date && e.div_date >= t0) rows.push([e.div_date, 'Dividend pay date']);
+    rows.sort((a,b) => a[0].localeCompare(b[0]));
+    let h = '<h4>Upcoming events</h4>';
+    if (!Object.keys(EVBY).length) return h + '<p class="muted" style="font-size:12.5px">No events file yet. Run <code>python -m src.events</code>.</p>';
+    if (rows.length) {
+      h += '<table class="runs"><tr><th>Date</th><th>Event</th><th>When</th></tr>' + rows.slice(0, 4).map(function(x){
+        const days = Math.round((new Date(x[0] + 'T00:00:00') - new Date(t0 + 'T00:00:00')) / 86400000);
+        return '<tr><td>' + fmtDay(x[0]) + '</td><td>' + esc(x[1]) + '</td><td>' +
+          (days === 0 ? 'today' : days === 1 ? 'tomorrow' : 'in ' + days + ' days') + '</td></tr>';
+      }).join('') + '</table>';
+    } else {
+      h += '<p class="muted" style="font-size:12.5px">No upcoming results or dividend dates in Yahoo\'s calendar for this name.</p>';
+    }
+    return h + '<p class="muted" style="font-size:11.5px;margin:6px 0 0">Source: ' +
+      esc(EV.source || 'Yahoo Finance ticker calendar') + ', fetched ' + fmtWhen(EV.fetched_at) +
+      '. Dates are often estimates — check the exchange filing.</p>';
+  }
+  function askAnswer(kind, sym){
+    const r = bySym.get(sym);
+    if (!r) return '';
+    const rr = rsOf(sym) || {};
+    if (kind === 'score') {
+      const order = ['quality','growth','valuation','durability','owner'];
+      const bits = order.map(k => [k, SUBNAME[k] || k, r[k]]).filter(x => x[2] != null).sort((a,b) => b[2] - a[2]);
+      let t = 'Score ' + f1(r.composite) + ' out of 100 (tier ' + tierOf(r.composite) + ').';
+      if (bits.length) {
+        t += ' Strongest parts: ' + bits.slice(0,2).map(x => x[1].toLowerCase() + ' ' + f1(x[2])).join(' and ') + '.';
+        if (bits.length > 2) t += ' Weakest parts: ' + bits.slice(-2).map(x => x[1].toLowerCase() + ' ' + f1(x[2])).join(' and ') + '.';
+      }
+      if (r.credibility != null) t += ' Credibility ' + f1(r.credibility) + (r.governance != null ? ' and governance ' + f1(r.governance) : '') + ' are blended in after the sub-scores.';
+      if (rr.label) t += ' View: ' + rr.label.t + ' — ' + rr.label.why;
+      return esc(t);
+    }
+    if (kind === 'weak') {
+      const box = capOf(sym) === 'nifty' ? (N50D.explain || {}) : EX;
+      const e = box.rows && box.rows[sym];
+      const meta = box.meta || XM;
+      const weak = [];
+      if (e && e.parts) Object.keys(e.parts).forEach(function(k){
+        (e.parts[k] || []).forEach(function(p){ if (p[3] && p[2] < p[3] * 0.5) weak.push(((meta[p[0]] || [p[0]])[0]) + ' (' + f1(p[2]) + ' of ' + p[3] + ')'); });
+      });
+      const flags = (r.red_flags || []).concat(r.owner_flags || []);
+      let t = weak.length ? 'Parameters under half their points: ' + weak.slice(0,6).join(', ') + '.' : 'No parameter scores under half its maximum.';
+      if (flags.length) t += ' Flags: ' + flags.slice(0,4).join('; ') + '.';
+      if (rr.label && ['investigate','trap','weak'].indexOf(rr.label.k) >= 0) t += ' View: ' + rr.label.t + '.';
+      return esc(t);
+    }
+    if (kind === 'value') {
+      const x = rr.intrinsic || {};
+      let t = (rr.reasons || []).map(z => z[0] + ': ' + z[1] + ' (' + z[2] + ')').join(' ') || 'No valuation checks saved for this name.';
+      if (x.ok) t += ' Value range: conservative ₹' + money(Math.round(x.cons)) + ', base ₹' + money(Math.round(x.base)) +
+        ', optimistic ₹' + money(Math.round(x.opt)) + ' against a price of ₹' + money(Math.round(x.price)) + ' — ' + x.status +
+        ' (margin of safety ' + signed(x.mos) + '%). A simple model, not a full valuation.';
+      return esc(t);
+    }
+    if (kind === 'data') {
+      const d = rr.reliability || {};
+      if (!d.level) return 'No reliability data saved for this name.';
+      return esc('Data reliability: ' + d.level + ' (' + d.score + '/100). Key fields found: ' + d.key_fields_found + '%. ' +
+        (d.n_missing ? 'Missing: ' + d.missing.join(', ') + '. ' : 'No key fields missing. ') +
+        (d.deep ? 'Multi-year statements are available. ' : 'No multi-year statements. ') +
+        'Financials from the ' + d.run_date + ' run; price as of ' + d.price_date + '.');
+    }
+    if (kind === 'change') {
+      const h = H[sym] || [];
+      if (h.length < 2) return 'First appearance in the saved runs — no earlier score to compare.';
+      const a = h[h.length-2], b = h[h.length-1], d = b[1] - a[1];
+      return esc('Score ' + f1(a[1]) + ' on ' + a[0] + ' → ' + f1(b[1]) + ' on ' + b[0] + ' (' + (d >= 0 ? '+' : '') + f1(d) +
+        '). ' + (rankChgText(sym) || '') + ' Saved runs in all: ' + h.length + '.');
+    }
+    return '';
+  }
+  function askHTML(r){
+    const qs = [['score', 'Why did it score ' + f1(r.composite) + '?'], ['weak', 'What are its main weaknesses?'],
+      ['value', 'Why is it cheap or expensive?'], ['data', 'How reliable is the data?'], ['change', 'What changed since the last run?']];
+    return '<h4>Ask about this company</h4>' +
+      '<p class="muted" style="font-size:11.5px;margin:0 0 6px">Answers come only from this page\'s saved data for ' +
+      esc(r.symbol) + '. No outside AI service is called.</p>' +
+      '<div class="askbox"><div class="askbtns">' + qs.map(q => '<button type="button" class="clrbtn" data-ask="' + q[0] +
+        '" data-asksym="' + esc(r.symbol) + '">' + esc(q[1]) + '</button>').join('') + '</div>' +
+      '<div class="askout" aria-live="polite"><span class="muted">Pick a question to see the answer from the data.</span></div></div>';
+  }
+  document.addEventListener('click', function(e){
+    const b = e.target.closest && e.target.closest('[data-ask]');
+    if (!b) return;
+    const box = b.closest('.askbox');
+    if (!box) return;
+    box.querySelectorAll('[data-ask]').forEach(x => x.classList.toggle('on', x === b));
+    const out = box.querySelector('.askout');
+    if (out) out.innerHTML = askAnswer(b.dataset.ask, b.dataset.asksym);
+  });
   function drawerHTML(r, opts){
     opts = opts || {};
     const t = tierOf(r.composite);
@@ -3421,6 +3612,7 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
       valuationBlock(r) +
       whatIfHTML(r) +
       reliabilityBlock(r) +
+      askHTML(r) +
       explainHTML(r) +
       '<h4>Company quality profile</h4>' + bars +
       '<h4>Lenses</h4>' +
@@ -3441,6 +3633,7 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
       (r.credibility!=null ? '<div class="muted" style="font-size:12px">Credibility score ' + f1(r.credibility) +
         ' (gate ' + D.min_credibility + ') · owner score ' + f1(r.owner) + ' (gate ' + D.min_owner + ')</div>' : '') +
       techSection(r) +
+      eventsBlock(r) +
       '<h4>In the news</h4>' +
       (h.length ? '<ul class="newslist">' + h.map(newsLI).join('') + '</ul>'
         : '<p class="muted" style="font-size:12.5px">No headlines cached for this company.</p>') +
