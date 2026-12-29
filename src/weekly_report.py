@@ -95,6 +95,7 @@ def payload():
         "consistent": stars,
         "tier_a": config.CONVICTION_A,
         "tier_b": config.CONVICTION_B,
+        "tier_c": config.CONVICTION_D,
         "weekly_amount": config.PORTFOLIO_WEEKLY,
         "slots": config.PORTFOLIO_SLOTS,
         "stop_pct": config.PORTFOLIO_STOP_PCT,
@@ -178,7 +179,7 @@ tbody tr:last-child td{border-bottom:0}
 tbody tr:hover{background:#f8f6ef}
 .sym{font:600 11px/1 ui-monospace,Menlo,monospace;color:var(--muted);letter-spacing:.4px}
 .pill{display:inline-block;min-width:18px;padding:2px 6px;border-radius:5px;font-weight:700;color:#fff;font-size:11px}
-.tA{background:var(--green)} .tB{background:var(--blue)} .tC{background:#8b8378}
+.tA{background:var(--green)} .tB{background:var(--blue)} .tC{background:#8b8378} .tD{background:#a5332a}
 .s-good{color:var(--green)} .s-mid{color:var(--amber)} .s-bad{color:var(--muted)}
 select{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit}
 .note{background:#fdf7e3;border:1px solid #ecd9a8;border-radius:10px;padding:10px 13px;font-size:13px;color:#6b4e15}
@@ -254,7 +255,7 @@ footer{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid va
   const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const f1 = v => (v==null||isNaN(v)) ? '<span class="muted">—</span>' : (Math.round(v*10)/10).toFixed(1);
   const inr = v => v==null ? '<span class="muted">—</span>' : '₹' + Math.round(v).toLocaleString('en-IN');
-  const tierOf = s => s==null ? 'C' : (s >= D.tier_a ? 'A' : s >= D.tier_b ? 'B' : 'C');
+  const tierOf = s => s==null ? 'C' : (s >= D.tier_a ? 'A' : s >= D.tier_b ? 'B' : s >= D.tier_c ? 'C' : 'D');
   const tone = v => v==null ? 's-bad' : (v>=70 ? 's-good' : v>=50 ? 's-mid' : 's-bad');
   let CURDATE = '';
   const link = (sym,label) => {

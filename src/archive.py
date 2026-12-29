@@ -278,7 +278,7 @@ td:nth-child(2){white-space:normal;min-width:150px}
 tbody tr:last-child td{border-bottom:0}
 tbody tr:hover{background:#faf8f2}
 .pill{display:inline-block;min-width:18px;padding:2px 6px;border-radius:5px;font-weight:700;color:#fff;font-size:11px}
-.tA{background:#0a6a46}.tB{background:var(--blue)}.tC{background:#8b8378}
+.tA{background:#0a6a46}.tB{background:var(--blue)}.tC{background:#8b8378}.tD{background:#a5332a}
 .badge{display:inline-block;font:650 10px/1.4 system-ui;letter-spacing:.05em;text-transform:uppercase;
 border-radius:4px;padding:2px 6px;border:1px solid #d7dfda;background:#f1f5f2;color:#33443d}
 .badge.open{background:#e7f1ec;border-color:#b9d5c8;color:#0a3a2b}

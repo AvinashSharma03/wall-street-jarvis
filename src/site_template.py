@@ -111,7 +111,7 @@ background:linear-gradient(90deg,var(--green),#7fbf9f)}
 .techline b{font-weight:600;color:#33413c}
 .tier{position:absolute;top:12px;right:12px;width:23px;height:23px;border-radius:50%;
 display:grid;place-items:center;font:700 11px/1 ui-sans-serif;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
-.tA{background:var(--green)} .tB{background:var(--blue)} .tC{background:#938b7e}
+.tA{background:var(--green)} .tB{background:var(--blue)} .tC{background:#938b7e} .tD{background:#a5332a}
 .alertpill{display:inline-block;font:700 10px/1 ui-sans-serif;letter-spacing:.6px;text-transform:uppercase;
 color:#7a5310;background:var(--gold-l);border:1px solid #ecd9a8;border-radius:5px;padding:3px 6px;margin-left:6px;vertical-align:2px}
 .mktpill{display:inline-block;font:700 10px/1 ui-sans-serif;letter-spacing:.5px;text-transform:uppercase;
@@ -414,7 +414,7 @@ border-top:1px solid var(--line);padding-top:11px;letter-spacing:.02em}
 .techline{margin-top:8px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
 .tier{top:14px;right:14px;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;
 font:700 10.5px/1 "Inter",sans-serif;color:#fff;box-shadow:none}
-.tA{background:var(--forest)} .tB{background:var(--blue)} .tC{background:#938b7e}
+.tA{background:var(--forest)} .tB{background:var(--blue)} .tC{background:#938b7e} .tD{background:#a5332a}
 .alertpill,.mktpill,.newbadge{display:inline-block;font:700 9.5px/1 "Inter",sans-serif;letter-spacing:.07em;
 text-transform:uppercase;border-radius:4px;padding:3px 6px;margin-left:0;vertical-align:1px}
 .alertpill{color:#7a5310;background:var(--gold-l);border:1px solid #ecd9a8}
@@ -737,7 +737,7 @@ box-shadow:none;transition:border-color .15s}
 .why{border-top:1px solid var(--line);margin-top:13px;padding-top:11px;font-size:12px;color:var(--ink2);line-height:1.55}
 .techline{border-top:1px solid var(--line);color:var(--muted);font-size:11.5px}
 .tier{top:16px;right:16px;width:21px;height:21px;border-radius:4px;font:700 10px/1 var(--sans)}
-.tA{background:#0a3a2b} .tB{background:#1f4777} .tC{background:#7f8984}
+.tA{background:#0a3a2b} .tB{background:#1f4777} .tC{background:#7f8984} .tD{background:#a5332a}
 .alertpill{background:#fff;border:1px solid #0a3a2b;color:#0a3a2b;font-weight:650;border-radius:3px}
 .mktpill{background:#fff;border:1px solid #b3c4d8;color:#1f4777;border-radius:3px}
 .newbadge{background:#0a3a2b;border:1px solid #0a3a2b;color:#fff;border-radius:3px}
@@ -973,6 +973,7 @@ h2.sec{font-size:20px}
 .tA{background:#e7f1ec;color:#0a3a2b;border-color:#b9d5c8}
 .tB{background:#eaf0f7;color:#1f4777;border-color:#c1d3e6}
 .tC{background:#f1f3f1;color:#5c6762;border-color:#dde2dd}
+.tD{background:#fbeeec;color:#8c2a20;border-color:#e8c3bd}
 .newbadge{background:#e7f1ec;border-color:#b9d5c8;color:#0a3a2b}
 /* controls: soft active states */
 .tab:hover{background:#f7f8f6;border-color:var(--line2);color:var(--ink)}
@@ -1654,7 +1655,8 @@ footer{margin-top:30px}
     <ul>
       <li><b>A</b> (score ≥ <b>__TIER_A__</b>) — act on it now: do the annual report and concall work this week.</li>
       <li><b>B</b> (≥ <b>__TIER_B__</b>) — shortlist; watch the next quarterly result before acting.</li>
-      <li><b>C</b> — passed the gates but ranks lower; a research lead, not a buy.</li>
+      <li><b>C</b> (≥ <b>__TIER_C__</b>) — passed the gates but ranks lower; a research lead, not a buy.</li>
+      <li><b>D</b> (below <b>__TIER_C__</b>) — very weak score: many tests fail; not a buy.</li>
     </ul>
     <h4>Why three lenses</h4>
     <p>Buffett's criteria stayed put, his weights did not. <b>Graham lens</b> is his 1960s
@@ -1838,7 +1840,7 @@ footer{margin-top:30px}
   const f2 = v => (v==null || isNaN(v)) ? '<span class="muted">—</span>' : (Math.round(v*100)/100).toFixed(2);
   const pct = v => v==null ? '<span class="muted">—</span>' : f1(v)+'%';
   const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const tierOf = s => s==null ? 'C' : (s >= D.tier_a ? 'A' : s >= D.tier_b ? 'B' : 'C');
+  const tierOf = s => s==null ? 'C' : (s >= D.tier_a ? 'A' : s >= D.tier_b ? 'B' : s >= (D.tier_c == null ? 50 : D.tier_c) ? 'C' : 'D');
   const tone = v => v==null ? 's-bad' : (v>=70 ? 's-good' : v>=50 ? 's-mid' : 's-bad');
   const barColour = v => v==null ? '#dfe3df' : (v>=70 ? '#0a3a2b' : v>=50 ? '#1f4777' : '#8a938e');
   const headline = sym => (N.companies || {})[sym] || [];

@@ -143,6 +143,7 @@ WONDERFUL_MIN_COMPOSITE = 65.0
 MAX_ALERTS_PER_RUN = 12
 CONVICTION_A = 80.0             # tier A = act on it now
 CONVICTION_B = 72.0             # tier B = shortlist and do the homework
+CONVICTION_D = 50.0             # scores below this are tier D (very weak)
 
 # Minimum data sanity
 MIN_PE = 0.0                    # ignore negative / loss-making on PE-based value

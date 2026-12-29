@@ -449,6 +449,7 @@ def _methodology_tokens():
         "__W_FRANCHISE__": _lens_weights("franchise"),
         "__TIER_A__": "%d" % round(config.CONVICTION_A),
         "__TIER_B__": "%d" % round(config.CONVICTION_B),
+        "__TIER_C__": "%d" % round(config.CONVICTION_D),
     }
 
 
@@ -476,8 +477,9 @@ def build(rows=None, alerts=None, meta=None, news=None, tech=None):
                      "alert_reason": a.get("alert_reason") or ""})
         i = row.get("composite")
         if card.get("tier") is None and i is not None:
-            card["tier"] = "A" if i >= config.CONVICTION_A else (
-                "B" if i >= config.CONVICTION_B else "C")
+            card["tier"] = ("A" if i >= config.CONVICTION_A else
+                            "B" if i >= config.CONVICTION_B else
+                            "C" if i >= config.CONVICTION_D else "D")
         alert_cards.append(card)
     alert_cards.sort(key=lambda c: c.get("composite") or 0, reverse=True)
 
@@ -508,6 +510,7 @@ def build(rows=None, alerts=None, meta=None, news=None, tech=None):
         "fetched": latest_meta.get("fetched"),
         "tier_a": config.CONVICTION_A,
         "tier_b": config.CONVICTION_B,
+        "tier_c": config.CONVICTION_D,
         "alerts": alert_cards,
         "rows": latest_rows,
         "buckets": buckets,

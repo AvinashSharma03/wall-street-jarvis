@@ -31,7 +31,9 @@ def _tier(score):
         return "A"
     if score >= config.CONVICTION_B:
         return "B"
-    return "C"
+    if score >= config.CONVICTION_D:
+        return "C"
+    return "D"
 
 
 def _is_interesting(row):

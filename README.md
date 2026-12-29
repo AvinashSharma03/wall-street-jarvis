@@ -41,7 +41,7 @@ adviser before acting.
    ≥ 25% below its 52-week high, or a *wonderful business at a fair price*
    (quality ≥ 75, owner score ≥ 60, valuation ≥ 40). A 21-day cooldown prevents
    weekly spam, and a **punch card** caps each run at the 12 highest-conviction
-   names, tagged **tier A / B / C**.
+   names, tagged **tier A / B / C / D** (D = score below `CONVICTION_D`, very weak).
 6. **Outputs** — ranked CSV + HTML report in `reports/YYYY-MM-DD/`, a
    **weekly web dashboard** in `site/index.html`, and optional email / Telegram
    notifications (which now include each alert's latest headline).
@@ -595,7 +595,8 @@ All thresholds live in `config.py`: ROE/OPM/D/E/P/E bands, alert cut-offs,
 cooldown, market-cap bounds, shortlist size, plus the newer knobs —
 `BUFFETT_ERA` / `ERA_PROFILES` (the lens weights), `RISK_FREE_RATE` (the
 opportunity-cost hurdle), `ALERT_MIN_OWNER`, `ENABLE_OWNER`,
-`MAX_ALERTS_PER_RUN` and the `CONVICTION_A/B` tier cut-offs. Adjust to taste.
+`MAX_ALERTS_PER_RUN` and the `CONVICTION_A/B/D` tier cut-offs (A ≥ 80, B ≥ 72,
+C ≥ 50, D below 50). Adjust to taste.
 
 ## Notes & limitations
 

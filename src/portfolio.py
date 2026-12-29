@@ -393,12 +393,16 @@ def _tier_of(a):
     score = a.get("composite") or 0
     if score >= config.CONVICTION_A:
         return "A"
-    return "B" if score >= config.CONVICTION_B else "C"
+    if score >= config.CONVICTION_B:
+        return "B"
+    if score >= config.CONVICTION_D:
+        return "C"
+    return "D"
 
 
 def _pick_names(alerts, ranked=None):
     """This week's buy list: alerts first, best tier then best score."""
-    order = {"A": 0, "B": 1, "C": 2}
+    order = {"A": 0, "B": 1, "C": 2, "D": 3}
     picks = sorted(alerts or [],
                    key=lambda a: (order[_tier_of(a)], -(a.get("composite") or 0)))
     return picks[:config.PORTFOLIO_SLOTS]
