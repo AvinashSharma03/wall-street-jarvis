@@ -188,8 +188,11 @@ change the score.
 Pick a week at the top right and it shows: what the week's ₹10,000 did (buys,
 sells on the trailing stop, cash after the week), that week's alerts with the
 trigger reason, the top 10 ranked names in each cap group, and the paper
-portfolio's current book. Every company name links to `index.html#SYMBOL`,
-which opens that company's full breakdown on the rankings page.
+portfolio's current book. For the latest week, company names link to
+`index.html#SYMBOL` (the full breakdown on the rankings page). For an older
+week they link to `reports/<date>.html#SYMBOL`, the saved report of that week,
+so the score, ratios and data shown are the ones from that date. The paper
+portfolio's current book always links to the latest breakdown.
 
 ## Weekly web dashboard (`site/index.html`)
 
@@ -263,6 +266,20 @@ alert or the v3/v4 rules.
   share of names with valuation ≥ 55 and the best-scoring name.
 - **Score trend** — the small line next to a score is its history across the
   runs kept in `reports/`; the drawer has the full score history.
+
+### On-page tools
+
+- **What-if valuation calculator** (in the company drawer) — change growth
+  (% a year), years of growth, discount rate and terminal growth to see a value
+  per share from a simple earnings-discount model: EPS grows at your rate for N
+  years, then a terminal value, all discounted. It assumes earnings equal cash.
+  It is a rough check, changes nothing else on the page, and is blank when EPS
+  or P/E is missing.
+- **My watchlist** — save a name from its drawer with "Add to watchlist". The
+  list lives in this browser only (`localStorage`, key `wsj_watchlist_v1`), keeps
+  the score and date saved when you added each name, and shows the score now
+  and the change. It appears above the small & micro ranking. Nothing is sent
+  anywhere and there are no alerts.
 
 ### Backtest risk, cost and consistency check
 

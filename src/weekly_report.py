@@ -10,8 +10,10 @@ Shows, for the selected week:
   - the top 10 ranked names inside each cap group,
 and, for the latest week, the paper portfolio's current holdings.
 
-Every company name links to `index.html#SYMBOL`, which opens that company's
-full per-parameter breakdown on the rankings page.
+For an older week, every company name links to `reports/<date>.html#SYMBOL`,
+the saved report of that week (score and data from that date). For the latest
+week it links to `index.html#SYMBOL`, the full per-parameter breakdown on the
+rankings page.
 """
 import json
 import os
@@ -217,8 +219,8 @@ footer{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid va
       (size, credibility, owner test, promoter holding) and at least one alert rule: quality plus
       valuation, a set fall from the 52-week high, or a wonderful business at a fair price. Some alerts
       pass on the pullback or fair-price rule only, so they can score below the quality or valuation bar.
-      An alert is a research lead, not a buy call. Company links open the latest score breakdown, not the
-      saved score from that week.</p>
+      An alert is a research lead, not a buy call. Company links open the saved report for that week,
+      with the score and data from that week.</p>
     <div id="alerts"></div>
   </section>
 
@@ -226,8 +228,8 @@ footer{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid va
     <h2 class="sec">Top 10 by cap group</h2>
     <p class="lede">Ranked by Buffett score inside its own index. A <span class="star">★</span>
       marks a company that has stayed near the top of its group across the last three months
-      of runs, not just this week. Company links open the latest score breakdown, not the saved score
-      from that week.</p>
+      of runs, not just this week. Company links open the saved report for that week, with the score
+      and data from that week.</p>
     <div id="tops"></div>
   </section>
 
@@ -254,7 +256,15 @@ footer{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid va
   const inr = v => v==null ? '<span class="muted">—</span>' : '₹' + Math.round(v).toLocaleString('en-IN');
   const tierOf = s => s==null ? 'C' : (s >= D.tier_a ? 'A' : s >= D.tier_b ? 'B' : 'C');
   const tone = v => v==null ? 's-bad' : (v>=70 ? 's-good' : v>=50 ? 's-mid' : 's-bad');
-  const link = (sym,label) => '<a href="index.html#' + encodeURIComponent(sym) + '" title="Opens the latest score breakdown">' + esc(label||sym) + '</a>';
+  let CURDATE = '';
+  const link = (sym,label) => {
+    const id = encodeURIComponent(sym);
+    if (CURDATE && CURDATE !== D.as_of) {
+      return '<a href="reports/' + encodeURIComponent(CURDATE) + '.html#' + id + '" title="Opens the saved report for ' +
+        esc(CURDATE) + ' — the score and data from that week">' + esc(label||sym) + '</a>';
+    }
+    return '<a href="index.html#' + id + '" title="Opens the latest score breakdown">' + esc(label||sym) + '</a>';
+  };
   const pill = t => '<span class="pill t' + t + '">' + t + '</span>';
   const CON = D.consistent || {};
   const star = sym => {
@@ -296,6 +306,7 @@ footer{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid va
 
   function render(date){
     const w = W.find(x => x.date === date) || W[W.length-1];
+    CURDATE = w.date;
     const lw = (P.weeks||[]).find(x => x.date === w.date);
     const sells = (P.sells||[]).filter(s => s.date === w.date);
 

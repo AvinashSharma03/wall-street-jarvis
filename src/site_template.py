@@ -1097,6 +1097,16 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
 .vrange{display:block;height:auto;max-height:110px}
 #sectorTable td,#sectorTable th{white-space:nowrap}
 .lblrow{margin:4px 0 2px}
+.wlbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:8px 0 0}
+.wlbtn{background:#fff;border:1px solid var(--line);border-radius:7px;padding:5px 10px;font:600 12px/1.3 var(--sans);color:#0c1210;cursor:pointer}
+.wlbtn:hover{border-color:#8bb9a3;background:#f4f8f5}
+.wlbtn.on{background:#fbf5e6;border-color:#e6d4a8;color:#57431a}
+.wibox{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:6px;background:#fbfdfb}
+.wgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.wgrid label{display:flex;flex-direction:column;gap:3px;font:650 10px/1.3 var(--sans);letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.wgrid input{width:100%;padding:6px 7px;border:1px solid var(--line);border-radius:6px;font:600 13px/1.2 var(--sans);color:#0c1210;background:#fff}
+.wiout{margin-top:8px;font-size:12.5px;line-height:1.5}
+@media(max-width:520px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #gemTable td[data-k="reliability"],#bigTable td[data-k="reliability"]{min-width:72px;padding-right:10px}
 #gemTable td[data-k="label"],#bigTable td[data-k="label"]{min-width:150px;padding-right:10px}
 </style></head>
@@ -1163,6 +1173,14 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
     </div>
     <div class="heroPickHost" id="gemPick"></div>
   </div>
+
+  <section id="wlSec" hidden>
+    <h2 class="sec">My watchlist <span class="count" id="wlCount"></span></h2>
+    <p class="lede">Names you saved in this browser from a company drawer. The score and date saved when you
+      added each name stay with it, so you can see what changed since. Nothing leaves this browser.</p>
+    <div class="tablewrap"><table id="wlTable"><thead><tr><th>Company</th><th>Score when added</th>
+      <th>Added</th><th>Score now</th><th>Change</th><th></th></tr></thead><tbody id="wlBody"></tbody></table></div>
+  </section>
 
   <section>
     <h2 class="sec">Full small &amp; micro ranking (Buffett score) <span class="count" id="gemRowCount"></span></h2>
@@ -1432,6 +1450,10 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
       <li><b>Backtest check</b>: return a year (XIRR), worst fall of the strategy's own value, Sharpe ratio,
         weekly volatility, up-week share, a 0.25%-a-side cost estimate and a first-half vs second-half
         split. The rule was tuned on the same window, so these numbers are not out-of-sample.</li>
+      <li><b>What-if valuation calculator</b> (drawer): change growth, years, discount rate and terminal
+        growth to see a value per share from a simple earnings-discount model. Rough check only.</li>
+      <li><b>My watchlist</b>: save names from a drawer; they stay in this browser with the score and date
+        saved at the time, next to the score now. No alerts, nothing leaves the browser.</li>
     </ul>
     <ul>
       <li><b>Small &amp; micro gems</b> — the Buffett checklist on the Nifty Smallcap 250 and Microcap 250,
@@ -2952,6 +2974,129 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
       '</td><td><a href="reports/' + esc(r.date) + '.html">html</a> · ' +
       '<a href="reports/' + esc(r.date) + '.csv">csv</a></td></tr>').join('');
 
+  // ---- personal watchlist (saved in this browser only) ----
+  const WL_KEY = 'wsj_watchlist_v1';
+  let WL = {};
+  try { WL = JSON.parse(localStorage.getItem(WL_KEY) || '{}') || {}; } catch (err) { WL = {}; }
+  function wlSave(){ try { localStorage.setItem(WL_KEY, JSON.stringify(WL)); } catch (err) { } }
+  function wlButton(sym){
+    const on = !!WL[sym];
+    return '<button type="button" class="wlbtn' + (on ? ' on' : '') + '" data-wltoggle="' + esc(sym) + '">' +
+      (on ? '★ In my watchlist' : '☆ Add to watchlist') + '</button>';
+  }
+  function wlDelta(sym){
+    const w = WL[sym];
+    if (!w) return '';
+    const r = bySym.get(sym);
+    const now = r ? r.composite : null;
+    let txt = 'Saved ' + esc(w.date || '') + ' at score ' + f1(w.score);
+    if (now != null && w.score != null) {
+      const d = now - w.score;
+      txt += ' → now ' + f1(now) + ' (' + (d >= 0 ? '+' : '') + f1(d) + ')';
+    }
+    return '<span class="muted" style="font-size:11.5px">' + txt + '</span>';
+  }
+  function toggleWatch(sym){
+    const r = bySym.get(sym);
+    if (!r) return;
+    if (WL[sym]) delete WL[sym];
+    else WL[sym] = {score: r.composite, date: D.as_of, added: new Date().toISOString().slice(0, 10)};
+    wlSave();
+    document.querySelectorAll('[data-wltoggle="' + sym.replace(/"/g, '') + '"]').forEach(function(b){
+      const on = !!WL[sym];
+      b.classList.toggle('on', on);
+      b.textContent = on ? '★ In my watchlist' : '☆ Add to watchlist';
+    });
+    document.querySelectorAll('.wldelta').forEach(function(el){
+      if (el.dataset.sym === sym) el.innerHTML = wlDelta(sym);
+    });
+    renderWatch();
+  }
+  function renderWatch(){
+    const sec = document.getElementById('wlSec'), body = document.getElementById('wlBody'), cnt = document.getElementById('wlCount');
+    if (!sec || !body) return;
+    const syms = Object.keys(WL);
+    sec.hidden = !syms.length;
+    if (cnt) cnt.textContent = syms.length ? syms.length + (syms.length === 1 ? ' name' : ' names') : '';
+    if (!syms.length) { body.innerHTML = ''; return; }
+    body.innerHTML = syms.map(function(s){
+      const w = WL[s] || {}, r = bySym.get(s);
+      const now = r ? r.composite : null;
+      const d = (now != null && w.score != null) ? now - w.score : null;
+      return '<tr data-wlopen="' + esc(s) + '" tabindex="0" style="cursor:pointer">' +
+        '<td style="text-align:left"><b>' + esc(s) + '</b>' + (r && r.name ? ' <span class="muted">' + esc(r.name) + '</span>' : '') +
+        (isGem(s) ? '' : ' <span class="muted">(not in small/micro)</span>') + '</td>' +
+        '<td>' + f1(w.score) + '</td><td>' + esc(w.date || '—') + '</td>' +
+        '<td>' + (now == null ? '<span class="muted">not scored now</span>' : f1(now)) + '</td>' +
+        '<td class="' + (d == null ? '' : d > 0 ? 'pos' : d < 0 ? 'neg' : 'muted') + '"><b>' +
+        (d == null ? '—' : (d > 0 ? '+' : '') + f1(d)) + '</b></td>' +
+        '<td><button type="button" class="clrbtn" data-wlremove="' + esc(s) + '">Remove</button></td></tr>';
+    }).join('');
+  }
+  document.addEventListener('click', function(e){
+    const t = e.target.closest && e.target.closest('[data-wltoggle]');
+    if (t) { e.preventDefault(); toggleWatch(t.dataset.wltoggle); return; }
+    const rm = e.target.closest && e.target.closest('[data-wlremove]');
+    if (rm) { e.preventDefault(); e.stopPropagation(); toggleWatch(rm.dataset.wlremove); return; }
+    const op = e.target.closest && e.target.closest('[data-wlopen]');
+    if (op && !e.target.closest('[data-wlremove]')) open(op.dataset.wlopen);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const op = e.target.closest && e.target.closest('[data-wlopen]');
+    if (op && !e.target.closest('[data-wlremove]') && e.target === op) { e.preventDefault(); open(op.dataset.wlopen); }
+  });
+  renderWatch();
+
+  // ---- what-if valuation calculator ----
+  function whatIfValue(eps, g, n, r, t){
+    if (!(r > t)) return null;
+    let pv = 0, e = eps;
+    for (let i = 1; i <= n; i++) { e *= (1 + g / 100); pv += e / Math.pow(1 + r / 100, i); }
+    return pv + (e * (1 + t / 100) / ((r - t) / 100)) / Math.pow(1 + r / 100, n);
+  }
+  function whatIfOut(eps, price, g, n, r, t){
+    const v = whatIfValue(eps, g, n, r, t);
+    if (v == null || !isFinite(v)) return '<span class="neg">The discount rate must be above the terminal growth rate.</span>';
+    const diff = 100 * (v - price) / price;
+    const mos = 100 * (v - price) / v;
+    return '<b>₹' + money(Math.round(v)) + ' a share</b> · price ₹' + money(Math.round(price)) +
+      ' · <b class="' + (diff >= 0 ? 'pos' : 'neg') + '">' + (diff >= 0 ? 'below' : 'above') +
+      ' price by ' + f1(Math.abs(diff)) + '%</b> · margin of safety ' + signed(mos) + '%';
+  }
+  function whatIfDraw(box){
+    const eps = Number(box.dataset.eps), price = Number(box.dataset.price);
+    const get = k => { const el = box.querySelector('[data-wi="' + k + '"]'); return el ? Number(el.value) : NaN; };
+    const g = get('g'), n = Math.max(1, Math.round(get('n'))), r = get('r'), t = get('t');
+    const out = box.querySelector('.wiout');
+    if (!out || !isFinite(g) || !isFinite(n) || !isFinite(r) || !isFinite(t)) return;
+    out.innerHTML = whatIfOut(eps, price, g, n, r, t);
+  }
+  document.addEventListener('input', function(e){
+    const box = e.target.closest && e.target.closest('.wibox');
+    if (box) whatIfDraw(box);
+  });
+  function whatIfHTML(r){
+    const x = rsOf(r.symbol).intrinsic || {};
+    if (!x.ok || x.eps == null || !x.price) {
+      return '<h4>What-if valuation calculator</h4><p class="muted" style="font-size:12.5px">' +
+        esc(x.why || 'Needs a positive EPS and P/E for this tool.') + '</p>';
+    }
+    const g = Math.round((x.g != null ? x.g : 10) * 10) / 10, n = 5, rr = 12, t = 4;
+    const inp = (k, lab, val, mn, mx, step) => '<label>' + lab +
+      '<input type="number" data-wi="' + k + '" value="' + val + '" min="' + mn + '" max="' + mx +
+      '" step="' + step + '" inputmode="decimal"></label>';
+    return '<h4>What-if valuation calculator</h4>' +
+      '<p class="muted" style="font-size:11.5px;margin:0 0 6px">An earnings-discount model on this company\'s EPS (₹' +
+      f2(x.eps) + '). Earnings grow at your rate for N years, then a terminal value at your terminal growth, all discounted at your rate. ' +
+      'It assumes earnings equal cash. A rough check, not a full valuation. It changes nothing else on this page.</p>' +
+      '<div class="wibox" data-eps="' + x.eps + '" data-price="' + x.price + '">' +
+      '<div class="wgrid">' + inp('g', 'Growth % a year', g, -10, 40, 0.5) +
+      inp('n', 'Years of growth', n, 1, 15, 1) + inp('r', 'Discount rate %', rr, 6, 30, 0.5) +
+      inp('t', 'Terminal growth %', t, 0, 8, 0.5) + '</div>' +
+      '<div class="wiout" aria-live="polite">' + whatIfOut(x.eps, x.price, g, n, rr, t) + '</div></div>';
+  }
+
   // ---- drawer ----
   const WHY = {
     quality:'Does the business earn high returns without leverage? ROE, operating margin, debt/equity, liquidity and cash generation.',
@@ -3260,6 +3405,7 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
     return head +
       '<div class="verdict"><b>Tier ' + t + '</b> · score ' + f1(r.composite) +
       (rsOf(r.symbol).label ? ' · ' + labelPill(r.symbol) : '') + ' — ' + verdict(r) + '</div>' +
+      '<div class="wlbar">' + wlButton(r.symbol) + '<span class="wldelta" data-sym="' + esc(r.symbol) + '">' + wlDelta(r.symbol) + '</span></div>' +
       labelNote(r) +
       starNote(r.symbol) +
       '<div class="kv">' +
@@ -3273,6 +3419,7 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
         '<div><span>Pledged</span>' + (r.pledged==null?'none reported':f1(r.pledged)+'%') + '</div>' +
       '</div>' +
       valuationBlock(r) +
+      whatIfHTML(r) +
       reliabilityBlock(r) +
       explainHTML(r) +
       '<h4>Company quality profile</h4>' + bars +

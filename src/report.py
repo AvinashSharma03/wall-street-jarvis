@@ -53,11 +53,12 @@ def write_html(rows, alerts, path, meta):
     body = []
     for row in rows:
         cls = ' class="alert"' if row.get("symbol") in alert_syms else ""
+        rid = html.escape(str(row.get("symbol") or ""))
         cells = []
         for key, _ in COLUMNS:
             v = _val(row, key)
             cells.append(f"<td>{html.escape('' if v is None else str(v))}</td>")
-        body.append(f"<tr{cls}>{''.join(cells)}</tr>")
+        body.append(f'<tr id="{rid}"{cls}>{"".join(cells)}</tr>')
 
     alert_block = ""
     if alerts:
@@ -84,6 +85,7 @@ th,td{{border:1px solid #ddd;padding:5px 7px;text-align:right}}
 th{{background:#f4f4f4;position:sticky;top:0}}
 td:nth-child(2),td:nth-child(3){{text-align:left}}
 tr.alert{{background:#fff7d6}}
+tr:target{{background:#fff2c2;outline:2px solid #c8962e}}
 tr:nth-child(even){{background:#fafafa}}
 tr.alert:nth-child(even){{background:#fff2c2}}
 </style></head><body>

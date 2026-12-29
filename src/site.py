@@ -281,12 +281,26 @@ def _publish_artifacts(runs):
     """Copy each run's raw report next to the dashboard so the site is portable."""
     out_dir = os.path.join(config.SITE_DIR, "reports")
     os.makedirs(out_dir, exist_ok=True)
+    from . import report as report_mod
     for run in runs:
-        for name in ("report.html", "report.csv"):
-            src = os.path.join(run["dir"], name)
-            if os.path.exists(src):
-                ext = os.path.splitext(name)[1]
-                shutil.copyfile(src, os.path.join(out_dir, run["date"] + ext))
+        csv_src = os.path.join(run["dir"], "report.csv")
+        if os.path.exists(csv_src):
+            shutil.copyfile(csv_src, os.path.join(out_dir, run["date"] + ".csv"))
+        # Rebuild the saved HTML from the CSV so each row carries an anchor
+        # (reports/<date>.html#SYMBOL) for links from the weekly report.
+        try:
+            meta = dict(run["meta"])
+            meta.setdefault("date", run["date"])
+            meta.setdefault("universe", None)
+            meta.setdefault("scored", len(run["rows"]))
+            meta.setdefault("deep", None)
+            meta.setdefault("fetched", None)
+            report_mod.write_html(run["rows"], run["alerts"],
+                                  os.path.join(out_dir, run["date"] + ".html"), meta)
+        except Exception:
+            html_src = os.path.join(run["dir"], "report.html")
+            if os.path.exists(html_src):
+                shutil.copyfile(html_src, os.path.join(out_dir, run["date"] + ".html"))
 
 
 def _nifty50_payload():
