@@ -89,11 +89,12 @@ def _stock_features(df):
     return pd.DataFrame(feat), c
 
 
-def _v3_frame(cache, bench, allow_late=False):
+def _v3_frame(cache, bench, allow_late=True):
     """Stock-day table for v3: breakout, distance from high, trend, volume, Nifty gate.
 
-    allow_late=True keeps stocks that listed after the first calendar day.
-    It is used only by the long-history test, not by the live model.
+    Stocks that listed after the first calendar day are kept once they have
+    BREAKOUT_LOOKBACK (252) trading days of prices, enough for a real 52-week
+    high. Set allow_late=False to drop them entirely.
     """
     cal = [b[0] for b in bench]
     cal_idx = {d: i for i, d in enumerate(cal)}
@@ -115,9 +116,16 @@ def _v3_frame(cache, bench, allow_late=False):
         df = own.set_index("date").reindex(cal)
         traded = df["close"].notna().values
         close = df["close"].ffill()
-        if not allow_late and close.isna().any():
+        late = bool(close.isna().any())
+        if not allow_late and late:
             continue
         f, c = _stock_features(df)
+        if late:
+            # Listed inside the window: wait for a full year of prices, so
+            # the 52-week high and the 100-day high use real history.
+            bars = pd.Series(traded).cumsum().values
+            f.loc[bars < BREAKOUT_LOOKBACK, "dh"] = np.nan
+            f.loc[bars < NEW_BREAKOUT_LOOKBACK, ["brk100", "dh100"]] = [0.0, np.nan]
         close_arr[sym] = c
         f["date"] = cal
         f["symbol"] = sym

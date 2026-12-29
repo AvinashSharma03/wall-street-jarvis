@@ -19,7 +19,7 @@ import logging
 import os
 import statistics
 import time
-from datetime import date
+from datetime import date, timedelta
 
 import yfinance as yf
 
@@ -114,8 +114,8 @@ def _eps_history(deep):
     """[(effective_date, eps)] from annual net income and share count.
 
     Yahoo labels an annual column by the fiscal period end, so a column
-    labelled 2024 is the year ended 31-Mar-2024 and applies to prices from
-    April 2024 onwards (trailing P/E).
+    labelled 2024 is the year ended 31-Mar-2024. Companies have up to 60 days
+    to file, so it applies to prices from 1 June 2024 onwards (trailing P/E).
     """
     series = (deep or {}).get("series") or {}
     ni = series.get("net_income") or {}
@@ -131,7 +131,7 @@ def _eps_history(deep):
         except (TypeError, ValueError, ZeroDivisionError):
             continue
         if eps > 0:
-            out.append((date(y, 4, 1), eps))
+            out.append((date(y, 4, 1) + timedelta(days=config.FILING_LAG_DAYS), eps))
     return sorted(out)
 
 

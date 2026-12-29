@@ -418,8 +418,9 @@ A collapsible block holds the recent buys, the tested rules and the limits.
 same rule using only what was knowable at the time:
 
 - **Fundamentals** come from each company's own annual statements: the fiscal
-  year ending March Y is applied from **1 April Y**, so a 2024 price is never
-  scored with 2026 accounts. Quality, growth and valuation come from the same
+  year ending March Y is applied from **1 June Y** (60 days after the year end,
+  the SEBI filing deadline), so a 2024 price is never scored with data that was
+  not public yet or with 2026 accounts. Quality, growth and valuation come from the same
   scoring functions the live run uses (P/E and P/B are rebuilt from that week's
   close, EPS and book value per share).
 - **Prices** are weekly closes; **selection** is top 4 that clear quality ≥ 58,
@@ -429,8 +430,9 @@ same rule using only what was knowable at the time:
   with the same weekly contributions, so the XIRR comparison is fair. Yahoo does
   not carry a Nifty Smallcap 250 index series.
 
-It reports 1-year, 2-year and full-replay windows (the replay begins April
-2024, because growth needs two fiscal years and Yahoo keeps ~4 annual columns).
+It reports 1-year, 2-year and full-replay windows (the replay begins June
+2024, because growth needs two fiscal years, accounts apply from June, and
+Yahoo keeps ~4 annual columns).
 
 ### Which rule actually made money (the sweep)
 
@@ -501,7 +503,7 @@ predicts the future.
 ```
 
 **Honest limits.** Yahoo keeps only ~4 annual statement columns, so the replay
-starts in April 2024 — there is no 5-year point-in-time version to show, and the
+starts in June 2024 — there is no 5-year point-in-time version to show, and the
 tool reports what it can prove rather than splicing today's numbers into the
 past. The universe is today's index membership (survivorship bias), companies
 that left the index are missing, micro-cap statements are often stale, and the

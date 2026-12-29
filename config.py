@@ -295,10 +295,12 @@ PORTFOLIO_REBUY_WEEKS = 4        # don't re-buy the same name for N weeks
 
 # Backtest: replay the same rule using only what was knowable at the time -
 # this company's own annual statements (fiscal year ending Mar Y is applied
-# from 1-Apr-Y) and that week's closing price. Yahoo keeps ~4 annual columns,
+# FILING_LAG_DAYS after 1-Apr-Y, i.e. from 1 June Y, the SEBI filing deadline)
+# and that week's closing price. Yahoo keeps ~4 annual columns,
 # so the replay reaches back to 2023 at best; it reports whatever it can prove.
 BACKTEST_SLOTS = 4               # names per week (same as the live ledger)
-BACKTEST_START = "2024-04-01"    # needs two fiscal years for growth, so 2023 is unusable
+FILING_LAG_DAYS = 60             # 31 March year end + 60 days = 30 May; use 1 June
+BACKTEST_START = "2024-06-01"    # first date after the FY2024 accounts could be filed
 BACKTEST_BENCHMARK = "^CRSLDX"   # Nifty 500 (Yahoo has no smallcap index); fallback ^NSEI
 BACKTEST_MIN_COMPOSITE_LEGACY = 65.0  # the pre-sweep rule, kept for comparison
 

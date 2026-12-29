@@ -1679,8 +1679,8 @@ footer{margin-top:30px}
       <b>This replay tests the swept rule, not the live weekly alert rule.</b> Live alerts need quality ≥ 70,
       valuation ≥ 55, composite ≥ 70, credibility ≥ 50 and owner ≥ 45, and the replay cannot rebuild credibility,
       owner or governance scores for past years. The backtest uses only
-      annual statements from the April after each fiscal year end, plus that week's close. That is before the
-      60-day filing deadline, so it can use data before it was public. It is still biased:
+      annual statements from 1 June after each March year end (the 60-day filing deadline), plus that week's close.
+      It is still biased:
       the universe is today's index membership, Yahoo keeps only about four annual columns, and costs and
       dividends are ignored. The live practice ledger has run since late November 2026.</p>
     <h4>The momentum scalping lab</h4>
@@ -2612,8 +2612,8 @@ footer{margin-top:30px}
       }
       more += '<h4>Limits of this test</h4><ul class="morules">' +
         '<li>Universe is today\'s index membership (' + (B.universe || '?') + ' companies with statements). Companies that left the index are missing.</li>' +
-        '<li>Yahoo keeps only about four annual statement columns, so the replay starts in April 2024. The "last 2 years" window starts in December 2024.</li>' +
-        '<li>Annual statements count from 1 April after the year end, before the 60-day filing deadline. The test can use numbers before they were public, so the result is a little optimistic.</li>' +
+        '<li>Yahoo keeps only about four annual statement columns, so the replay starts in June 2024. The "last 2 years" window starts in December 2024.</li>' +
+        '<li>Annual statements count from 1 June after the March year end. That is 60 days after the year end, the SEBI filing deadline, so no number is used before it could be public.</li>' +
         '<li>The replay rule is not the live alert rule (see the note above). It cannot rebuild past credibility, owner or governance scores.</li>' +
         '<li>Fills are at the weekly close; brokerage, STT, slippage and dividends are not modelled. Fractional shares are used.</li>' +
         '<li>The rule bought ' + (B.unique_names == null ? '?' : B.unique_names) + ' different companies (' + (B.buys || 0) + ' buys, ' + (B.sells || 0) + ' trailing-stop sells).</li>' +
@@ -4058,11 +4058,11 @@ footer{margin-top:30px}
         return {title: 'Recent listing', tone: '',
           text: 'Listed on ' + dmy(snap.listed || '') + ' (' + snap.bars + ' trading days of price data). ' +
             (failed.length ? 'Fails: ' + failed.map(function(x){ return x[0]; }).join('; ') + '.'
-              : 'Meets the v3 price checks, but v3 live picks need the full 3-year price data.')};
+              : 'Meets the v3 price checks, but v3 live picks need at least 252 trading days of price history.')};
       }
       if (!failed.length) {
         const top = topCandidate();
-        if (top && top.sym !== sym) return {title: 'Qualifies today', text: 'Meets every v3 entry check, but ' + top.sym + ' ranks closer to its 52-week high.', tone: 'pos'};
+        if (top && top.sym !== sym) return {title: 'Qualifies today', text: 'Meets every v3 entry check, but ' + top.sym + ' closed higher above its old 52-week high.', tone: 'pos'};
         return {title: 'v3 setup today', text: 'Meets every v3 entry check at the latest close.', tone: 'pos'};
       }
       return {title: 'No setup today', text: 'Fails: ' + failed.map(function(x){ return x[0]; }).join('; ') + '.', tone: 'neg'};
@@ -4088,7 +4088,7 @@ footer{margin-top:30px}
       } else if (snap.live === false) {
         const fails = cc.rows.filter(function(x){ return !x[1]; }).map(function(x){ return x[0]; });
         status = (fails.length ? 'Not a v3 call today. Fails: ' + fails.join('; ') + '. ' : 'Meets the v3 price checks. ') +
-          'v3 live picks read only stocks with the full 3-year price data, so ' + sym + ' (listed ' + dmy(snap.listed || '') +
+          'v3 live picks need at least 252 trading days of price history, so ' + sym + ' (listed ' + dmy(snap.listed || '') +
           ', ' + snap.bars + ' trading days) cannot get a v3 call yet.';
         tone_cls = fails.length ? 'neg' : '';
       } else if (passed) {

@@ -271,8 +271,9 @@ def _f(x):
 def pit_basis(deep):
     """[(effective_date, quality, growth, base_metrics)] from annual statements.
 
-    Fiscal year Y is applied from 1 April Y: the accounts for the year ended
-    March Y are published and become the trailing numbers from then on.
+    Fiscal year Y is applied from 1 April Y plus FILING_LAG_DAYS (1 June):
+    companies may file the accounts for the year ended March Y up to 60 days
+    after the year end, so June is the first safe date to use them.
     """
     series = (deep or {}).get("series") or {}
     ni = series.get("net_income") or {}
@@ -310,7 +311,8 @@ def pit_basis(deep):
                 base["rev_g"] = 100.0 * (revenue / pr - 1.0)
             if profit and pn and pn > 0:
                 base["earn_g"] = 100.0 * (profit / pn - 1.0)
-        out.append((date(y, 4, 1), quality_score(base), growth_score(base), base))
+        eff = date(y, 4, 1) + timedelta(days=config.FILING_LAG_DAYS)
+        out.append((eff, quality_score(base), growth_score(base), base))
     return out
 
 
