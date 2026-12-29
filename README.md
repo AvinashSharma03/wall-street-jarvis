@@ -436,46 +436,44 @@ Yahoo keeps ~4 annual columns).
 
 ### Which rule actually made money (the sweep)
 
-The first version of this rule lost **−19.0%** over 2.6 years while the Nifty 500
-bought the same way made **+6.0%**. So `src/sweep.py` replays the whole
+The old rule (quality ≥ 55, valuation ≥ 55, no momentum, no exit) lost
+**−14.7%** over 2.6 years while the Nifty 500 bought the same way made
+**+3.8%**. So `src/sweep.py` replays the
 parameter space — quality bar, valuation bar, composite bar, growth bar, trend
-entry, momentum entry, stop width, slot count, index-regime filter — around
-1,600 rules on the same point-in-time data, and ranks them by **robustness**
+entry, momentum entry, stop width, slot count, index-regime filter — 300 sampled
+rules on the same point-in-time data, and ranks them by **robustness**
 first: at least 5 different companies held, at least 8 buys, and a positive
 return in *both halves* of the window. Leaderboard: `state/sweep.json` and the
-dashboard.
+dashboard. This run uses the 1 June filing lag (replay starts 3 June 2024);
+27 rules passed the robustness filter.
 
 | Rule | Full replay | Last 2 years | Names | Buys | Worst fall |
 |---|---|---|---|---|---|
-| old rule (quality ≥ 55, valuation ≥ 55, no momentum, no exit) | −19.0% | −23.5% | 9 | 61 | −12.7% |
-| **shipped rule: q ≥ 58, v ≥ 25, c ≥ 55, 13-week momentum > 0, 10% stop** | **+15.2%** | **+18.5%** | **37** | **198** | **−2.1%** |
-| same but 30-week trend entry (quality 55) | +9.9% | +14.7% | 29 | 116 | — |
-| high quality (q ≥ 70), momentum 13w, 15% stop | +3.1% | +2.6% | 3 | 13 | — |
-| q ≥ 60, v ≥ 40, c ≥ 60, 26-week momentum, 15% stop | +4.1% | +6.8% | 16 | 66 | — |
-| max raw profit found: same as shipped but **no stop** | +19.6% | +26.6% | 26 | 147 | −9.5% |
-| max raw profit found: same as shipped but **35% stop** | +24.1% | +32.7% | 26 | 147 | −10.2% |
+| **shipped rule: q ≥ 58, v ≥ 25, c ≥ 55, 13-week momentum > 0, 10% stop** | **+18.9%** | **+25.0%** | **43** | **255** | **−1.9%** |
+| q ≥ 60, v ≥ 55, c ≥ 60, 30-week trend + 26-week momentum, 15% stop, 8 slots | +5.7% | +7.4% | 6 | 44 | −6.9% |
+| q ≥ 55, v ≥ 70, c ≥ 60, 20-week trend, 15% stop, 2 slots | +11.9% | +13.5% | 7 | 20 | −4.2% |
+| q ≥ 55, v ≥ 70, c ≥ 60, 20-week trend + 13-week momentum, 35% stop, 40-week regime | +9.0% | +11.6% | 6 | 15 | −4.3% |
+| q ≥ 60, v ≥ 55, c ≥ 60, 40-week trend + 13-week momentum, 15% stop, 8 slots | +5.1% | +6.5% | 5 | 40 | −3.2% |
 
-Nifty 500 with the same ₹10,000 a week: **+6.0%**.
+Nifty 500 with the same ₹10,000 a week: **+3.8%**.
 
 What the sweep says, and it is not the Buffett thesis:
 
-1. **Demanding cheapness was the worst single choice.** Relaxing the valuation
-   bar from 55 to 25 added more than any other change. In this window, "cheap"
-   mostly meant "still falling".
-2. **Momentum was the best single choice.** Requiring the price to be above its
-   price 13 weeks ago was worth more than any quality threshold.
-3. **The stop width matters enormously and is not stable.** Removing the stop
-   raises the total to +19.6%, widening it to 35% gives +24.1% — but both lose
-   money in the first half of the window (−5.1% and −2.2%) and only look good
-   because of the 2026 recovery. The shipped 10% stop is profitable in both
-   halves with a −2.1% worst fall. **The most profitable rule in the sample is
-   not the one shipped; the most robust one is.**
-4. Quality ≥ 70 still concentrates the book into one or two names, which is why
-   it did not win: a single position is a bet, not a strategy.
+1. **The shipped rule is still first after the filing-lag fix.** It is the only
+   rule in the top five that beats the index by a wide margin, and it held 43
+   companies, not one or two.
+2. **Demanding cheapness (valuation ≥ 55) leaves very few names.** Every other
+   survivor holds 5–7 companies with 15–44 buys, so the result rests on a few
+   bets. Relaxing the valuation bar to 25 gave the shipped rule its breadth.
+3. **The stop width still matters.** Several survivors lose money in the last
+   year, while the shipped 10% stop made +28.4% in that year and +6.5% / +31.0%
+   in the two halves. A wide or missing stop no longer beats it in this sample.
+4. Quality ≥ 70 rules are not in the top five: they hold too few names to pass
+   the robustness filter with a good result.
 
-Treat the +15.2% as optimistic. It comes from the best of ~1,600 rules on 2.6
-years of survivorship-biased data, with **no costs modelled** and 198 buys +
-89 stop-outs of turnover — even 0.3% a round trip would take a couple of points
+Treat the +18.9% as optimistic. It comes from the best of 300 sampled rules on
+2.6 years of survivorship-biased data, with **no costs modelled** and 255 buys +
+113 sells of turnover — even 0.3% a round trip would take a couple of points
 off. The defensible claim is narrow: *quality plus momentum plus a tight stop
 beat both the original screen and the index in this window*, not that the screen
 predicts the future.

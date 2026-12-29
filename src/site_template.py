@@ -2961,7 +2961,7 @@ footer{margin-top:30px}
       '<tr><td>Worst call</td><td>−14.8%</td><td>' + signed(CTT.worst_pct) + '%</td></tr></table>' +
       '<p class="muted" style="font-size:12.5px">The old model scored stocks with 53 inputs and an 8% trailing stop. It had a low win rate because small stops were hit by normal noise. ' +
       'v3 uses a wider stop (' + f1(STOP) + '%), takes profit at +' + f1(TP) + '%, and buys only new highs in an up market. That raised the win rate and cut losing months. ' +
-      'The trade-off: the average exit is a little lower because winners stop at the target. The 2024 check (not shown above) had 127 calls, average +3.0%, win 70.9%. ' +
+      'The trade-off: the average exit is a little lower because winners stop at the target. The 2024 check (not shown above) had 182 calls, average +2.6%, win 69.8%. ' +
       'The momentum watchlist table uses the v4 test rule (100-day high + 3-month return + breadth at least 60%); v4 does not issue calls yet.</p>' +
       '<h4>What the research said</h4><ul class="morules">' +
       '<li>Momentum crashes cluster in weak or rebounding markets. A simple market trend filter (index above its 50-day average) avoided many of them.</li>' +
