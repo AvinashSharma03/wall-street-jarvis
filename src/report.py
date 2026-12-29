@@ -72,8 +72,8 @@ def write_html(rows, alerts, path, meta):
     doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wall Street Jarvis — small-cap report {meta['date']}</title>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" href="favicon.ico" sizes="any">
 <meta name="theme-color" content="#1e6b4b">
 <style>
 body{{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:24px;color:#1a1a1a}}

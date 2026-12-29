@@ -394,23 +394,27 @@ about the screen, not proof about the future.
 
 The workflow `.github/workflows/daily-refresh.yml` runs every weekday at
 15:45 IST (10:15 UTC) on GitHub's servers. It downloads fresh prices, rebuilds
-the prediction calls, momentum rules and site, uploads `site/` to Netlify, and
-commits the updated `state/`, `reports/` and daily price cache back to the
-repo so the next run keeps its data. It can also be started by hand from the
-Actions tab (Run workflow).
+the prediction calls, momentum rules and site, publishes `site/` to GitHub
+Pages, and commits the updated `state/`, `reports/` and daily price cache back
+to the repo so the next run keeps its data. It can also be started by hand
+from the Actions tab (Run workflow).
 
-One-time setup:
-1. Create an empty private repo on GitHub, for example `wall-street-jarvis`.
-2. Push this folder's `main` branch to it:
-   `git remote add origin https://github.com/<your-user>/wall-street-jarvis.git`
-   then `git push -u origin main`.
-3. In the repo, open Settings > Secrets and variables > Actions and add two
-   repository secrets: `NETLIFY_AUTH_TOKEN` (the same token in `.env`) and
-   `NETLIFY_SITE_ID` (`75dba66a-f111-43e3-a469-44728adda40c`).
-4. Open the Actions tab, select "Daily refresh and Netlify deploy" and click
-   Run workflow to test it once.
-5. When it works, you can disable the local `BuffettSmallCapDaily` task:
+The public site is `https://avinashsharma03.github.io/wall-street-jarvis/`.
+
+One-time setup (already done for this repo):
+1. The repo must be public. GitHub Pages on the free plan does not publish
+   from a private repo.
+2. In the repo, open Settings > Pages and set Source to **GitHub Actions**.
+3. Open the Actions tab, select "Daily refresh, weekly screen and Pages
+deploy" and click Run workflow to test it once.
+4. When it works, you can disable the local `BuffettSmallCapDaily` task:
    `Disable-ScheduledTask -TaskName 'BuffettSmallCapDaily'`.
+
+No repo secrets are needed for Pages. The workflow uses the built-in token.
+
+After a page code or text change, run `python -m src.site`, push to `main`,
+then run the workflow from the Actions tab to publish at once. The push alone
+does not start a deploy.
 
 Notes: GitHub can start scheduled runs late, or drop them at busy times.
 The workflow has four weekday slots (15:45, 16:15, 16:45 and 17:45 IST).
@@ -435,7 +439,7 @@ Notifications (email / Telegram) are not sent from GitHub. Add `SMTP_*`,
   optional deploy hook. On market holidays it still runs and republishes the
   last close. Yahoo may need some minutes after 15:30 to publish the day's
   final close.
-- Auto-deploy (Netlify): `src/deploy_netlify.py` uploads `site/` with the
+- Auto-deploy (Netlify, optional, not used by the workflow): `src/deploy_netlify.py` uploads `site/` with the
   Netlify deploy API after each scheduled run. One-time setup:
   1. Create a free Netlify account and a personal access token
      (User settings > Applications > Personal access tokens).

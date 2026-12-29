@@ -1,4 +1,4 @@
-name: Daily refresh, weekly screen and Netlify deploy
+name: Daily refresh, weekly screen and Pages deploy
 
 on:
   schedule:
@@ -23,6 +23,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: refresh
@@ -32,6 +34,9 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -73,14 +78,9 @@ jobs:
           python -m src.predict --no-site
           python -m src.momentum
 
-      - name: Rebuild page and deploy (daily)
+      - name: Rebuild page (daily)
         if: steps.plan.outputs.skip != 'true'
-        env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
-        run: |
-          python -m src.site
-          python -m src.deploy_netlify
+        run: python -m src.site
 
       - name: Save daily state to the repo
         if: steps.plan.outputs.skip != 'true'
@@ -101,15 +101,22 @@ jobs:
             done
           fi
 
-      - name: Weekly mode - full screen on Friday, rebuild page and deploy again
+      - name: Weekly mode - full screen on Friday, rebuild page
         if: steps.plan.outputs.skip != 'true' && steps.plan.outputs.mode == 'weekly'
-        env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
         run: |
           python -m src.main
           python -m src.site
-          python -m src.deploy_netlify
+
+      - name: Upload the site for GitHub Pages
+        if: steps.plan.outputs.skip != 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        if: steps.plan.outputs.skip != 'true'
+        uses: actions/deploy-pages@v4
 
       - name: Mark today done and save updated state back to the repo
         if: steps.plan.outputs.skip != 'true'
