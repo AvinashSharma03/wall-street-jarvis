@@ -1110,6 +1110,8 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
 #gemTable td[data-k="reliability"],#bigTable td[data-k="reliability"]{min-width:72px;padding-right:10px}
 #gemTable td[data-k="label"],#bigTable td[data-k="label"]{min-width:150px;padding-right:10px}
 #eventsTable td,#eventsTable th{white-space:nowrap}
+.controls select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:12.5px;color:var(--ink);max-width:190px}
+.tip-hist .chartwrap{margin:8px 0 10px}
 .askbox{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:6px;background:#fbfdfb}
 .askbtns{display:flex;flex-wrap:wrap;gap:6px}
 .askbtns .clrbtn.on{background:#e7f1ec;border-color:#9fc9b4;color:#0a3a2b}
@@ -1222,6 +1224,16 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
     <div class="tabs" id="gemTabs"></div>
     <div class="controls">
       <input id="search" type="search" placeholder="Search symbol, company or industry…" aria-label="Search small and micro ranking">
+      <select id="fltSector" aria-label="Filter by sector"><option value="">All sectors</option></select>
+      <select id="fltView" aria-label="Filter by view label"><option value="">Any view</option>
+        <option value="opportunity">Potential opportunity</option><option value="fair">Good business, fair price</option>
+        <option value="watchlist">Watchlist - quality, pricey</option><option value="investigate">Needs investigation</option>
+        <option value="trap">Potential value trap</option><option value="decent">Decent business, cheap</option>
+        <option value="weak">Weak business</option><option value="average">Average business</option></select>
+      <select id="fltQuality" aria-label="Minimum quality score"><option value="">Any quality</option>
+        <option value="50">Quality 50+</option><option value="60">Quality 60+</option><option value="70">Quality 70+</option><option value="80">Quality 80+</option></select>
+      <select id="fltVal" aria-label="Minimum valuation score"><option value="">Any valuation</option>
+        <option value="30">Valuation 30+</option><option value="40">Valuation 40+</option><option value="55">Valuation 55+</option><option value="70">Valuation 70+</option></select>
       <label class="toggle"><input type="checkbox" id="onlyAlerts"> Alerts only</label>
       <label class="toggle"><input type="checkbox" id="onlyDeep"> With multi-year data</label>
       <label class="toggle"><input type="checkbox" id="allCols"> Show all columns</label>
@@ -1499,6 +1511,9 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
         top names. Dates are often estimates — check the exchange filing. Events never change a score.</li>
       <li><b>Walk-forward check</b> (backtest): 400 rules tested on the older weeks only, then the best one
         judged on the newer weeks. One split is a check on the process, not proof of future returns.</li>
+      <li><b>Filters and call charts</b>: the small & micro table filters by sector, View, quality and
+        valuation. In the Momentum lab call log, open a saved call to see its price path from entry to
+        exit with the target and trailing stop lines.</li>
     </ul>
     <ul>
       <li><b>Small &amp; micro gems</b> — the Buffett checklist on the Nifty Smallcap 250 and Microcap 250,
@@ -1999,10 +2014,18 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
     const q = document.getElementById('search').value.trim().toLowerCase();
     const onlyA = document.getElementById('onlyAlerts').checked;
     const onlyD = document.getElementById('onlyDeep').checked;
+    const fSector = (document.getElementById('fltSector') || {}).value || '';
+    const fView = (document.getElementById('fltView') || {}).value || '';
+    const fQ = Number((document.getElementById('fltQuality') || {}).value || 0);
+    const fV = Number((document.getElementById('fltVal') || {}).value || 0);
     return GEMS.filter(r => {
       if (bucket !== 'gems' && capOf(r.symbol) !== bucket) return false;
       if (onlyA && !ALERT.has(r.symbol)) return false;
       if (onlyD && r.roce_avg == null) return false;
+      if (fSector && (r.industry || '') !== fSector) return false;
+      if (fView && ((rsOf(r.symbol).label || {}).k || '') !== fView) return false;
+      if (fQ && (r.quality == null || r.quality < fQ)) return false;
+      if (fV && (r.valuation == null || r.valuation < fV)) return false;
       if (!q) return true;
       return (r.symbol||'').toLowerCase().includes(q) || (r.name||'').toLowerCase().includes(q)
         || (r.industry||'').toLowerCase().includes(q);
@@ -2066,8 +2089,19 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
     document.getElementById('search').value = '';
     document.getElementById('onlyAlerts').checked = false;
     document.getElementById('onlyDeep').checked = false;
+    ['fltSector', 'fltView', 'fltQuality', 'fltVal'].forEach(function(id){ var el = document.getElementById(id); if (el) el.value = ''; });
     bucket = 'gems'; drawTabs(); drawBody();
   }
+  (function(){
+    const sel = document.getElementById('fltSector');
+    if (!sel) return;
+    const inds = Array.from(new Set(GEMS.map(r => (r.industry || '').trim()).filter(Boolean))).sort();
+    sel.innerHTML += inds.map(x => '<option value="' + esc(x) + '">' + esc(x) + '</option>').join('');
+    ['fltSector', 'fltView', 'fltQuality', 'fltVal'].forEach(function(id){
+      const el = document.getElementById(id);
+      if (el) el.onchange = drawBody;
+    });
+  })();
   drawHead(); drawTabs(); drawBody();
   document.getElementById('search').oninput = drawBody;
   document.getElementById('onlyAlerts').onchange = drawBody;
@@ -2706,6 +2740,47 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
             '<td>' + stChip(c) + '</td></tr>';
         }).join('')
       : '';
+    function callChart(c){
+      const hist = (c.history && c.history.length) ? c.history : [[c.entry_date || c.tip_date, c.entry_price, 0]];
+      if (hist.length < 2) return '';
+      const W = 460, H = 170, paL = 48, paR = 10, paT = 14, paB = 22;
+      const closes = hist.map(h => Number(h[1]));
+      const tgt = c.target_price, sl0 = c.initial_sl;
+      let lo = Math.min.apply(null, closes), hi = Math.max.apply(null, closes);
+      if (tgt) { lo = Math.min(lo, tgt); hi = Math.max(hi, tgt); }
+      if (sl0) { lo = Math.min(lo, sl0); hi = Math.max(hi, sl0); }
+      const trail = []; let pk = -Infinity;
+      closes.forEach(function(v){ pk = Math.max(pk, v); trail.push(pk * (1 - (c.stop_pct || 0) / 100)); });
+      trail.forEach(t => { lo = Math.min(lo, t); hi = Math.max(hi, t); });
+      const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+      const n = hist.length;
+      const xAt = i => paL + (W - paL - paR) * (n === 1 ? 0.5 : i / (n - 1));
+      const yAt = v => paT + (H - paT - paB) * (1 - (v - lo) / Math.max(1e-9, hi - lo));
+      const path = vals => vals.map((v,i) => (i ? 'L' : 'M') + xAt(i).toFixed(1) + ',' + yAt(v).toFixed(1)).join(' ');
+      let g = '';
+      [0, 0.5, 1].forEach(function(t){
+        const v = lo + (hi - lo) * t, y = yAt(v);
+        g += '<line x1="' + paL + '" y1="' + y.toFixed(1) + '" x2="' + (W - paR) + '" y2="' + y.toFixed(1) + '" stroke="#e6eae6"/>' +
+          '<text x="' + (paL - 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="9.5" fill="#66716c">₹' + f2(v) + '</text>';
+      });
+      let marks = '';
+      if (tgt) marks += '<line x1="' + paL + '" y1="' + yAt(tgt).toFixed(1) + '" x2="' + (W - paR) + '" y2="' + yAt(tgt).toFixed(1) +
+        '" stroke="#0a6a46" stroke-dasharray="4 3" stroke-width="1.4"/><text x="' + (W - paR) + '" y="' + (yAt(tgt) - 4).toFixed(1) +
+        '" text-anchor="end" font-size="9.5" fill="#0a6a46">target ₹' + f2(tgt) + '</text>';
+      marks += '<path d="' + path(trail) + '" fill="none" stroke="#a5332a" stroke-width="1.2" stroke-dasharray="3 3"/>';
+      const exitI = c.exit_date ? hist.findIndex(h => h[0] === c.exit_date) : -1;
+      const peakI = c.peak_date ? hist.findIndex(h => h[0] === c.peak_date) : -1;
+      const dots = '<circle cx="' + xAt(0).toFixed(1) + '" cy="' + yAt(closes[0]).toFixed(1) + '" r="3.2" fill="#0c1210"/>' +
+        (peakI > 0 ? '<circle cx="' + xAt(peakI).toFixed(1) + '" cy="' + yAt(closes[peakI]).toFixed(1) + '" r="3" fill="#1f4777"/>' : '') +
+        (exitI > 0 ? '<circle cx="' + xAt(exitI).toFixed(1) + '" cy="' + yAt(closes[exitI]).toFixed(1) + '" r="3.4" fill="#a5332a"/>' : '');
+      return '<div class="chartwrap"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Call price chart from entry">' +
+        g + marks + '<path d="' + path(closes) + '" fill="none" stroke="#0c1210" stroke-width="2"/>' + dots +
+        '<text x="' + paL + '" y="' + (H - 6) + '" font-size="9.5" fill="#66716c">' + esc(hist[0][0]) + '</text>' +
+        '<text x="' + (W - paR) + '" y="' + (H - 6) + '" text-anchor="end" font-size="9.5" fill="#66716c">' + esc(hist[n-1][0]) + '</text></svg>' +
+        '<div class="pflegend"><span><i style="background:#0c1210"></i>Close price</span><span><i style="background:#0a6a46"></i>Target</span>' +
+        '<span><i style="background:#a5332a"></i>Trailing stop (dashed)</span>' + (peakI > 0 ? '<span><i style="background:#1f4777"></i>Highest close</span>' : '') +
+        '</div></div>';
+    }
     const histHost = document.getElementById('prCallHistory');
     if (histHost) {
       histHost.innerHTML = CL.length ? CL.map(function(c){
@@ -2722,6 +2797,7 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
           '<summary><b>' + esc(c.symbol) + '</b> · tip ' + esc(c.entry_date || c.tip_date) + ' at ₹' + f2(c.entry_price) +
           ' · highest ₹' + f2(peak) + (c.peak_date ? ' (' + esc(c.peak_date) + ')' : '') +
           ' · now ₹' + f2(c.last_price) + ' · <span class="' + ((c.ret_pct || 0) >= 0 ? 'pos' : 'neg') + '">' + signed(c.ret_pct) + '%</span> ' + stChip(c) + '</summary>' +
+          callChart(c) +
           '<div class="tip-hist-table"><table><tr><th>Date</th><th>Close ₹</th><th>Change from entry</th><th>Note</th></tr>' + rows + '</table></div></details>';
       }).join('') : '<div class="emptybox">No tips yet.</div>';
     }

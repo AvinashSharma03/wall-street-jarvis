@@ -310,6 +310,13 @@ proof of future returns; costs and dividends are not modelled. Re-run with
 `python -m src.portfolio --fetch`; the result is committed, so the daily
 workflow does not need to rebuild it).
 
+- **Ranking filters** (small & micro table) — filter by sector, View label, minimum
+  quality score and minimum valuation score, next to the search box and the
+  Alerts / multi-year toggles. **Clear filters** resets all of them.
+- **v3 call chart** (Momentum lab call log) — open a saved call in the call
+  history to see its daily closes from the entry date, with the target line,
+  the trailing stop line and dots for the entry, highest close and exit.
+
 ### Module accents
 
 Each tab has a subtle accent: gold for Small & micro gems, blue for Large &
