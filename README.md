@@ -323,6 +323,23 @@ workflow does not need to rebuild it).
 Each tab has a subtle accent: gold for Small & micro gems, blue for Large &
 mid caps, violet for the Momentum lab and teal for the Company report.
 
+### Mobile layout
+
+The page is tuned for phones (width up to 700 px):
+
+- Compact sticky tab bar with smaller icons and text, so it takes less of the
+  screen; anchor jumps leave space for it.
+- Header meta is left-aligned. The quick company search input and button sit on
+  one row.
+- The ranking tables show four key columns on a phone (Symbol, Company, Score
+  and View for small & micro; Symbol, Company, Score and Tier for large & mid),
+  so no sideways scroll is needed. Tick **Show all columns** for the rest.
+- The Events table shows the date and days-left on two lines, the symbol only,
+  and wraps the event text, so all three columns fit.
+- Inputs use 16 px text (stops phones zooming on focus) and buttons are at least
+  36 px tall. Drawer buttons, the what-if grid and the Ask panel use a two-column
+  layout.
+
 ### Backtest risk, cost and consistency check
 
 Next to each ₹10,000-a-week replay the page shows: XIRR against the Nifty 500,

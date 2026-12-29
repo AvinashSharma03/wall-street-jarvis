@@ -1143,6 +1143,86 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
 #tabbtn-report.on{box-shadow:inset 0 -2px 0 #147a7a}
 .maintab.report.on{background:#fff;border-color:var(--line2);color:var(--ink);box-shadow:var(--shadow)}
 .maintab.report.on .t2{color:var(--muted)}
+</style><style id="mobile-enh">
+html{scroll-padding-top:112px}
+@media(max-width:980px){html{scroll-padding-top:92px}}
+@media(max-width:700px){
+html{scroll-padding-top:76px}
+.wrap{padding:0 12px}
+header.top .wrap{padding-top:14px}
+.brandrow{gap:12px}
+.headmeta{text-align:left;font-size:12px;width:100%}
+.newnotice{margin-top:8px}
+.quicksearch{gap:7px}
+.quicksearch label{flex:1 1 100%}
+.quicksearch input{flex:1 1 120px;min-width:0;max-width:none;font-size:16px;padding:9px 10px;min-height:42px}
+.quicksearch button{flex:0 0 auto;padding:9px 13px;min-height:42px;font-size:13px}
+.tabbuttons{gap:4px;padding:5px 0}
+.maintab{padding:5px 3px !important;gap:2px !important}
+.maintab .ico{width:21px !important;height:21px !important;border-radius:6px !important}
+.maintab .ico svg{width:12px !important;height:12px !important}
+.maintab .t1{font-size:10.5px !important;line-height:1.12 !important}
+.panehero{margin-top:18px !important;padding:16px 14px !important;border-radius:13px}
+.panehero h2{font-size:24px !important;line-height:1.14}
+h2.sec{font-size:18px;margin-top:30px}
+.lede{font-size:13px;line-height:1.55}
+.controls{gap:8px}
+.controls input[type=search]{flex:1 1 100%;max-width:none;font-size:16px;min-height:42px}
+.controls select{flex:1 1 calc(50% - 4px);max-width:none;min-width:0;min-height:40px;font-size:14px}
+.controls label.toggle{min-height:32px}
+input[type=search],.askfree input,.wgrid input{font-size:16px}
+.clrbtn{min-height:36px;padding:8px 11px;font-size:12.5px}
+.tablewrap{overscroll-behavior-x:contain}
+#gemTableWrap table,#bigTableWrap table{width:100%;min-width:0}
+#gemTable th,#gemTable td,#bigTable th,#bigTable td{padding:8px 4px;font-size:11px}
+#gemTable th:first-child,#gemTable td[data-k="symbol"],#gemTable th[data-k="symbol"],#gemTable td[data-k="name"],#gemTable th[data-k="name"],
+#bigTable th:first-child,#bigTable td[data-k="symbol"],#bigTable th[data-k="symbol"],#bigTable td[data-k="name"],#bigTable th[data-k="name"]{text-align:left}
+#gemTable td[data-k="symbol"],#bigTable td[data-k="symbol"]{font-size:10.5px;white-space:nowrap;font-weight:700}
+#gemTable td[data-k="name"],#bigTable td[data-k="name"]{max-width:98px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+#gemTable th[data-k="label"],#gemTable td[data-k="label"],#bigTable th[data-k="label"],#bigTable td[data-k="label"]{text-align:left}
+#gemTable td[data-k="composite"] .minitrend,#bigTable td[data-k="composite"] .minitrend{display:none}
+#gemTable th[data-k="composite"],#gemTable td[data-k="composite"],#bigTable th[data-k="composite"],#bigTable td[data-k="composite"]{white-space:nowrap;font-weight:700}
+#gemTable td[data-k="label"],#bigTable td[data-k="label"]{min-width:0;padding-right:5px;white-space:normal}
+#gemTable td[data-k="label"] .lbl,#bigTable td[data-k="label"] .lbl{display:inline-block;white-space:normal;line-height:1.2;padding:2px 4px;font-size:9.5px;text-align:left}
+.runs td:last-child,.runs th:last-child{white-space:nowrap}
+#gemTableWrap.showall th,#gemTableWrap.showall td,#bigTableWrap.showall th,#bigTableWrap.showall td{white-space:nowrap}
+#gemTableWrap.showall td[data-k="name"],#bigTableWrap.showall td[data-k="name"]{max-width:150px}
+#eventsTable td,#eventsTable th{padding:8px 6px;font-size:11.5px}
+#eventsTable td:first-child .muted{display:block;font-size:10.5px}
+#eventsTable td:nth-child(2) .muted{display:none}
+#eventsTable td:nth-child(3){white-space:normal;min-width:92px;line-height:1.35}
+#sectorTable td,#sectorTable th{padding:8px;font-size:11.5px}
+.picktable th,.picktable td{padding:8px 6px;font-size:11.5px}
+.bestcall{padding:15px 13px}
+.bestcall h3{font-size:19px}
+.heroStats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hstat b{font-size:16px;overflow-wrap:anywhere}
+.metrics{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.drawer{padding:16px 13px 56px !important}
+.drawer h4{font-size:13px}
+.drawer .close,#closeDrawer{width:38px;height:38px;font-size:20px}
+.askbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.askbtns .clrbtn{text-align:left;min-height:44px;font-size:11.5px;line-height:1.3;padding:7px 8px}
+.askfree input{min-height:40px}
+.wgrid{grid-template-columns:1fr 1fr}
+.wgrid input{min-height:40px}
+.tip-hist table{font-size:11px}
+.tip-hist th,.tip-hist td{padding:5px 6px}
+.repctrl{gap:7px}
+.repctrl input[type=search]{flex:1 1 100%;max-width:none}
+.repbtn{flex:1 1 100%;min-height:42px}
+.repcard{padding:14px 13px}
+.repcard h2{font-size:21px}
+details.legend{padding:12px 13px}
+footer{margin-top:30px}
+}
+@media(max-width:380px){
+.askbtns{grid-template-columns:1fr}
+.maintab .t1{font-size:10px !important}
+#gemTable th,#gemTable td,#bigTable th,#bigTable td{padding:8px 3px}
+#gemTable td[data-k="name"],#bigTable td[data-k="name"]{max-width:86px}
+#gemTable td[data-k="label"] .lbl,#bigTable td[data-k="label"] .lbl{font-size:9px}
+}
 </style></head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -1221,8 +1301,8 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
     <p class="lede">All scored Smallcap 250 and Microcap 250 names, ranked by Buffett score inside their own
       index. Search, filter, sort, and click any row for the full breakdown. <b>1W</b>, <b>1M</b>, <b>1Y</b>
       show how far a name moved inside its group; a <span class="star">★</span> marks a consistent top ranker
-      across the last three months of runs. On a small screen, the key columns show first; tick
-      <b>Show all columns</b> for the rest, or tap a row for everything.</p>
+      across the last three months of runs. On a phone, the table shows Symbol, Company, Score and
+      View first; tick <b>Show all columns</b> for the rest, or tap a row for everything.</p>
     <div class="tabs" id="gemTabs"></div>
     <div class="controls">
       <input id="search" type="search" placeholder="Search symbol, company or industry…" aria-label="Search small and micro ranking">
@@ -1300,8 +1380,8 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
     <h2 class="sec">Full large &amp; mid ranking (Buffett score) <span class="count" id="bigCount"></span></h2>
     <p class="lede">Pick the Nifty 50 or the Midcap 150, search, sort, and click any row for the full
       breakdown. Rank moves and ★ stars cover the small/micro screen only; Nifty 50 rows show the same score
-      build-up and gates as every other company. On a small screen, the key columns show first; tick
-      <b>Show all columns</b> for the rest.</p>
+      build-up and gates as every other company. On a phone, the table shows Symbol, Company, Score
+      and Tier first; tick <b>Show all columns</b> for the rest.</p>
     <div class="tabs" id="bigTabs"></div>
     <div class="controls">
       <input id="bigSearch" type="search" placeholder="Search symbol, company or sector…" aria-label="Search large and mid ranking">
@@ -1982,7 +2062,7 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
   let sortKey = 'composite', sortDir = -1;
   const thead = document.getElementById('thead');
   const tbody = document.getElementById('tbody');
-  const GEM_MKEY = new Set(['rank','symbol','name','cap','composite','tier']);
+  const GEM_MKEY = new Set(['symbol','name','composite','label']);
   function drawHead(){
     thead.innerHTML = COLS.map(c => '<th data-k="' + c.k + '" class="' + (GEM_MKEY.has(c.k) ? 'm-key' : '') + '"' +
       (c.rc ? ' title="' + esc(refTitle(c.rc)) + '"' : '') +
@@ -2229,7 +2309,7 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
         bigGroup = b.dataset.bg; drawBigTabs(); drawBigHead(); drawBigBody();
       });
     }
-    const BIG_MKEY = new Set(['rank','symbol','name','composite','tier']);
+    const BIG_MKEY = new Set(['symbol','name','composite','tier']);
     function drawBigHead(){
       bigHead.innerHTML = BIGCOLS.map(c => '<th data-k="' + c.k + '" class="' + (BIG_MKEY.has(c.k) ? 'm-key' : '') + '" tabindex="0" role="button" aria-sort="' +
         (bigSort===c.k ? (bigDir<0?'descending':'ascending') : 'none') + '" style="text-align:' + (c.s?'left':'right') + '">' + c.t +
