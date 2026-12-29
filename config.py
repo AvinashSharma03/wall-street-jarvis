@@ -324,3 +324,6 @@ BACKTEST_TREND_WEEKS = 0        # 30-week average tested and rejected
 BACKTEST_MIN_QUALITY = 58.0     # the swept rule, not the alert bar (ALERT_MIN_QUALITY)
 BACKTEST_MIN_VALUATION = 25.0
 BACKTEST_MIN_COMPOSITE = 55.0
+# Cost check shown next to the replay: % charged on each buy and each sell
+# (delivery STT 0.1% + brokerage, GST, stamp duty and slippage).
+BACKTEST_COST_SIDE = 0.25

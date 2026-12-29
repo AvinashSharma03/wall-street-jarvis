@@ -227,6 +227,58 @@ alert names plus the top `NEWS_SYMBOLS` (20) ranked names; company headlines
 older than `NEWS_COMPANY_DAYS` (120) and market headlines older than
 `NEWS_MARKET_DAYS` (14) are ignored, as are SEO "share price today" pages.
 
+## Research layer on the site (labels, value range, reliability, sectors)
+
+`src/research.py` runs at build time (`python -m src.site`) on the latest run
+and adds the following to the page payload. None of it changes a score, an
+alert or the v3/v4 rules.
+
+- **Good business vs good investment** — a `View` label joins quality with
+  valuation: quality ≥ 65 + valuation ≥ 55 = Potential opportunity; quality ≥ 65
+  + valuation ≥ 40 = Good business, fair price; quality ≥ 65 + valuation < 40 =
+  Watchlist; quality ≥ 65 with falling revenue, falling earnings or durability
+  below 40 = Needs investigation; quality < 50 + valuation ≥ 55 = Potential
+  value trap; quality 50–65 + valuation ≥ 55 = Decent business, cheap price;
+  otherwise Average or Weak business. Shown on cards, in the ranking table and
+  in the drawer.
+- **Intrinsic value range** — EPS = price ÷ P/E. Fair P/E = 7 + expected
+  earnings growth (%), kept between 10x and 30x. Base value = EPS × fair P/E;
+  conservative = base −25%; optimistic = base +25%. Margin of safety = (base −
+  price) ÷ base. The drawer shows the three values on a range bar with the
+  current price and the margin of safety. This is a simple model: one growth
+  number and one multiple, no forecast of the future. It is blank for loss-making
+  names or when no growth figure exists, and it never changes a score.
+- **Valuation reasons** — P/E against the median P/E of its industry in the
+  same run; P/E against its own monthly P/E record (percentile, 0 = cheapest
+  seen); earnings yield (1 ÷ P/E) against the 6.5% G-sec; free-cash-flow yield
+  against the G-sec.
+- **Data reliability** — a 0–100 score from key fields found (70%), multi-year
+  statements (15%), credibility data (10%) and promoter data (5%). High = key
+  fields ≥ 90% plus multi-year statements and credibility; Medium = ≥ 75% key
+  fields, or ≥ 60% with multi-year statements; Low = the rest. The drawer lists
+  the level, the missing key fields, the run date of the financials, the price
+  date and the source of each input.
+- **Sector scorecard** — industries with at least three scored names in the
+  run, sorted by median Buffett score, with median quality, median valuation,
+  share of names with valuation ≥ 55 and the best-scoring name.
+- **Score trend** — the small line next to a score is its history across the
+  runs kept in `reports/`; the drawer has the full score history.
+
+### Backtest risk, cost and consistency check
+
+Next to each ₹10,000-a-week replay the page shows: XIRR against the Nifty 500,
+worst fall of the strategy's own value (contributions removed from each week's
+return), Sharpe ratio over the 6.5% bond, yearly volatility, share of up weeks,
+buys and stop-outs, a cost check at `BACKTEST_COST_SIDE` (0.25% on each buy and
+sell: delivery STT, brokerage, GST, stamp duty and slippage) with the XIRR
+after that cost, the share of open holdings in profit, and a first-half vs
+second-half split. A drawdown chart sits under the equity curve.
+
+Honest limits: the rule was chosen by testing many rules on this same window,
+so none of it is out-of-sample; the split halves show consistency, not proof.
+Per-trade win rate and profit factor need a trade log the replay does not keep.
+Dividends are still ignored, and the universe is today's index membership.
+
 ## Technical read and past scenarios
 
 Fundamentals say what a business is worth; this layer says what the price has

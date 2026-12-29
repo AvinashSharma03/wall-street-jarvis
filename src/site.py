@@ -356,6 +356,16 @@ def _predict_payload():
         return {}
 
 
+def _research_payload(rows, tech, history, as_of, price_as_of, backtest):
+    """Intrinsic value range, valuation reasons, labels, data reliability,
+    sector scorecard and backtest metrics (src/research.py)."""
+    try:
+        from . import research
+        return research.build(rows, tech, history, as_of, price_as_of, backtest)
+    except Exception:
+        return {}
+
+
 def _inr(value):
     """Format a crore number in the Indian digit grouping (2,00,000)."""
     s = str(int(round(value)))
@@ -445,6 +455,16 @@ def build(rows=None, alerts=None, meta=None, news=None, tech=None):
     price_as_of = (predict_payload.get("as_of") or momentum_payload.get("as_of")
                    or latest_meta.get("date"))
     built_at = datetime.now().astimezone().isoformat(timespec="seconds")
+    backtests = _bucket_backtests_payload()
+    research_payload = _research_payload(
+        latest_rows, tech, _history(runs), latest_meta.get("date"), price_as_of,
+        (backtests or {}).get("small") or _portfolio_payload().get("backtest"))
+    try:
+        if backtests and backtests.get("large"):
+            from . import research as _research_mod
+            research_payload["backtest_large"] = _research_mod.backtest_metrics(backtests["large"])
+    except Exception:
+        pass
     data = {
         "as_of": latest_meta.get("date"),
         "price_as_of": price_as_of,
@@ -475,7 +495,8 @@ def build(rows=None, alerts=None, meta=None, news=None, tech=None):
         "tech": tech,
         "tech_band": config.TECH_PE_BAND,
         "portfolio": _portfolio_payload(),
-        "backtests": _bucket_backtests_payload(),
+        "backtests": backtests,
+        "research": research_payload,
         "momentum": momentum_payload,
         "predict": predict_payload,
         "replay": _replay_payload(),

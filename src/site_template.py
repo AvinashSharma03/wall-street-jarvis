@@ -1080,6 +1080,25 @@ th[role="button"]:focus-visible{outline:2px solid #0a6a46;outline-offset:-2px}
 tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color:#0a6a46;font-weight:700}
 .quicksearch input{max-width:none}
 }
+/* research labels, data badges, valuation range, drawdown chart */
+.lbl{display:inline-block;font:650 10px/1.5 var(--sans);letter-spacing:.02em;padding:2px 6px;border-radius:4px;border:1px solid #dde2dd;background:#f1f3f1;color:#3d4a44;white-space:nowrap}
+.lb-opp{background:#e7f1ec;border-color:#9fc9b4;color:#0a3a2b}
+.lb-fair,.lb-dec{background:#eef4ea;border-color:#bfd6b8;color:#2c5a25}
+.lb-watch{background:#eaf0f7;border-color:#c1d3e6;color:#1f4777}
+.lb-inv,.rb-md{background:#fbf3e2;border-color:#e6d4a8;color:#6b5316}
+.lb-trap,.lb-weak,.rb-lo{background:#fbeeec;border-color:#ecc9c4;color:#a5332a}
+.lb-avg{background:#f1f3f1;border-color:#dde2dd;color:#5c6762}
+.rbadge{display:inline-block;font:650 10px/1.5 var(--sans);letter-spacing:.03em;padding:1px 6px;border-radius:4px;border:1px solid #dde2dd;background:#f1f3f1;color:#5c6762}
+.rb-hi{background:#e7f1ec;border-color:#9fc9b4;color:#0a3a2b}
+.minitrend{vertical-align:middle;margin-left:5px;opacity:.9}
+.vbox{border:1px solid var(--line);border-radius:8px;padding:10px 12px 8px;margin-top:8px;background:#fbfdfb}
+.vsum{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:2px 0 4px;font-size:12.5px}
+.vsum b{font-size:13.5px}
+.vrange{display:block;height:auto;max-height:110px}
+#sectorTable td,#sectorTable th{white-space:nowrap}
+.lblrow{margin:4px 0 2px}
+#gemTable td[data-k="reliability"],#bigTable td[data-k="reliability"]{min-width:72px;padding-right:10px}
+#gemTable td[data-k="label"],#bigTable td[data-k="label"]{min-width:150px;padding-right:10px}
 </style></head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -1162,6 +1181,17 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
       <span class="muted" style="font-size:12px" aria-live="polite">Sorted by <b id="sortLabel">Buffett score</b> — click or press Enter on a column to change</span>
     </div>
     <div class="tablewrap" id="gemTableWrap"><table id="gemTable"><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
+    <p class="lede" style="margin-top:8px"><b>View</b> separates a good business from a good investment: quality and valuation
+      together. <b>Data</b> shows how complete the inputs are. The small line next to a score is its trend across past runs.</p>
+  </section>
+
+  <section>
+    <h2 class="sec">Sector scorecard — which industries score best <span class="count" id="sectorCount"></span></h2>
+    <p class="lede">Industries with at least three scored names in this run, sorted by median Buffett score.
+      A high score can come from quality, from a cheap price, or both. Read the quality and valuation columns together.</p>
+    <div class="tablewrap"><table id="sectorTable"><thead><tr><th>Sector</th><th>Names</th>
+      <th>Median score</th><th>Median quality</th><th>Median valuation</th><th>Cheap share</th><th>Best name</th></tr></thead>
+      <tbody id="sectorBody"></tbody></table></div>
   </section>
 
   <section>
@@ -1380,6 +1410,29 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
     <summary>The scores, the gates, the four tabs, and why a name is or is not recommended</summary>
     <h4>The four tabs</h4>
     <p>A bracket after a heading shows the basis for that section: <b>Buffett score</b> for the two long-term tabs, and <b>price momentum (not Buffett)</b> for the scalping lab.</p>
+    <h4>Good business, good investment, value range and data reliability</h4>
+    <ul>
+      <li><b>View</b> joins quality with price: high quality + cheap valuation = potential opportunity;
+        high quality + high price = watchlist; low quality + cheap = potential value trap;
+        high quality with a weakening record = needs investigation. The Buffett score alone does not
+        make a good investment.</li>
+      <li><b>Intrinsic value range</b> (in the company drawer) = EPS × a fair P/E (7 + expected earnings
+        growth %, kept between 10x and 30x), with a lower band at −25% (conservative) and an upper band
+        at +25% (optimistic). Margin of safety = (base value − price) ÷ base value. It is a simple model,
+        not a full valuation, and it never changes a score.</li>
+      <li><b>Valuation checks</b>: P/E against the median of its industry in this run, P/E against its own
+        monthly P/E record (0 = cheapest, 100 = dearest), earnings yield against the 6.5% G-sec, and
+        free-cash-flow yield.</li>
+      <li><b>Data</b> badge: High = most key fields, multi-year statements and credibility data present;
+        Medium = some missing or no multi-year data; Low = significant gaps. The drawer lists the missing
+        fields, the dates and the source of each input. A high score on thin data is not the same as a
+        high score on complete data.</li>
+      <li><b>Sector scorecard</b>: median score, quality and valuation by industry for industries with at
+        least three scored names in the run.</li>
+      <li><b>Backtest check</b>: return a year (XIRR), worst fall of the strategy's own value, Sharpe ratio,
+        weekly volatility, up-week share, a 0.25%-a-side cost estimate and a first-half vs second-half
+        split. The rule was tuned on the same window, so these numbers are not out-of-sample.</li>
+    </ul>
     <ul>
       <li><b>Small &amp; micro gems</b> — the Buffett checklist on the Nifty Smallcap 250 and Microcap 250,
         with a ₹10,000-a-week practice track record for that universe over the past 2 years.</li>
@@ -1511,6 +1564,31 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
   const SUBNAME = {quality:'Quality', growth:'Growth', valuation:'Valuation', durability:'Durability', owner:'Owner test'};
   const CAPSHORT = {mid:'Midcap', small:'Smallcap', micro:'Microcap', nifty:'Nifty 50', other:'—'};
   const EX = D.explain || {}, XM = EX.meta || {};
+  const RS = D.research || {}, RSROW = RS.rows || {}, SECT = RS.sector || [], RBT = RS.backtest || {}, RBT_L = RS.backtest_large || {};
+  const rsOf = sym => RSROW[sym] || {};
+  const LABEL_CLS = {opportunity:'lb-opp', fair:'lb-fair', watchlist:'lb-watch', investigate:'lb-inv', trap:'lb-trap', decent:'lb-dec', weak:'lb-weak', average:'lb-avg'};
+  function labelPill(sym){
+    const l = rsOf(sym).label;
+    if (!l) return '<span class="muted">—</span>';
+    return '<span class="lbl ' + (LABEL_CLS[l.k] || 'lb-avg') + '" title="' + esc(l.why) + '">' + esc(l.t) + '</span>';
+  }
+  function relBadge(sym){
+    const r = rsOf(sym).reliability || {};
+    if (!r.level) return '<span class="muted">—</span>';
+    const c = r.level === 'High' ? 'rb-hi' : r.level === 'Medium' ? 'rb-md' : 'rb-lo';
+    return '<span class="rbadge ' + c + '" title="Data reliability ' + r.level + ' (' + r.score + '/100) · ' +
+      r.n_missing + ' key fields missing">' + r.level + '</span>';
+  }
+  function miniTrend(sym){
+    const h = (H[sym] || []).map(x => Number(x[1])).filter(v => !isNaN(v));
+    if (h.length < 2) return '';
+    const w = 46, ht = 14, lo = Math.min.apply(null, h), hi = Math.max.apply(null, h);
+    const span = Math.max(1, hi - lo);
+    const pts = h.map((v,i) => (1 + i * (w - 2) / (h.length - 1)).toFixed(1) + ',' +
+      (ht - 1.5 - (v - lo) * (ht - 3) / span).toFixed(1)).join(' ');
+    return '<svg class="minitrend" width="' + w + '" height="' + ht + '" viewBox="0 0 ' + w + ' ' + ht + '" aria-hidden="true">' +
+      '<polyline fill="none" stroke="#7c968b" stroke-width="1.4" points="' + pts + '"/></svg>';
+  }
   const capOf = s => BUCK[s] || 'other';
   const isGem = s => { const c = capOf(s); return c === 'small' || c === 'micro'; };
   const GEMS = R.filter(r => isGem(r.symbol));
@@ -1730,6 +1808,7 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
         (isGem(a.symbol) && isStar(a.symbol) ? ' <span class="star" title="' + esc(starTitle(a.symbol)) + '">★</span>' : '') + '</div>' +
       '<h3>' + esc(a.name || a.symbol) + '</h3>' +
       (a.industry ? '<div class="ind">' + esc(a.industry) + '</div>' : '') +
+      (rsOf(a.symbol).label ? '<div class="lblrow">' + labelPill(a.symbol) + '</div>' : '') +
       '<div class="metrics">' +
         '<span><i>Score</i><b>' + f1(a.composite) + '</b></span>' +
         '<span><i>Quality</i><b>' + f1(a.quality) + '</b></span>' +
@@ -1799,6 +1878,8 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
     {k:'cap', t:'Cap', s:1},
     {k:'composite', t:'Score', s:1},
     {k:'tier', t:'Tier'},
+    {k:'label', t:'View', s:1},
+    {k:'reliability', t:'Data'},
     {k:'quality', t:'Q'}, {k:'valuation', t:'V'}, {k:'growth', t:'G'},
     {k:'durability', t:'D'}, {k:'owner', t:'Owner'},
     {k:'credibility', t:'Cred'}, {k:'governance', t:'Gov'},
@@ -1861,6 +1942,8 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
       const col = COLS.find(c => c.k === sortKey) || {};
       const pick = r => col.rc ? (function(){ const d = rankDelta(r.symbol, col.rc); return d == null ? null : d; })()
         : col.k === 'star' ? (isStar(r.symbol) ? 1 : 0)
+        : col.k === 'label' ? ((rsOf(r.symbol).label || {}).t || null)
+        : col.k === 'reliability' ? ((rsOf(r.symbol).reliability || {}).score)
         : (col.tech ? (T[r.symbol] || {})[col.tech] : r[sortKey]);
       let x = pick(a), y = pick(b);
       if (sortKey === 'tier') { x = tierOf(a.composite); y = tierOf(b.composite); }
@@ -1873,6 +1956,8 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
   }
   function cell(r, c){
     if (c.k === 'star') return starCell(r.symbol);
+    if (c.k === 'label') return labelPill(r.symbol);
+    if (c.k === 'reliability') return relBadge(r.symbol);
     if (c.rc) return chgCell(r.symbol, c.rc);
     if (c.tech) {
       const v = (T[r.symbol] || {})[c.tech];
@@ -1887,7 +1972,7 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
     if (c.k === 'name') return esc(r.name || '');
     if (c.k === 'industry') return esc(r.industry || '');
     if (c.k === 'tier') { const t = tierOf(r.composite); return '<span class="pill t'+t+'">'+t+'</span>'; }
-    if (c.k === 'composite') return '<span class="score '+tone(r.composite)+'">' + f1(r.composite) + '</span>';
+    if (c.k === 'composite') return '<span class="score '+tone(r.composite)+'">' + f1(r.composite) + '</span>' + miniTrend(r.symbol);
     if (['quality','valuation','growth','durability','owner','credibility','governance'].includes(c.k))
       return '<span class="' + tone(r[c.k]) + '">' + f1(r[c.k]) + '</span>';
     if (c.k === 'mcap_cr') return money(r.mcap_cr);
@@ -1932,6 +2017,26 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
     if (bw) bw.classList.toggle('showall', allColsBox.checked);
   };
 
+  // sector scorecard (industry medians from the same run)
+  (function(){
+    const body = document.getElementById('sectorBody');
+    const cnt = document.getElementById('sectorCount');
+    if (!body) return;
+    if (!SECT.length) {
+      body.innerHTML = '<tr><td colspan="7" style="text-align:left" class="muted">No industry has three or more scored names in this run.</td></tr>';
+      return;
+    }
+    if (cnt) cnt.textContent = SECT.length + ' sectors';
+    body.innerHTML = SECT.map(function(c){
+      return '<tr><td style="text-align:left"><b>' + esc(c.industry) + '</b></td><td>' + c.n + '</td>' +
+        '<td><span class="score ' + tone(c.score) + '">' + f1(c.score) + '</span></td>' +
+        '<td class="' + tone(c.quality) + '">' + f1(c.quality) + '</td>' +
+        '<td class="' + tone(c.valuation) + '">' + f1(c.valuation) + '</td>' +
+        '<td>' + c.cheap_share + '%</td>' +
+        '<td style="text-align:left">' + esc(c.best[0]) + ' <span class="muted">' + f1(c.best[1]) + '</span></td></tr>';
+    }).join('');
+  })();
+
   // ============================================================
   // TAB 2: LARGE & MID CAPS
   // ============================================================
@@ -1967,6 +2072,8 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
       {k:'industry', t:'Sector', s:1},
       {k:'composite', t:'Score', s:1},
       {k:'tier', t:'Tier'},
+      {k:'label', t:'View', s:1},
+      {k:'reliability', t:'Data'},
       {k:'quality', t:'Q'}, {k:'valuation', t:'V'}, {k:'growth', t:'G'},
       {k:'durability', t:'D'}, {k:'owner', t:'Owner'},
       {k:'credibility', t:'Cred'},
@@ -2013,7 +2120,10 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
         (r.symbol||'').toLowerCase().includes(q) || (r.name||'').toLowerCase().includes(q) ||
         (r.industry||'').toLowerCase().includes(q)).slice().sort((a,b) => {
         const pick = r => bigSort==='rank' ? RANK[r.symbol]
-          : bigSort==='tier' ? tierOf(r.composite) : r[bigSort];
+          : bigSort==='tier' ? tierOf(r.composite)
+          : bigSort==='label' ? ((rsOf(r.symbol).label || {}).t || null)
+          : bigSort==='reliability' ? ((rsOf(r.symbol).reliability || {}).score)
+          : r[bigSort];
         let x = pick(a), y = pick(b);
         if (x == null && y == null) return 0;
         if (x == null) return 1;
@@ -2110,12 +2220,14 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
       const out = s.map(p => ({date:p.date, invested:p.invested - baseI, value:Math.max(0, p.value - baseV)}));
       const bs = bench.filter(p => p && p.value != null && p.date >= x.start);
       const bb = bs.length ? Math.max(0, bs[0].value - base) : 0;
-      return {curve: out, bench: bs.map(p => ({date:p.date, value:Math.max(0, p.value - bb)}))};
+      return {curve: out, bench: bs.map(p => ({date:p.date, value:Math.max(0, p.value - bb), invested:p.invested}))};
     }
     function draw(){
       const f = amt / base;
       const x = B.windows[win] || B.windows.full || B.windows['2y'] || {};
       const wc = slice(win, x);
+      const MM0 = (B.key === 'large' ? RBT_L : RBT) || {};
+      const MW0 = (MM0.windows || {})[win] || {};
       const m = v => '₹' + money(Math.round(v * f));
       const diff = (x.value || 0) - (x.bench_value || 0);
       const wl = win === 'full' ? 'The full ' + f1(x.years) + '-year replay' : WIN_LABEL[win];
@@ -2142,7 +2254,7 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
         statBox('Gain', (x.gain >= 0 ? '+' : '−') + '₹' + money(Math.abs(Math.round(x.gain * f))) + ' · ' + signed(x.return_pct) + '%', 'on the money you put in', x.gain >= 0 ? 'pos' : 'neg') +
         statBox('Per year', x.xirr == null ? '—' : signed(x.xirr) + '%', 'after counting when you paid', (x.xirr || 0) >= 0 ? 'pos' : 'neg') +
         statBox('Same in the index', m(x.bench_value), signed(x.bench_return) + '%' + (x.bench_xirr != null ? ' · ' + signed(x.bench_xirr) + '% a year' : '')) +
-        statBox('Worst fall', f1(x.max_dd) + '%', 'biggest drop in the account from a peak') +
+        statBox('Worst fall', f1(MW0.max_dd != null ? MW0.max_dd : x.max_dd) + '%', 'biggest fall in the strategy\'s own value from a peak') +
         '</div>';
       const rulePts = wc.curve.map(p => [p.date, p.value * f]);
       const invPts = wc.curve.map(p => [p.date, p.invested * f]);
@@ -2152,6 +2264,84 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
         {name:'Nifty 500, same money', colour:'#2f5f9e', points:benPts},
         {name:'Money you put in', colour:'#9aa8a2', dash:true, points:invPts}
       ], {height:250});
+      function ddSeries(pts){
+        const out = []; let unit = 1, top = 1;
+        for (let i = 1; i < pts.length; i++) {
+          const prev = pts[i-1], cur = pts[i];
+          const contrib = (cur.invested || 0) - (prev.invested || 0);
+          const pv = prev.value || 0;
+          if (!pv) continue;
+          const r = ((cur.value || 0) - contrib) / pv - 1;
+          unit *= (1 + r); top = Math.max(top, unit);
+          out.push([cur.date, 100 * (unit / top - 1)]);
+        }
+        return out;
+      }
+      function ddChart(ruleDd, benDd){
+        if (ruleDd.length < 2) return '';
+        const W = 760, H = 120, paL = 56, paR = 14, paT = 12, paB = 22;
+        let mn = 0;
+        const t0 = new Date(ruleDd[0][0]).getTime();
+        const t1 = new Date(ruleDd[ruleDd.length-1][0]).getTime();
+        ruleDd.concat(benDd).forEach(function(p){ if (p[1] < mn) mn = p[1]; });
+        if (mn === 0) return '';
+        const xAt = d => paL + (W - paL - paR) * ((new Date(d).getTime() - t0) / Math.max(1, t1 - t0));
+        const yAt = v => paT + (H - paT - paB) * (v / mn);
+        const path = pts => pts.map((p,i) => (i ? 'L' : 'M') + xAt(p[0]).toFixed(1) + ',' + yAt(p[1]).toFixed(1)).join(' ');
+        let grid = '';
+        [0, 0.5, 1].forEach(function(t){
+          const v = mn * t, y = yAt(v);
+          grid += '<line x1="' + paL + '" y1="' + y.toFixed(1) + '" x2="' + (W - paR) + '" y2="' + y.toFixed(1) + '" stroke="#e6eae6"/>' +
+            '<text x="' + (paL - 8) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="#66716c">' + f1(v) + '%</text>';
+        });
+        const zeroY = yAt(0);
+        const area = path(ruleDd) + ' L' + xAt(ruleDd[ruleDd.length-1][0]).toFixed(1) + ',' + zeroY.toFixed(1) +
+          ' L' + xAt(ruleDd[0][0]).toFixed(1) + ',' + zeroY.toFixed(1) + ' Z';
+        return '<div class="chartwrap"><svg class="pfsvg" viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Drawdown from peak">' +
+          grid + '<path d="' + area + '" fill="rgba(165,51,42,.14)"/>' +
+          (benDd.length > 1 ? '<path d="' + path(benDd) + '" fill="none" stroke="#2f5f9e" stroke-width="1.6" stroke-dasharray="5 4"/>' : '') +
+          '<path d="' + path(ruleDd) + '" fill="none" stroke="#a5332a" stroke-width="2"/>' +
+          '<text x="' + paL + '" y="' + (H - 6) + '" font-size="10" fill="#66716c">' + esc(ruleDd[0][0]) + '</text>' +
+          '<text x="' + (W - paR) + '" y="' + (H - 6) + '" text-anchor="end" font-size="10" fill="#66716c">' + esc(ruleDd[ruleDd.length-1][0]) + '</text>' +
+          '</svg><div class="pflegend"><span><i style="background:#a5332a"></i>Drawdown — the rule</span>' +
+          '<span><i class="dash"></i>Drawdown — Nifty 500</span></div></div>';
+      }
+      const ruleDd = ddSeries((B.curve || []).filter(p => p && p.value != null && p.date >= x.start));
+      const benDd = ddSeries((B.benchmark_curve || []).filter(p => p && p.value != null && p.date >= x.start));
+      if (ruleDd.length > 1) {
+        html += '<h4 style="margin:18px 0 4px;font-size:14px">Drawdown — how far below its peak the account fell</h4>' +
+          '<p class="muted" style="font-size:12px;margin:0 0 4px">New money paid in is removed from each week\'s move, so the line shows the strategy\'s own losses, not the effect of a growing account.</p>' +
+          ddChart(ruleDd, benDd);
+      }
+      const MM = (B.key === 'large' ? RBT_L : RBT) || {};
+      const MW = (MM.windows || {})[win] || {};
+      if (MW.xirr != null) {
+        const pc = v => (v == null || isNaN(v)) ? '—' : signed(v) + '%';
+        const numf = (v, d) => (v == null || isNaN(v)) ? '—' : Number(v).toFixed(d == null ? 2 : d);
+        html += '<h4 style="margin:18px 0 4px;font-size:14px">Risk, cost and consistency check — ' + esc(wl) + '</h4>' +
+          '<table class="runs"><tr><th>Metric</th><th>The rule</th><th>Nifty 500, same money</th></tr>' +
+          '<tr><td>Return a year (XIRR)</td><td><b>' + pc(MW.xirr) + '</b></td><td>' + pc(MW.bench_xirr) + '</td></tr>' +
+          '<tr><td>Worst fall (max drawdown)</td><td><b>' + f1(MW.max_dd) + '%</b></td><td>' + (MW.bench_max_dd == null ? '—' : f1(MW.bench_max_dd) + '%') + '</td></tr>' +
+          '<tr><td>Sharpe ratio (return per unit of weekly swing, over the ' + D.risk_free + '% bond)</td><td><b>' + numf(MW.sharpe) + '</b></td><td>' + numf(MW.bench_sharpe) + '</td></tr>' +
+          '<tr><td>Weekly swing a year (volatility)</td><td>' + (MW.vol == null ? '—' : f1(MW.vol) + '%') + '</td><td>—</td></tr>' +
+          '<tr><td>Weeks that ended higher</td><td>' + (MW.up_weeks == null ? '—' : MW.up_weeks + '%') + '</td><td>—</td></tr>' +
+          '</table>' +
+          '<div class="kv" style="margin-top:10px">' +
+          '<div><span>Buys / stop-outs in this window</span>' + (MW.buys || 0) + ' / ' + (MW.sells || 0) + '</div>' +
+          '<div><span>Stop-outs a week</span>' + numf(MW.stops_a_week) + '</div>' +
+          '<div><span>Cost check at ' + MM.cost_side + '% a side</span>about ' + f2(MW.cost_drag) + '% of the average account over the window</div>' +
+          '<div><span>XIRR after that cost</span>' + (MW.net_xirr == null ? '—' : signed(MW.net_xirr) + '% a year') + '</div>' +
+          (MM.open_in_profit != null ? '<div><span>Open holdings in profit now</span>' + MM.open_in_profit + '% of ' + MM.open_n + '</div>' : '') +
+          '</div>';
+        if ((MM.split || []).length) {
+          html += '<table class="runs" style="margin-top:10px"><tr><th>Split-half check</th><th>Period</th><th>The rule</th><th>Nifty 500</th></tr>' +
+            MM.split.map(s => '<tr><td>' + esc(s.name) + '</td><td class="muted">' + esc(s.span) + '</td><td><b class="' +
+              (s.rule >= 0 ? 'pos' : 'neg') + '">' + signed(s.rule) + '%</b></td><td>' + signed(s.bench) + '%</td></tr>').join('') + '</table>';
+        }
+        html += '<p class="pfnote">Cost check: ' + MM.cost_side + '% on each buy and each sell (delivery STT, brokerage, GST, stamp duty and slippage), spread over the average account value. ' +
+          'No dividends. The rule was chosen by testing many rules on this same window, so none of these numbers is out-of-sample. ' +
+          'The split halves test consistency, not proof. Per-trade win rate and profit factor need a trade log the replay does not keep.</p>';
+      }
       // by year
       if (wc.curve.length > 1) {
         const byYear = {};
@@ -2170,8 +2360,8 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
       html += '<p class="pfnote">How the rule buys: quality ≥ ' + f1((B.rules||{}).min_quality) + ', valuation ≥ ' +
         f1((B.rules||{}).min_valuation) + ', score ≥ ' + f1((B.rules||{}).min_composite) +
         ', price above its 13-week-ago price; up to ' + ((B.rules||{}).slots || 4) + ' names a week, ' +
-        ((B.rules||{}).stop_pct || 10) + '% trailing stop. Point-in-time fundamentals only. Costs and dividends are ignored, ' +
-        'and the universe is today\'s index list — so the result is a little optimistic.</p>';
+        ((B.rules||{}).stop_pct || 10) + '% trailing stop. Point-in-time fundamentals only. Dividends are ignored; ' +
+        'costs are shown as a separate check below. The universe is today\'s index list, so the result is a little optimistic.</p>';
       let more = '';
       const picks = B.recent_picks || [];
       if (picks.length) {
@@ -2986,13 +3176,79 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
       'the ranking table does not apply that test.</p>';
     return html;
   }
+  function labelNote(r){
+    const l = rsOf(r.symbol).label;
+    if (!l) return '';
+    const extra = l.k === 'opportunity' || l.k === 'fair' || l.k === 'watchlist' || l.k === 'investigate'
+      ? ' A good business is not the same as a good investment: this label joins the quality score with the price.' : '';
+    return '<p class="muted" style="font-size:12px;margin:6px 0 0"><b>' + esc(l.t) + '</b> — ' + esc(l.why) + extra + '</p>';
+  }
+  function valuationBlock(r){
+    const rr = rsOf(r.symbol);
+    const x = rr.intrinsic || {};
+    const rf = RS.risk_free != null ? RS.risk_free : D.risk_free;
+    let h = '<h4>Valuation — intrinsic value range</h4>';
+    if (!x.ok) {
+      h += '<p class="muted" style="font-size:12.5px">' + esc(x.why || 'No value estimate for this name.') + '</p>';
+    } else {
+      const lo = Math.min(x.price, x.cons) * 0.88, hi = Math.max(x.price, x.opt) * 1.08;
+      const W = 460, H = 92, xAt = v => 14 + (W - 28) * (v - lo) / Math.max(1e-9, hi - lo);
+      const col = x.status_k === 'cheap' ? '#0a6a46' : (x.status_k === 'good' ? '#1f7a52' :
+        x.status_k === 'fair' ? '#8a6a1c' : '#a5332a');
+      const rup = v => '₹' + money(Math.round(v));
+      const bandL = xAt(x.cons), bandR = xAt(x.opt), baseX = xAt(x.base), priceX = xAt(x.price);
+      const svg = '<svg class="vrange" viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Intrinsic value range">' +
+        '<rect x="14" y="40" width="' + (W - 28) + '" height="10" rx="5" fill="#eef1ee"/>' +
+        '<rect x="' + bandL.toFixed(1) + '" y="40" width="' + Math.max(2, bandR - bandL).toFixed(1) + '" height="10" rx="5" fill="#cfe3d8"/>' +
+        '<line x1="' + baseX.toFixed(1) + '" y1="34" x2="' + baseX.toFixed(1) + '" y2="56" stroke="#0a3a2b" stroke-width="2"/>' +
+        '<line x1="' + priceX.toFixed(1) + '" y1="26" x2="' + priceX.toFixed(1) + '" y2="60" stroke="' + col + '" stroke-width="2.4" stroke-dasharray="3 3"/>' +
+        '<circle cx="' + priceX.toFixed(1) + '" cy="45" r="4.2" fill="' + col + '"/>' +
+        '<text x="' + bandL.toFixed(1) + '" y="70" font-size="10" fill="#66716c" text-anchor="' + (bandL > 60 ? 'start' : 'middle') + '">Conservative ' + rup(x.cons) + '</text>' +
+        '<text x="' + baseX.toFixed(1) + '" y="82" font-size="10.5" fill="#0c1210" font-weight="650" text-anchor="middle">Base ' + rup(x.base) + '</text>' +
+        '<text x="' + bandR.toFixed(1) + '" y="70" font-size="10" fill="#66716c" text-anchor="' + (bandR < W - 80 ? 'start' : 'end') + '">Optimistic ' + rup(x.opt) + '</text>' +
+        '<text x="' + priceX.toFixed(1) + '" y="20" font-size="10.5" fill="' + col + '" font-weight="650" text-anchor="' + (priceX > W - 60 ? 'end' : 'middle') + '">Price ' + rup(x.price) + '</text>' +
+        '</svg>';
+      const mosTxt = x.mos == null ? '' : (x.mos >= 0 ? 'Below base value by ' + f1(x.mos) + '%' : 'Above base value by ' + f1(Math.abs(x.mos)) + '%');
+      h += '<div class="vbox">' + svg +
+        '<div class="vsum"><b style="color:' + col + '">' + esc(x.status) + '</b>' +
+        '<span>' + esc(mosTxt) + ' · margin of safety ' + (x.mos == null ? '—' : signed(x.mos) + '%') + '</span></div>' +
+        '<div class="muted" style="font-size:11.5px">EPS ₹' + f2(x.eps) + ' · expected growth ' + f1(x.g) + '% · fair P/E ' + f1(x.fair_pe) +
+        '×' + (x.bvps != null ? ' · book value ₹' + f2(x.bvps) + ' a share' : '') + '</div></div>';
+    }
+    const rows = (rr.reasons || []).map(function(x){
+      return '<tr><td>' + esc(x[0]) + '</td><td><b>' + esc(x[1]) + '</b></td><td class="muted" style="font-size:12px">' +
+        esc(x[2]) + '</td></tr>';
+    }).join('');
+    h += '<table class="runs"><tr><th>Valuation check</th><th>This company</th><th>What it says</th></tr>' + rows + '</table>' +
+      '<p class="muted" style="font-size:11.5px;margin:8px 0 0">Value range method: ' +
+      esc((RS.method || {}).fair_pe || 'EPS × a fair P/E (7 + expected earnings growth %, kept between 10x and 30x)') +
+      '; ' + esc((RS.method || {}).bands || 'conservative −25%, optimistic +25%') + '. ' +
+      esc((RS.method || {}).eps || 'EPS is price / P/E from the latest run.') + ' ' +
+      esc((RS.method || {}).caveat || 'A simple model, not a full valuation.') + ' G-sec ' + rf + '%.</p>';
+    return h;
+  }
+  function reliabilityBlock(r){
+    const d = (rsOf(r.symbol).reliability) || {};
+    if (!d.level) return '';
+    const cls = d.level === 'High' ? 'rb-hi' : d.level === 'Medium' ? 'rb-md' : 'rb-lo';
+    return '<h4>Data reliability</h4>' +
+      '<div class="kv">' +
+        '<div><span>Level</span><b><span class="rbadge ' + cls + '">' + esc(d.level) + '</span> ' + d.score + '/100</b></div>' +
+        '<div><span>Key fields found</span>' + d.key_fields_found + '%</div>' +
+        '<div><span>Missing key fields</span>' + (d.n_missing ? d.n_missing + ' — ' + esc(d.missing.join(', ')) : 'none') + '</div>' +
+        '<div><span>Multi-year statements</span>' + (d.deep ? 'available' : 'not available') + '</div>' +
+        '<div><span>Financials from run</span>' + fmtDay(d.run_date) + '</div>' +
+        '<div><span>Price as of</span>' + fmtDay(d.price_date) + '</div>' +
+      '</div>' +
+      '<p class="muted" style="font-size:11.5px;margin:8px 0 0">' + esc((d.sources || []).map(function(s){ return s[0] + ': ' + s[1]; }).join(' · ')) + '.</p>';
+  }
   function drawerHTML(r, opts){
     opts = opts || {};
     const t = tierOf(r.composite);
     const h = headline(r.symbol);
     const rs = risks(r.symbol);
     const bars = scoreRows(r).map(([k,label,v]) =>
-      '<div class="bar"><div class="top"><span>' + label + '</span><b class="' + tone(v) + '">' + f1(v) + '</b></div>' +
+      '<div class="bar" title="' + esc(WHY[k] || '') + '"><div class="top"><span>' + label + '</span><b class="' + tone(v) + '">' + f1(v) + '</b></div>' +
       '<div class="track"><div class="fill" style="width:' + Math.max(0,Math.min(100,v||0)) + '%;background:' + barColour(v) + '"></div></div>' +
       '<div class="hint">' + WHY[k] + '</div></div>').join('');
     const flags = (r.red_flags||[]).concat(r.owner_flags||[]);
@@ -3002,7 +3258,9 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
       '<button class="close" id="closeDrawer" aria-label="Close">×</button>' +
       '<button class="backlink" id="backDrawer">← all companies</button></div></div>';
     return head +
-      '<div class="verdict"><b>Tier ' + t + '</b> · score ' + f1(r.composite) + ' — ' + verdict(r) + '</div>' +
+      '<div class="verdict"><b>Tier ' + t + '</b> · score ' + f1(r.composite) +
+      (rsOf(r.symbol).label ? ' · ' + labelPill(r.symbol) : '') + ' — ' + verdict(r) + '</div>' +
+      labelNote(r) +
       starNote(r.symbol) +
       '<div class="kv">' +
         '<div><span>Market cap</span>₹' + money(r.mcap_cr) + ' Cr</div>' +
@@ -3014,8 +3272,10 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
         '<div><span>Promoter holding</span>' + (r.promoter_holding==null?'not known':f1(r.promoter_holding)+'%') + '</div>' +
         '<div><span>Pledged</span>' + (r.pledged==null?'none reported':f1(r.pledged)+'%') + '</div>' +
       '</div>' +
+      valuationBlock(r) +
+      reliabilityBlock(r) +
       explainHTML(r) +
-      '<h4>Score breakdown</h4>' + bars +
+      '<h4>Company quality profile</h4>' + bars +
       '<h4>Lenses</h4>' +
       '<div class="kv"><div><span>Graham (1960s)</span>' + f1(r.lens_graham) + '</div>' +
       '<div><span>Franchise (1980s–90s)</span>' + f1(r.lens_franchise) + '</div>' +
