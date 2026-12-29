@@ -1676,8 +1676,11 @@ footer{margin-top:30px}
     <p>Each week ₹10,000 is added to a paper account and buys that week's highest-ranked names that pass the
       swept rule (quality ≥ 58, valuation ≥ 25, composite ≥ 55, price higher than 13 weeks ago), equal
       slices, up to four names. A holding is sold if it falls 10% from its highest price since the buy.
-      The backtest uses only point-in-time data — annual statements from the April after each fiscal year
-      end, plus that week's close — and compares with the Nifty 500 bought the same way. It is still biased:
+      <b>This replay tests the swept rule, not the live weekly alert rule.</b> Live alerts need quality ≥ 70,
+      valuation ≥ 55, composite ≥ 70, credibility ≥ 50 and owner ≥ 45, and the replay cannot rebuild credibility,
+      owner or governance scores for past years. The backtest uses only
+      annual statements from the April after each fiscal year end, plus that week's close. That is before the
+      60-day filing deadline, so it can use data before it was public. It is still biased:
       the universe is today's index membership, Yahoo keeps only about four annual columns, and costs and
       dividends are ignored. The live practice ledger has run since late November 2026.</p>
     <h4>The momentum scalping lab</h4>
@@ -2153,7 +2156,7 @@ footer{margin-top:30px}
       return '<span class="' + tone(r[c.k]) + '">' + f1(r[c.k]) + '</span>';
     if (c.k === 'mcap_cr') return money(r.mcap_cr);
     if (c.k === 'de') return f2(r.de);
-    if (c.k === 'retained_return') return f1(r.retained_return);
+    if (c.k === 'retained_return') return (r.retained_return != null && Math.abs(r.retained_return) > 100) ? '100%+' : f1(r.retained_return);
     if (c.k === 'div_yield') return r.div_yield==null ? '<span class="muted">—</span>' : f1(r.div_yield) + '%';
     return f1(r[c.k]);
   }
@@ -2454,6 +2457,11 @@ footer{margin-top:30px}
         html += '<div class="emptybox">No data for this window yet.</div>';
         host.innerHTML = html; wire(); return;
       }
+      html += '<p class="pfnote" style="margin:8px 0"><b>This is not the live alert rule.</b> The replay buys on the looser swept rule ' +
+        '(quality ≥ ' + f1((B.rules||{}).min_quality) + ', valuation ≥ ' + f1((B.rules||{}).min_valuation) + ', score ≥ ' + f1((B.rules||{}).min_composite) +
+        ', price above its 13-week-ago price, ' + ((B.rules||{}).stop_pct || 10) + '% stop). ' +
+        'Live weekly alerts need quality ≥ ' + f1(D.min_quality) + ', valuation ≥ ' + f1(D.min_valuation) + ', score ≥ ' + f1(D.min_composite) +
+        ', credibility ≥ ' + f1(D.min_credibility) + ' and owner ≥ ' + f1(D.min_owner) + '. Historical credibility, owner and governance scores cannot be rebuilt, so this replay does not test the live alert list.</p>';
       html += '<div class="pfhero"><p>' + esc(wl) + ' at <b>₹' + money(amt) + ' a week</b>: you put in <b>' + m(x.invested) +
         '</b> and at the end it is worth <b class="' + (x.gain >= 0 ? 'pos' : 'neg') + '">' + m(x.value) + '</b> on ' + esc(x.end) + '. ' +
         'That is ' + (x.gain >= 0 ? 'a gain of ' : 'a loss of ') + '<b class="' + (x.gain >= 0 ? 'pos' : 'neg') + '">₹' +
@@ -2605,6 +2613,8 @@ footer{margin-top:30px}
       more += '<h4>Limits of this test</h4><ul class="morules">' +
         '<li>Universe is today\'s index membership (' + (B.universe || '?') + ' companies with statements). Companies that left the index are missing.</li>' +
         '<li>Yahoo keeps only about four annual statement columns, so the replay starts in April 2024. The "last 2 years" window starts in December 2024.</li>' +
+        '<li>Annual statements count from 1 April after the year end, before the 60-day filing deadline. The test can use numbers before they were public, so the result is a little optimistic.</li>' +
+        '<li>The replay rule is not the live alert rule (see the note above). It cannot rebuild past credibility, owner or governance scores.</li>' +
         '<li>Fills are at the weekly close; brokerage, STT, slippage and dividends are not modelled. Fractional shares are used.</li>' +
         '<li>The rule bought ' + (B.unique_names == null ? '?' : B.unique_names) + ' different companies (' + (B.buys || 0) + ' buys, ' + (B.sells || 0) + ' trailing-stop sells).</li>' +
         (B.unique_names && B.unique_names < 6 && (B.names||[]).length ? '<li>Concentrated book: ' + esc(B.names.join(', ')) + '.</li>' : '') +
@@ -2693,7 +2703,7 @@ footer{margin-top:30px}
       '<h3>Buy strength near the 52-week high, only in an up market</h3>' +
       '<p>Model v3 is a new rule built from momentum research and tested on 2024–2026 daily prices. ' +
       'A stock becomes a new call only when the Nifty 50 closes above its ' + MA + '-day average, the stock closes at a new 52-week high, and it is above its own 50-day average. ' +
-      'Of the new highs in a day, the one closest to its 52-week high is picked. At most ' + MPD + ' new call a day, and no repeat while a call on the same stock is still open. ' +
+      'Of the new highs in a day, the one that closed the furthest above its old 52-week high is picked (the strongest breakout). At most ' + MPD + ' new call a day, and no repeat while a call on the same stock is still open. ' +
       'Exit at a close +' + f1(TP) + '% above entry, or a close ' + f1(STOP) + '% below the highest close since entry, or after ' + CAP + ' trading days. ' +
       'Backtest ' + CYR + ', before costs: <b>' + (CTT.calls || 0) + ' calls</b> (' + Math.round((CTT.calls || 0) / CYRN) + ' a year), ' +
       'average exit <b>' + signed(CTT.avg_pct) + '%</b>, median <b>' + signed(CTT.median_pct) + '%</b>, win rate <b>' + f1(CTT.win_pct) + '%</b>, ' +
@@ -2938,7 +2948,7 @@ footer{margin-top:30px}
       '<h4>The v3 rule</h4><ol class="morules">' +
       '<li><b>Market filter:</b> new calls only when the Nifty 50 closes above its ' + MA + '-day average. In tests this cut the losing streaks that hit momentum rules in weak markets.</li>' +
       '<li><b>Setup:</b> the stock closes above the highest high of the previous 252 trading days (a new 52-week high) and above its own 50-day average. Price at least ₹' + (R.min_price || 20) + ', average daily turnover at least ₹' + (R.min_turnover_cr || 5) + ' crore.</li>' +
-      '<li><b>Pick:</b> of the stocks that trigger on a day, the one closest to its 52-week high becomes the call, if no call on that stock is open. At most ' + MPD + ' new call a day.</li>' +
+      '<li><b>Pick:</b> of the stocks that trigger on a day, the one that closed the furthest above its old 52-week high becomes the call (the strongest breakout), if no call on that stock is open. At most ' + MPD + ' new call a day.</li>' +
       '<li><b>Exit:</b> take profit at a close +' + f1(TP) + '% above entry; sell at a close ' + f1(STOP) + '% below the highest close since entry; or sell after ' + CAP + ' trading days. Exits use the close, not the intraday high or low.</li>' +
       '</ol>' +
       '<h4>Why the change — old ridge gate (2025–2026) vs v3 (' + CYR + ' test, before costs)</h4>' +
@@ -3391,10 +3401,13 @@ footer{margin-top:30px}
       ['Dilution', r.dilution, '%/yr', 'Change in share count. Buffett judges per-share value, not corporate size.', 0],
       ['Consistent years', r.consistency_years, ' yrs', 'Years with ROE above 15% and positive operating cash flow.', null]
     ];
+    const tinyBase = (t, v) => v != null && Math.abs(v) > 100 &&
+      (t.indexOf('retained test') >= 0 || t.indexOf('Return on new capital') >= 0);
     return '<table class="runs"><tr><th>Test</th><th>Value</th><th>What it means</th></tr>' +
       tests.map(([t,v,u,why,bar]) => '<tr><td>' + t + '</td><td><b>' +
-        (v==null ? '<span class="muted">n/a</span>' : f1(v)+u) + '</b>' +
-        (bar!=null && v!=null ? ' <span class="muted" style="font-size:11px">bar ' + bar + u + '</span>' : '') +
+        (v==null ? '<span class="muted">n/a</span>' : (tinyBase(t,v) ? 'over 100%' : f1(v)+u)) + '</b>' +
+        (tinyBase(t,v) ? ' <span class="muted" style="font-size:11px">not meaningful: the base is very small</span>' : '') +
+        (bar!=null && v!=null && !tinyBase(t,v) ? ' <span class="muted" style="font-size:11px">bar ' + bar + u + '</span>' : '') +
         '</td><td class="muted" style="font-size:12px">' + why + '</td></tr>').join('') + '</table>';
   }
   function sparkline(sym){
@@ -3514,6 +3527,8 @@ footer{margin-top:30px}
     if (u === '% a year') return f2(v) + '% a year';
     if (u === '% of cash flow') return f1(v) + '% of cash flow';
     if (u.indexOf('years') === 0) return f1(v) + ' years';
+    if ((key === 'incr_roce' || key === 'retained_return') && Math.abs(v) > 100)
+      return 'over 100% <span class="muted" style="font-size:11px">(very small base — not meaningful)</span>';
     if (u === '%') return f1(v) + '%';
     return f1(v) + (u ? ' ' + u : '');
   }
@@ -4080,9 +4095,9 @@ footer{margin-top:30px}
         const top = topCandidate();
         if (top && top.sym !== sym) {
           status = 'Meets every v3 entry check, but v3 issues ' + MPD + ' call a day. ' + top.sym +
-            ' is closer to its 52-week high (' + signed(top.dh) + '%).';
+            ' closed higher above its old 52-week high (' + signed(top.dh) + '%).';
         } else {
-          status = 'Meets every v3 entry check at the latest close. It is the closest to its 52-week high among today\'s qualifying stocks.';
+          status = 'Meets every v3 entry check at the latest close. It closed the furthest above its old 52-week high among today\'s qualifying stocks.';
           tone_cls = 'pos';
         }
       } else {

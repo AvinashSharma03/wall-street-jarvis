@@ -116,7 +116,7 @@ def run(verbose=True, save=True):
         "periods": [p[0] for p in PERIODS],
         "variants": variants,
         "method": ("Same v3 rule (Nifty 50 above its 50-day average, new 52-week high, "
-                   "above the 50-day average, one call a day, closest to the high, +6% target, "
+                   "above the 50-day average, one call a day, strongest breakout (furthest above the old 52-week high), +6% target, "
                    "18% trailing stop from the highest close, 18-day cap). New variant: signal "
                    "at a close, buy at the next day's close, 0.25% round-trip costs. Exits at "
                    "a close. 2024 was not used to pick the v3 settings."),

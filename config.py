@@ -229,7 +229,8 @@ PREDICT_STOP_PCT = 8.0          # old ridge test stop (kept for reference)
 # Daily prediction model v3 (replaces the ridge-scored gate). Research on
 # momentum crashes and trailing stops, plus tests on 2024-2026 daily prices,
 # showed three things that matter most: trade breakouts only when the broad
-# market is above its 50-day average, buy the stock closest to its 52-week high,
+# market is above its 50-day average, buy the stock that closed furthest above its
+# old 52-week high (the strongest breakout),
 # and use a wide trailing stop with a fixed profit target.
 #
 # Rule: only when the Nifty 50 closes above its 50-day average, a stock that

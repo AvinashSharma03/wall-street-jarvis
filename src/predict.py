@@ -210,7 +210,8 @@ def _v3_calls(big, cal, cal_idx, close_arr, start, end):
 
 
 def _v3_today(big, cal, names):
-    """Watchlist for the latest close: stocks above the 50-day average, nearest the 52-week high."""
+    """Watchlist for the latest close: stocks above the 50-day average, sorted by how far
+    they closed above the prior 52-week high (largest first)."""
     last = cal[-1]
     frame = big[big["date"] == last]
     if len(frame) < 20:
