@@ -2661,6 +2661,8 @@ footer{margin-top:30px}
     const R = PR.rule || {}, MT = PR.market_today || {}, CT = PR.call_test || {},
       CTT = CT.total || {}, CTY = CT.years || [], MST = CT.month_summary || {},
       EST = PR.estimates || {};
+    const CYR = CTY.length ? (CTY[0].year + '–' + CTY[CTY.length - 1].year) : '2025–2026',
+      CYRN = CTY.length || 2;
     const STOP = R.stop_pct == null ? 15 : R.stop_pct,
       TP = R.tp_pct == null ? 8 : R.tp_pct,
       CAP = R.max_hold_days == null ? 20 : R.max_hold_days,
@@ -2691,12 +2693,12 @@ footer{margin-top:30px}
       'A stock becomes a new call only when the Nifty 50 closes above its ' + MA + '-day average, the stock closes at a new 52-week high, and it is above its own 50-day average. ' +
       'Of the new highs in a day, the one closest to its 52-week high is picked. At most ' + MPD + ' new call a day, and no repeat while a call on the same stock is still open. ' +
       'Exit at a close +' + f1(TP) + '% above entry, or a close ' + f1(STOP) + '% below the highest close since entry, or after ' + CAP + ' trading days. ' +
-      'Backtest 2025–2026, before costs: <b>' + (CTT.calls || 0) + ' calls</b> (' + Math.round((CTT.calls || 0) / 2) + ' a year), ' +
+      'Backtest ' + CYR + ', before costs: <b>' + (CTT.calls || 0) + ' calls</b> (' + Math.round((CTT.calls || 0) / CYRN) + ' a year), ' +
       'average exit <b>' + signed(CTT.avg_pct) + '%</b>, median <b>' + signed(CTT.median_pct) + '%</b>, win rate <b>' + f1(CTT.win_pct) + '%</b>, ' +
       '<b>' + (MST.negative || 0) + '</b> negative months out of ' + (MST.active || 0) + ' active. ' + ytxt + '.</p>' +
       '<p style="margin-top:6px">' + gateLine + '</p>' +
       '<div class="bstats">' +
-        '<div class="bstat"><span>Calls 2025–2026</span><b>' + (CTT.calls || 0) + '</b></div>' +
+        '<div class="bstat"><span>Calls ' + CYR + '</span><b>' + (CTT.calls || 0) + '</b></div>' +
         '<div class="bstat"><span>Average exit</span><b>' + signed(CTT.avg_pct) + '%</b></div>' +
         '<div class="bstat"><span>Median exit</span><b>' + signed(CTT.median_pct) + '%</b></div>' +
         '<div class="bstat"><span>Win rate</span><b>' + f1(CTT.win_pct) + '%</b></div>' +
@@ -2752,7 +2754,7 @@ footer{margin-top:30px}
       '<b>Entry</b> is the latest close. <b>Target</b> is +' + f1(TP) + '% above entry. <b>Stop loss</b> starts ' + f1(STOP) + '% below entry and then trails ' + f1(STOP) + '% under the highest close since the buy. ' +
       '<b>Exit</b> at target, at the stop, or after ' + CAP + ' trading days. ' +
       'Older calls keep the target, stop and day cap saved at tip time; their cards show those saved terms. ' +
-      (EST && EST.n ? '<b>Typical hold</b> comes from past calls in the 2025–2026 test (median ' + EST.hold_med + ' days, middle half ' + EST.hold_lo + '–' + EST.hold_hi + ' days). It is a rough guide, not a promise.' : '');
+      (EST && EST.n ? '<b>Typical hold</b> comes from past calls in the ' + CYR + ' test (median ' + EST.hold_med + ' days, middle half ' + EST.hold_lo + '–' + EST.hold_hi + ' days). It is a rough guide, not a promise.' : '');
     const todayCalls = picks.filter(function(p){ return p.call_today; });
     document.getElementById('prCalls').innerHTML = todayCalls.length
       ? todayCalls.map(function(p, i){
@@ -2937,9 +2939,9 @@ footer{margin-top:30px}
       '<li><b>Pick:</b> of the stocks that trigger on a day, the one closest to its 52-week high becomes the call, if no call on that stock is open. At most ' + MPD + ' new call a day.</li>' +
       '<li><b>Exit:</b> take profit at a close +' + f1(TP) + '% above entry; sell at a close ' + f1(STOP) + '% below the highest close since entry; or sell after ' + CAP + ' trading days. Exits use the close, not the intraday high or low.</li>' +
       '</ol>' +
-      '<h4>Why the change — old ridge gate vs v3 (2025–2026 test, before costs)</h4>' +
+      '<h4>Why the change — old ridge gate (2025–2026) vs v3 (' + CYR + ' test, before costs)</h4>' +
       '<table class="runs"><tr><th>Measure</th><th>Old ridge gate</th><th>v3</th></tr>' +
-      '<tr><td>Calls in 2 years</td><td>190 (95 a year)</td><td><b>' + (CTT.calls || 0) + ' (' + Math.round((CTT.calls || 0) / 2) + ' a year)</b></td></tr>' +
+      '<tr><td>Calls</td><td>190 in 2 years (95 a year)</td><td><b>' + (CTT.calls || 0) + ' in ' + CYRN + ' years (' + Math.round((CTT.calls || 0) / CYRN) + ' a year)</b></td></tr>' +
       '<tr><td>Average exit</td><td>+3.19%</td><td><b>' + signed(CTT.avg_pct) + '%</b></td></tr>' +
       '<tr><td>Median exit</td><td>−3.35%</td><td><b>' + signed(CTT.median_pct) + '%</b></td></tr>' +
       '<tr><td>Win rate</td><td>38.4%</td><td><b>' + f1(CTT.win_pct) + '%</b></td></tr>' +

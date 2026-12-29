@@ -93,13 +93,19 @@ jobs:
             echo "No daily data changes to save."
           else
             git commit -m "Daily refresh ${{ steps.plan.outputs.today }}"
+            pushed=false
             for i in 1 2 3; do
               if git pull --rebase origin "${GITHUB_REF_NAME}" && git push; then
+                pushed=true
                 break
               fi
               git rebase --abort || true
               sleep 10
             done
+            if [ "$pushed" != "true" ]; then
+              echo "::error::git push failed after 3 attempts. Daily state was not saved to GitHub."
+              exit 1
+            fi
           fi
 
       - name: Weekly mode - full screen on Friday, rebuild page
@@ -130,11 +136,17 @@ jobs:
             echo "No data changes to save."
           else
             git commit -m "Refresh ${{ steps.plan.outputs.mode }} ${{ steps.plan.outputs.today }}"
+            pushed=false
             for i in 1 2 3; do
               if git pull --rebase origin "${GITHUB_REF_NAME}" && git push; then
+                pushed=true
                 break
               fi
               git rebase --abort || true
               sleep 10
             done
+            if [ "$pushed" != "true" ]; then
+              echo "::error::git push failed after 3 attempts. Updated state was not saved to GitHub."
+              exit 1
+            fi
           fi

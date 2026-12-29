@@ -698,7 +698,9 @@ def build(refresh=True, verbose=True, rebuild_site=False):
     v3_symbols = _v3_snapshot(cache, as_of, set(big.loc[big["date"] == as_of, "symbol"]), names)
     if verbose and call_test:
         t = call_test["total"]
-        print(f"  v3 calls 2025-2026: {t['calls']} calls, avg {t['avg_pct']}%, "
+        yrs = [y["year"] for y in call_test.get("years", [])]
+        yr_txt = f"{yrs[0]}-{yrs[-1]}" if yrs else "test"
+        print(f"  v3 calls {yr_txt}: {t['calls']} calls, avg {t['avg_pct']}%, "
               f"win {t['win_pct']}%, median {t['median_pct']}%, "
               f"negative months {call_test['month_summary']['negative']}/{call_test['month_summary']['active']}")
     payload = {
