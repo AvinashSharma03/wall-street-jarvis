@@ -3,9 +3,12 @@ name: Daily refresh, weekly screen and Pages deploy
 on:
   schedule:
     # GitHub cron uses UTC. 15:45 IST (UTC+5:30) = 10:15 UTC, Monday to Friday.
-    # GitHub can start cron runs late, or drop them when busy. The extra slots
-    # are backups. Each run first checks state/ci_last_run.txt and stops at
-    # once when today's run (IST date) is already done, so only one run works.
+    # GitHub can start cron runs late, or drop them when busy. These slots are
+    # a fallback: the Windows task on the laptop (register_daily_task.ps1)
+    # starts this workflow on time by API at 15:45 IST. A run after 15:30 IST
+    # skips when state/ci_last_run.txt shows today (IST date), so only one run
+    # does work. A scheduled run that starts before 15:30 IST is a late slot
+    # from the day before; it always skips because today's market is not closed.
     - cron: "15 10 * * 1-5"   # 15:45 IST (main slot)
     - cron: "45 10 * * 1-5"   # 16:15 IST (backup 1)
     - cron: "15 11 * * 1-5"   # 16:45 IST (backup 2)
@@ -48,19 +51,25 @@ jobs:
         run: |
           today=$(TZ=Asia/Kolkata date +%F)
           dow=$(TZ=Asia/Kolkata date +%u)
+          hhmm=$(TZ=Asia/Kolkata date +%H%M)
           mode="${MODE_INPUT:-auto}"
           if [ "$mode" = "auto" ]; then
             if [ "$dow" = "5" ]; then mode=weekly; else mode=daily; fi
           fi
-          # Main slot is 15:45 IST. Only the main slot checks "already done":
-          # a backup slot (16:15, 16:45, 17:45) must still run when the main
-          # slot was late or failed.
-          hhmm=$(TZ=Asia/Kolkata date +%H%M)
+          # A scheduled run can start many hours late. If it starts before
+          # 15:30 IST, today's market is not closed yet: it is a late slot
+          # from the day before. Skip it and do not mark today done.
+          # A run at or after 15:30 IST stops if today is already done
+          # (state/ci_last_run.txt holds today's IST date).
+          # A manual run (workflow_dispatch) never skips.
           skip=false
-          if [ "$EVENT_NAME" = "schedule" ] && [ "$hhmm" -le 1600 ] \
-             && [ -f state/ci_last_run.txt ] \
-             && [ "$(cat state/ci_last_run.txt)" = "$today" ]; then
-            skip=true
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            if [ "$hhmm" -lt 1530 ]; then
+              skip=true
+            elif [ -f state/ci_last_run.txt ] \
+                 && [ "$(cat state/ci_last_run.txt)" = "$today" ]; then
+              skip=true
+            fi
           fi
           echo "IST date: $today, weekday: $dow, time: $hhmm, mode: $mode, skip: $skip"
           echo "today=$today" >> "$GITHUB_OUTPUT"

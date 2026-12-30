@@ -535,8 +535,8 @@ One-time setup (already done for this repo):
 2. In the repo, open Settings > Pages and set Source to **GitHub Actions**.
 3. Open the Actions tab, select "Daily refresh, weekly screen and Pages
 deploy" and click Run workflow to test it once.
-4. When it works, you can disable the local `BuffettSmallCapDaily` task:
-   `Disable-ScheduledTask -TaskName 'BuffettSmallCapDaily'`.
+4. Run `.\register_daily_task.ps1` once. It registers the task
+   `WallStreetJarvisDaily` that starts the cloud run at 15:45 IST.
 
 No repo secrets are needed for Pages. The workflow uses the built-in token.
 
@@ -545,12 +545,19 @@ then run the workflow from the Actions tab to publish at once. The push alone
 does not start a deploy.
 
 Notes: GitHub can start scheduled runs late, or drop them at busy times.
-The workflow has four weekday slots (15:45, 16:15, 16:45 and 17:45 IST).
-After one run finishes, it writes the IST date to `state/ci_last_run.txt`,
-and the later slots see that and stop at once. So only one run does work.
-On Friday the run also does the full weekly screen (`python -m src.main`).
-If all slots fail, open the Actions tab, click "Run workflow" and pick
-`daily` or `weekly`.
+So the run is started on time from the laptop: the Windows task
+`WallStreetJarvisDaily` (made by `register_daily_task.ps1`) runs
+`dispatch_daily.py` every weekday at 15:45 IST, and again at 16:30 IST as a
+backup. The script uses the saved git login to ask the GitHub API to start
+the workflow at once. The laptop must be on and you must be logged in.
+The script does nothing before 15:30 IST or at the weekend. The four GitHub
+cron slots (15:45, 16:15, 16:45 and 17:45 IST) stay as a fallback for when
+the laptop is off. A scheduled run that starts before 15:30 IST is a late
+slot from the day before: it stops and does not mark today done. A run after
+15:30 IST stops at once if `state/ci_last_run.txt` shows today's IST date, so
+only one run does work. On Friday the run also does the full weekly screen
+(`python -m src.main`). If no run happens, open the Actions tab, click
+"Run workflow" and pick `daily` or `weekly`.
 
 The repo tracks `cache/prices_daily.json` (about 21 MB) and the latest news
 caches, so the first push is tens of MB. The local `BuffettSmallCapWeekly`
@@ -561,12 +568,12 @@ Notifications (email / Telegram) are not sent from GitHub. Add `SMTP_*`,
 
 - `BuffettSmallCapWeekly` runs the full weekly screen every Friday at 16:00.
   Test with `Start-ScheduledTask -TaskName 'BuffettSmallCapWeekly'`.
-- `BuffettSmallCapDaily` runs `refresh_daily.bat` every weekday at 15:45
-  (after the 15:30 market close). It downloads fresh daily prices, refreshes
-  the prediction calls and momentum rules, rebuilds `site/`, and runs the
-  optional deploy hook. On market holidays it still runs and republishes the
-  last close. Yahoo may need some minutes after 15:30 to publish the day's
-  final close.
+- `WallStreetJarvisDaily` runs `dispatch_daily.py` every weekday at 15:45 and
+  16:30 (after the 15:30 market close). It starts the cloud workflow at once,
+  so the laptop does not build the page itself. `refresh_daily.bat` still
+  works by hand for a local build. On market holidays the run still happens
+  and republishes the last close. Yahoo may need some minutes after 15:30 to
+  publish the day's final close.
 - GitHub Pages is the only public site. The old Netlify site and the old
   Freebuff site are retired. `src/deploy_netlify.py`, `deploy.json` and
   `deploy/worker.mjs` stay in the repo for history but are not used.

@@ -31,9 +31,18 @@ they do not need the `src.site` step by hand.
 On Friday it also runs the full weekly screen (`src.main`). Pages uses the
 built-in `GITHUB_TOKEN`, so the workflow needs no secrets.
 
+GitHub's own cron is often late or missing. So the Windows task
+`WallStreetJarvisDaily` (registered by `register_daily_task.ps1`) runs
+`dispatch_daily.py` every weekday at 15:45 IST and 16:30 IST. That script
+starts the workflow at once through the GitHub API with the saved git login.
+The GitHub cron slots stay only as a fallback for when the laptop is off.
+The script does nothing before 15:30 IST or on Saturday and Sunday.
+
 The workflow writes the IST date to `state/ci_last_run.txt` after a good run.
-Backup slots stop at once if that file shows today's date. Do not edit or
-commit that file by hand.
+A run after 15:30 IST stops at once if that file shows today's date. A
+scheduled run that starts before 15:30 IST (a late slot from the day before)
+always stops and does not mark today done. Do not edit or commit that file
+by hand.
 
 ## Rules that must not change without a request
 
