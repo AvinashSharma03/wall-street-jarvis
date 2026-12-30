@@ -3,12 +3,14 @@ name: Daily refresh, weekly screen and Pages deploy
 on:
   schedule:
     # GitHub cron uses UTC. 15:45 IST (UTC+5:30) = 10:15 UTC, Monday to Friday.
-    # GitHub can start cron runs late, or drop them when busy. These slots are
-    # a fallback: the Windows task on the laptop (register_daily_task.ps1)
-    # starts this workflow on time by API at 15:45 IST. A run after 15:30 IST
-    # skips when state/ci_last_run.txt shows today (IST date), so only one run
-    # does work. A scheduled run that starts before 15:30 IST is a late slot
-    # from the day before; it always skips because today's market is not closed.
+    # GitHub can start cron runs late, or drop them when busy. So the main
+    # trigger is a remote timer (cron-job.org, see README) that calls the
+    # workflow dispatch API at 15:45 IST and 16:30 IST with source=scheduled.
+    # These GitHub slots stay only as a fallback. A scheduled run after 15:30
+    # IST skips when state/ci_last_run.txt shows today (IST date), so only one
+    # run does work. A scheduled run that starts before 15:30 IST is a late
+    # slot from the day before; it always skips because today's market is not
+    # closed. A manual run (source=manual) never skips.
     - cron: "15 10 * * 1-5"   # 15:45 IST (main slot)
     - cron: "45 10 * * 1-5"   # 16:15 IST (backup 1)
     - cron: "15 11 * * 1-5"   # 16:45 IST (backup 2)
@@ -23,6 +25,13 @@ on:
           - daily
           - weekly
         default: auto
+      source:
+        description: "scheduled = timer call (skips if today is done or before 15:30 IST); manual = always run"
+        type: choice
+        options:
+          - manual
+          - scheduled
+        default: manual
 
 permissions:
   contents: write
@@ -47,6 +56,7 @@ jobs:
         id: plan
         env:
           MODE_INPUT: ${{ github.event.inputs.mode }}
+          SOURCE_INPUT: ${{ github.event.inputs.source }}
           EVENT_NAME: ${{ github.event_name }}
         run: |
           today=$(TZ=Asia/Kolkata date +%F)
@@ -56,14 +66,19 @@ jobs:
           if [ "$mode" = "auto" ]; then
             if [ "$dow" = "5" ]; then mode=weekly; else mode=daily; fi
           fi
-          # A scheduled run can start many hours late. If it starts before
-          # 15:30 IST, today's market is not closed yet: it is a late slot
-          # from the day before. Skip it and do not mark today done.
-          # A run at or after 15:30 IST stops if today is already done
-          # (state/ci_last_run.txt holds today's IST date).
-          # A manual run (workflow_dispatch) never skips.
+          # The remote timer (cron-job.org) and GitHub cron are both
+          # "scheduled" runs. A scheduled run can start late: if it starts
+          # before 15:30 IST, today's market is not closed yet, so it is a
+          # late slot from the day before. Skip it and do not mark today done.
+          # A scheduled run at or after 15:30 IST stops if today is already
+          # done (state/ci_last_run.txt holds today's IST date).
+          # A manual run from the Actions tab (source=manual) never skips.
+          scheduled=false
+          if [ "$EVENT_NAME" = "schedule" ] || [ "$SOURCE_INPUT" = "scheduled" ]; then
+            scheduled=true
+          fi
           skip=false
-          if [ "$EVENT_NAME" = "schedule" ]; then
+          if [ "$scheduled" = "true" ]; then
             if [ "$hhmm" -lt 1530 ]; then
               skip=true
             elif [ -f state/ci_last_run.txt ] \
@@ -71,7 +86,7 @@ jobs:
               skip=true
             fi
           fi
-          echo "IST date: $today, weekday: $dow, time: $hhmm, mode: $mode, skip: $skip"
+          echo "IST date: $today, weekday: $dow, time: $hhmm, mode: $mode, scheduled: $scheduled, skip: $skip"
           echo "today=$today" >> "$GITHUB_OUTPUT"
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           echo "skip=$skip" >> "$GITHUB_OUTPUT"

@@ -515,7 +515,6 @@ about the screen, not proof about the future.
 
 ```powershell
 .\register_task.ps1
-.\register_daily_task.ps1
 ```
 
 ### Run the daily refresh in the cloud (GitHub Actions, laptop can be off)
@@ -535,8 +534,8 @@ One-time setup (already done for this repo):
 2. In the repo, open Settings > Pages and set Source to **GitHub Actions**.
 3. Open the Actions tab, select "Daily refresh, weekly screen and Pages
 deploy" and click Run workflow to test it once.
-4. Run `.\register_daily_task.ps1` once. It registers the task
-   `WallStreetJarvisDaily` that starts the cloud run at 15:45 IST.
+4. Set up the remote timer (cron-job.org) once. See "Start the run on time
+   (remote timer)" below. No laptop and no local task are needed.
 
 No repo secrets are needed for Pages. The workflow uses the built-in token.
 
@@ -544,36 +543,61 @@ After a page code or text change, run `python -m src.site`, push to `main`,
 then run the workflow from the Actions tab to publish at once. The push alone
 does not start a deploy.
 
-Notes: GitHub can start scheduled runs late, or drop them at busy times.
-So the run is started on time from the laptop: the Windows task
-`WallStreetJarvisDaily` (made by `register_daily_task.ps1`) runs
-`dispatch_daily.py` every weekday at 15:45 IST, and again at 16:30 IST as a
-backup. The script uses the saved git login to ask the GitHub API to start
-the workflow at once. The laptop must be on and you must be logged in.
-The script does nothing before 15:30 IST or at the weekend. The four GitHub
-cron slots (15:45, 16:15, 16:45 and 17:45 IST) stay as a fallback for when
-the laptop is off. A scheduled run that starts before 15:30 IST is a late
-slot from the day before: it stops and does not mark today done. A run after
-15:30 IST stops at once if `state/ci_last_run.txt` shows today's IST date, so
-only one run does work. On Friday the run also does the full weekly screen
-(`python -m src.main`). If no run happens, open the Actions tab, click
-"Run workflow" and pick `daily` or `weekly`.
+### Start the run on time (remote timer, no laptop)
+
+GitHub can start scheduled runs late, or drop them at busy times. So a free
+remote timer site, cron-job.org, calls the GitHub API to start the workflow at
+15:45 IST and again at 16:30 IST on weekdays. It runs on the timer site's
+servers, so it works when the laptop is off.
+
+One-time setup:
+1. Make a GitHub token for the timer only: GitHub > Settings > Developer
+   settings > Fine-grained tokens > Generate new token. Give it access to
+   only `wall-street-jarvis`, and set Repository permissions > Actions to
+   Read and write. Copy the token. (A classic token with `workflow` scope
+   also works.)
+2. Make a free account at https://cron-job.org and open Console > Cronjobs >
+   Create cronjob.
+3. Title: `WallStreetJarvis daily`. URL:
+   `https://api.github.com/repos/AvinashSharma03/wall-street-jarvis/actions/workflows/daily-refresh.yml/dispatches`
+4. Method: `POST`. Body (raw JSON):
+   `{"ref":"main","inputs":{"mode":"auto","source":"scheduled"}}`
+5. Headers:
+   - `Authorization: Bearer <your token>`
+   - `Accept: application/vnd.github+json`
+   - `Content-Type: application/json`
+   - `X-GitHub-Api-Version: 2022-11-28`
+   - `User-Agent: wall-street-jarvis-timer`
+6. Schedule: every day, at 10:15 UTC, Monday to Friday (cron `15 10 * * 1-5`
+   with the time zone set to UTC). A good reply is HTTP 204.
+7. Make a second job the same way at 11:00 UTC weekdays (16:30 IST) as the
+   backup, with title `WallStreetJarvis daily backup`.
+
+How the run decides:
+- A `scheduled` run (timer call, or GitHub cron) after 15:30 IST stops at once
+  if `state/ci_last_run.txt` shows today's IST date. So the backup timer job
+  does nothing when the first job worked.
+- A `scheduled` run before 15:30 IST is a late slot from the day before. It
+  stops and does not mark today done.
+- A manual run from the Actions tab (Run workflow, source `manual`) never
+  skips. Use it after a page change, or pick mode `daily` or `weekly`.
+- On Friday the run also does the full weekly screen (`python -m src.main`).
+
+The four GitHub cron slots (15:45, 16:15, 16:45 and 17:45 IST) stay as a
+second fallback after the timer. If the timer fails, open the Actions tab,
+click "Run workflow" and pick `daily` or `weekly`.
 
 The repo tracks `cache/prices_daily.json` (about 21 MB) and the latest news
-caches, so the first push is tens of MB. The local `BuffettSmallCapWeekly`
-task is no longer needed when the cloud run works.
+caches, so the first push is tens of MB.
 
 Notifications (email / Telegram) are not sent from GitHub. Add `SMTP_*`,
 `TELEGRAM_*` and other keys as repo secrets only if you want them.
 
 - `BuffettSmallCapWeekly` runs the full weekly screen every Friday at 16:00.
   Test with `Start-ScheduledTask -TaskName 'BuffettSmallCapWeekly'`.
-- `WallStreetJarvisDaily` runs `dispatch_daily.py` every weekday at 15:45 and
-  16:30 (after the 15:30 market close). It starts the cloud workflow at once,
-  so the laptop does not build the page itself. `refresh_daily.bat` still
-  works by hand for a local build. On market holidays the run still happens
-  and republishes the last close. Yahoo may need some minutes after 15:30 to
-  publish the day's final close.
+- `refresh_daily.bat` still works by hand for a local build. On market
+  holidays the run still happens and republishes the last close. Yahoo may
+  need some minutes after 15:30 to publish the day's final close.
 - GitHub Pages is the only public site. The old Netlify site and the old
   Freebuff site are retired. `src/deploy_netlify.py`, `deploy.json` and
   `deploy/worker.mjs` stay in the repo for history but are not used.
