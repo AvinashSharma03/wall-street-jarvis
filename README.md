@@ -573,6 +573,11 @@ One-time setup:
 7. Make a second job the same way at 11:00 UTC weekdays (16:30 IST) as the
    backup, with title `WallStreetJarvis daily backup`.
 
+Done for this repo: job `9191792` (15:45 IST) and job `9191794` (16:30 IST)
+exist in cron-job.org. Check them in console.cron-job.org > Cronjobs. A test
+run on 30 Dec 2026 got HTTP 204 from GitHub. The API key is in `.env`
+(`CRONJOB_API_KEY`), not in git.
+
 How the run decides:
 - A `scheduled` run (timer call, or GitHub cron) after 15:30 IST stops at once
   if `state/ci_last_run.txt` shows today's IST date. So the backup timer job
