@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-29T12:22:25+05:30",
+ "fetched_at": "2026-12-30T11:40:35+00:00",
  "source": "Yahoo Finance ticker calendar",
  "by_symbol": {
   "SANDUMA": {
@@ -127,7 +127,7 @@
   },
   "MASTEK": {
    "earnings": [
-    "2027-01-19"
+    "2027-01-22"
    ],
    "ex_div": "2026-08-31"
   },
@@ -253,7 +253,7 @@
   },
   "JSWSTEEL": {
    "earnings": [
-    "2027-01-22"
+    "2027-01-29"
    ],
    "ex_div": "2026-07-07"
   },
