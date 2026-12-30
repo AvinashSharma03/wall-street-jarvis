@@ -1347,8 +1347,9 @@ footer{margin-top:30px}
 
   <section>
     <h2 class="sec">The gems this week (Buffett score) <span class="count" id="gemCount"></span></h2>
-    <p class="lede">The highest-scoring small and micro cap names, alerts first. Click any card for the
-      parameter-by-parameter score build-up, the owner tests, the gates and the company's news.</p>
+    <p class="lede">The highest-scoring small and micro cap names, in the same score order as the
+      ranking. A gold badge marks this week's research alert: a name that passed the hard filters and at least
+      one alert rule. An alert is a research lead, not a buy call.</p>
     <div class="cards" id="gemCards"></div>
   </section>
 
@@ -2017,8 +2018,6 @@ footer{margin-top:30px}
   // TAB 1: SMALL & MICRO GEMS
   // ============================================================
   const gemSorted = GEMS.slice().sort(function(a,b){
-    const aa = ALERT.has(a.symbol) ? 1 : 0, bb = ALERT.has(b.symbol) ? 1 : 0;
-    if (aa !== bb) return bb - aa;
     return (b.composite||0) - (a.composite||0);
   });
   const gemAlerts = GEMS.filter(r => ALERT.has(r.symbol));
@@ -2034,8 +2033,8 @@ footer{margin-top:30px}
     '<div class="hstat"><b>' + gemAlerts.length + '</b>research alerts this week</div>' +
     (gemTopAll ? '<div class="hstat"><b>' + esc(gemTopAll.symbol) + ' · ' + f1(gemTopAll.composite) + '</b>highest score in this group</div>' : '') +
     (gemAlertTop ? '<div class="hstat"><b>' + esc(gemAlertTop.symbol) + ' · ' + f1(gemAlertTop.composite) + '</b>highest-scoring alert</div>' : '');
-  document.getElementById('gemPick').innerHTML = heroPickHTML(gemAlertTop || gemTop,
-    {label: gemAlertTop ? 'Highest-scoring alert' : 'Highest score in this group'});
+  document.getElementById('gemPick').innerHTML = heroPickHTML(gemTop,
+    {label: 'Highest score in this group'});
 
   // gems table (old global renderer, restricted to small + micro)
   const COLS = [
