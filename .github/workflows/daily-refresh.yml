@@ -52,12 +52,17 @@ jobs:
           if [ "$mode" = "auto" ]; then
             if [ "$dow" = "5" ]; then mode=weekly; else mode=daily; fi
           fi
+          # Main slot is 15:45 IST. Only the main slot checks "already done":
+          # a backup slot (16:15, 16:45, 17:45) must still run when the main
+          # slot was late or failed.
+          hhmm=$(TZ=Asia/Kolkata date +%H%M)
           skip=false
-          if [ "$EVENT_NAME" = "schedule" ] && [ -f state/ci_last_run.txt ] \
+          if [ "$EVENT_NAME" = "schedule" ] && [ "$hhmm" -le 1600 ] \
+             && [ -f state/ci_last_run.txt ] \
              && [ "$(cat state/ci_last_run.txt)" = "$today" ]; then
             skip=true
           fi
-          echo "IST date: $today, weekday: $dow, mode: $mode, skip: $skip"
+          echo "IST date: $today, weekday: $dow, time: $hhmm, mode: $mode, skip: $skip"
           echo "today=$today" >> "$GITHUB_OUTPUT"
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           echo "skip=$skip" >> "$GITHUB_OUTPUT"

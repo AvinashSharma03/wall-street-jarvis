@@ -248,7 +248,8 @@ PREDICT_STOP_PCT = 8.0          # old ridge test stop (kept for reference)
 #
 # Tested 2025-2026, before costs: 246 calls, avg +2.8%, median +6.4%, win 68.3%,
 # worst -21.9%, 2 negative months out of 20 active. Also positive in 2024:
-# 182 calls, avg +2.6%, win 69.8% (long-history check, 2026-12-24 data). The old ridge gate on the same 2025-2026
+# 182 calls, avg +2.6%, win 69.8% (long-history check, 2026-12-24 data). The old
+# ridge gate on the same 2025-2026
 # window: 185 calls, avg +3.2%, win 36.8%, median -3.5%, 6 negative months out
 # of 22 active. Settings were chosen on the same years, so expect less live.
 PREDICT_CALL_MARKET_MA = 50     # Nifty 50 must close above this many-day average
