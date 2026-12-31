@@ -269,8 +269,37 @@ def main(argv=None):
         print(f"  {len(skipped)} calls, avg {np.mean(sr):+.2f}%, win "
               f"{100.0 * sum(1 for x in sr if x > 0) / len(sr):.1f}%")
 
+    # ---- gap limit sweep, overall and split 2025 vs 2026 ----
+    limits = [None, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0]
+    sweep = []
+    print("\n== gap-limit sweep (skip call if next open is more than limit % above tip close) ==")
+    print("  limit | calls |  avg   | median |  win  | 2025: n, avg, win | 2026: n, avg, win | worst")
+    for lim in limits:
+        rr = rows_open if lim is None else next_open_calls(
+            big, cal, cal_idx, close_arr, opens, start, end,
+            max_gap_pct=lim, gap_fill=False)
+        rets = [r["ret_pct"] for r in rr]
+        def ys(y):
+            g = [r["ret_pct"] for r in rr if r["date"][:4] == y]
+            return (len(g), float(np.mean(g)) if g else float("nan"),
+                    100.0 * sum(1 for x in g if x > 0) / len(g) if g else float("nan"))
+        a, b = ys("2025"), ys("2026")
+        row = {"limit": lim, "calls": len(rr),
+               "avg_pct": round(float(np.mean(rets)), 2),
+               "median_pct": round(float(np.median(rets)), 2),
+               "win_pct": round(100.0 * sum(1 for x in rets if x > 0) / len(rets), 1),
+               "worst_pct": round(float(min(rets)), 1),
+               "y2025": {"calls": a[0], "avg_pct": round(a[1], 2), "win_pct": round(a[2], 1)},
+               "y2026": {"calls": b[0], "avg_pct": round(b[1], 2), "win_pct": round(b[2], 1)}}
+        sweep.append(row)
+        lab = "none " if lim is None else f">{lim:g}% "
+        print(f"  {lab:>5} | {row['calls']:>5} | {row['avg_pct']:+5.2f}% | {row['median_pct']:+5.2f}% | "
+              f"{row['win_pct']:>4.1f}% | {a[0]:>3}, {a[1]:+5.2f}%, {a[2]:>4.1f}% | "
+              f"{b[0]:>3}, {b[1]:+5.2f}%, {b[2]:>4.1f}% | {row['worst_pct']:+5.1f}%")
+
     out = {"close": s_close, "next_open": s_open,
            "next_open_gap3": s_filt, "next_open_gap3_fill": s_fill,
+           "gap_sweep": sweep,
            "gap_avg_pct": round(float(np.mean(gaps)), 2),
            "summary": s_filt}
     with open(os.path.join(config.CACHE_DIR, "next_open_test.json"), "w", encoding="utf-8") as f:
