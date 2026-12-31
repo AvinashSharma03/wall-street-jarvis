@@ -1113,6 +1113,11 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
 #eventsTable td,#eventsTable th{white-space:nowrap}
 .controls select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:12.5px;color:var(--ink);max-width:190px}
 .tip-hist .chartwrap{margin:6px 0 8px;padding:7px 7px 4px;position:relative}
+.rf-in{width:80px;font:600 12px/1.3 var(--sans);padding:3px 5px;border:1px solid var(--line);border-radius:4px;text-align:right;background:#fff;color:#0c1210}
+.rf-in:focus{outline:2px solid #b9d5c8;outline-offset:1px}
+.rftools{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.rfbtn{display:inline-block;font:650 12px/1.4 var(--sans);color:#0a3a2b;background:#e7f1ec;border:1px solid #b9d5c8;border-radius:6px;padding:4px 10px;cursor:pointer}
+.rfbtn:hover{background:#d9ebe2}
 .ctip{position:absolute;top:8px;pointer-events:none;background:#0c1210;color:#fff;border-radius:6px;padding:5px 8px;font:600 11px/1.45 var(--sans);white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:2}
 .ctip small{display:block;font-weight:500;color:#b9d3c7;font-size:10px}
 .chov{pointer-events:none}
@@ -1461,6 +1466,12 @@ footer{margin-top:30px}
     <div id="prCallStats"></div>
     <div class="tablewrap" style="max-height:520px"><table class="picktable" id="prCallLog"></table></div>
     <p class="pfnote">Returns are per call, from the tip-day close, before costs. Open calls show the latest close and the trailing stop now. Closed calls show the exit price and the reason. Calls are never deleted; the log keeps growing. Target is fixed at tip time. Typical hold is a rough guide from past calls, not a promise.</p>
+    <h4 class="sub4">Your real fills — your prices vs the model</h4>
+    <p class="lede">Write the price you really paid the next morning and the price you really sold at. Your numbers stay in this browser only and are never sent anywhere. The model column is the v3 return from the tip-day close on the same call; the difference shows what the next-open entry and your own timing cost or added.</p>
+    <div id="prRealStats"></div>
+    <div class="tablewrap" style="max-height:360px"><table class="picktable" id="prRealFills"></table></div>
+    <div class="rftools"><button type="button" class="rfbtn" id="rfExport">Export fills</button><label class="rfbtn" for="rfImport">Import fills</label><input type="file" id="rfImport" accept="application/json,.json" hidden><button type="button" class="rfbtn" id="rfClear">Clear all</button></div>
+    <p class="pfnote">Each field saves as you type. If you have not entered a sell price, an open call is valued at the latest close and a closed call at the model exit price; those rows show ≈. Export saves your fills to a file so you can keep a backup or move them to another device.</p>
     <h4 class="sub4">Tip history — entry to now, day by day</h4>
     <p class="lede">Each tip opens to show its price path from entry to now, the highest close and the exit or latest price. Hover over the line to see the date, close, change from entry and any note.</p>
     <div id="prCallHistory"></div>
@@ -2846,6 +2857,116 @@ footer{margin-top:30px}
             '<td>' + stChip(c) + '</td></tr>';
         }).join('')
       : '';
+    // ---- your real fills: saved in this browser only (localStorage) ----
+    const RF_KEY = 'wsj_real_fills_v1';
+    let RF = {};
+    try { RF = JSON.parse(localStorage.getItem(RF_KEY) || '{}') || {}; } catch(e) { RF = {}; }
+    const rfKey = function(c){ return (c.tip_date || c.entry_date || '') + '|' + c.symbol; };
+    const rfSave = function(){ try { localStorage.setItem(RF_KEY, JSON.stringify(RF)); } catch(e){} };
+    const rfNum = function(v){ const x = parseFloat(v); return (x === x && x > 0) ? x : null; };
+    function rfCalc(c){
+      const r = RF[rfKey(c)] || {};
+      const buy = rfNum(r.buy), sell = rfNum(r.sell);
+      let mine = null, est = false;
+      if (buy) {
+        if (sell) mine = 100 * (sell / buy - 1);
+        else if (c.last_price) { mine = 100 * (c.last_price / buy - 1); est = true; }
+      }
+      return { buy: buy, sell: sell, mine: mine, est: est };
+    }
+    function rfRow(c){
+      const k = rfKey(c), x = rfCalc(c), mret = c.ret_pct;
+      const mineCls = x.mine == null ? '' : (x.mine >= 0 ? 'pos' : 'neg');
+      const diff = (x.mine != null && mret != null) ? x.mine - mret : null;
+      const estNote = x.est ? (c.status === 'closed' ? 'No sell price entered: valued at the model exit price' : 'No sell price yet: valued at the latest close') : '';
+      return '<tr data-rk="' + esc(k) + '">' +
+        '<td><b>' + esc(c.symbol) + '</b> <span class="muted" style="font-size:10.5px">' + esc(c.tip_date || '') + '</span>' + (c.status === 'closed' ? ' ' + stChip(c) : '') + '</td>' +
+        '<td>₹' + f2(c.entry_price) + '</td>' +
+        '<td><input class="rf-in" type="number" step="0.01" min="0" inputmode="decimal" placeholder="buy ₹" data-rf="buy" value="' + (x.buy != null ? x.buy : '') + '"></td>' +
+        '<td><input class="rf-in" type="number" step="0.01" min="0" inputmode="decimal" placeholder="sell ₹" data-rf="sell" value="' + (x.sell != null ? x.sell : '') + '"></td>' +
+        '<td class="' + ((mret || 0) >= 0 ? 'pos' : 'neg') + '"><b>' + signed(mret) + '%</b></td>' +
+        '<td class="' + mineCls + '" data-rf="mine"' + (estNote ? ' title="' + estNote + '"' : '') + '>' + (x.mine == null ? '—' : (x.est ? '≈' : '') + '<b>' + signed(x.mine) + '%</b>') + '</td>' +
+        '<td data-rf="diff">' + (diff == null ? '—' : signed(diff) + '%') + '</td></tr>';
+    }
+    function rfStats(){
+      const rows = CL.map(function(c){ return { c: c, x: rfCalc(c) }; }).filter(function(o){ return o.x.buy; });
+      if (!rows.length) return '<p class="pfnote" style="margin:8px 0 0">No real fills yet. Type your buy price in the table below to start tracking.</p>';
+      const mine = rows.filter(function(o){ return o.x.mine != null; });
+      if (!mine.length) return '<p class="pfnote" style="margin:8px 0 0">Buy price saved for ' + rows.length + ' call' + (rows.length === 1 ? '' : 's') + '. Add a sell price (or wait for an exit) to see your return.</p>';
+      const avg = function(a){ return a.reduce(function(s, v){ return s + v; }, 0) / a.length; };
+      const myRet = mine.map(function(o){ return o.x.mine; }), mdRet = mine.map(function(o){ return o.c.ret_pct || 0; });
+      const myAvg = avg(myRet), mdAvg = avg(mdRet), diff = myAvg - mdAvg;
+      const win = 100 * myRet.filter(function(v){ return v > 0; }).length / myRet.length;
+      const est = mine.filter(function(o){ return o.x.est; }).length;
+      return '<div class="pfstats">' +
+        statBox('Your calls', mine.length, rows.length > mine.length ? (rows.length - mine.length) + ' more with a buy price' : 'with a buy price') +
+        statBox('Your avg return', signed(myAvg) + '%', 'win ' + f1(win) + '%', myAvg >= 0 ? 'pos' : 'neg') +
+        statBox('Model avg, same calls', signed(mdAvg) + '%', 'from the tip-day close', mdAvg >= 0 ? 'pos' : 'neg') +
+        statBox('Difference', signed(diff) + '%', 'your fill minus model', diff >= 0 ? 'pos' : 'neg') +
+        '</div>' +
+        (est ? '<p class="pfnote" style="margin:6px 0 0">≈ marks ' + est + ' call' + (est === 1 ? '' : 's') + ' with no sell price, valued at the latest close or the model exit price. Nothing leaves this browser.</p>' : '');
+    }
+    (function(){
+      const host = document.getElementById('prRealFills'), stats = document.getElementById('prRealStats');
+      if (!host || !stats) return;
+      function paintAll(){
+        host.innerHTML = CL.length ? '<tr><th>Call</th><th>Model entry ₹</th><th>My buy ₹</th><th>My sell ₹</th><th>Model return</th><th>Your return</th><th>Diff</th></tr>' + CL.map(rfRow).join('') : '';
+        stats.innerHTML = rfStats();
+      }
+      paintAll();
+      host.addEventListener('input', function(ev){
+        const inp = ev.target.closest('input[data-rf]');
+        if (!inp) return;
+        const tr = inp.closest('tr[data-rk]'), k = tr.getAttribute('data-rk');
+        const cur = RF[k] || {};
+        cur[inp.getAttribute('data-rf')] = inp.value;
+        if (!String(cur.buy || '') && !String(cur.sell || '')) delete RF[k]; else RF[k] = cur;
+        rfSave();
+        const c = CL.find(function(x){ return rfKey(x) === k; });
+        if (!c) return;
+        const x = rfCalc(c);
+        const mineCell = tr.querySelector('[data-rf="mine"]'), diffCell = tr.querySelector('[data-rf="diff"]');
+        if (mineCell) {
+          mineCell.className = x.mine == null ? '' : (x.mine >= 0 ? 'pos' : 'neg');
+          mineCell.innerHTML = x.mine == null ? '—' : (x.est ? '≈' : '') + '<b>' + signed(x.mine) + '%</b>';
+          mineCell.title = x.est ? (c.status === 'closed' ? 'No sell price entered: valued at the model exit price' : 'No sell price yet: valued at the latest close') : '';
+        }
+        const dif = (x.mine != null && c.ret_pct != null) ? x.mine - c.ret_pct : null;
+        if (diffCell) diffCell.textContent = dif == null ? '—' : signed(dif) + '%';
+        stats.innerHTML = rfStats();
+      });
+      const exp = document.getElementById('rfExport');
+      if (exp) exp.addEventListener('click', function(){
+        const blob = new Blob([JSON.stringify({ version: 1, saved_at: new Date().toISOString(), fills: RF }, null, 1)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = 'wall-street-jarvis-real-fills.json';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+      });
+      const imp = document.getElementById('rfImport');
+      if (imp) imp.addEventListener('change', function(){
+        const f = imp.files && imp.files[0]; if (!f) return;
+        const rd = new FileReader();
+        rd.onload = function(){
+          try {
+            const j = JSON.parse(String(rd.result));
+            const fills = j && j.fills ? j.fills : j;
+            if (!fills || typeof fills !== 'object') throw new Error('bad file');
+            const n = Object.keys(fills).length;
+            Object.keys(fills).forEach(function(k){ const v = fills[k] || {}; RF[k] = { buy: v.buy || '', sell: v.sell || '' }; });
+            rfSave(); paintAll();
+            alert('Fills imported for ' + n + ' call' + (n === 1 ? '' : 's') + '. Nothing was sent anywhere.');
+          } catch(e){ alert('Could not read this file. Use a file made by Export fills.'); }
+          imp.value = '';
+        };
+        rd.readAsText(f);
+      });
+      const clr = document.getElementById('rfClear');
+      if (clr) clr.addEventListener('click', function(){
+        if (!Object.keys(RF).length) return;
+        if (confirm('Delete all your saved real fills from this browser?')) { RF = {}; rfSave(); paintAll(); }
+      });
+    })();
     function callChart(c){
       const hist = (c.history && c.history.length) ? c.history : [[c.entry_date || c.tip_date, c.entry_price, 0]];
       if (hist.length < 2) return '';
