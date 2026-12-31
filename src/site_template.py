@@ -1112,7 +1112,12 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
 #gemTable td[data-k="label"],#bigTable td[data-k="label"]{min-width:150px;padding-right:10px}
 #eventsTable td,#eventsTable th{white-space:nowrap}
 .controls select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:12.5px;color:var(--ink);max-width:190px}
-.tip-hist .chartwrap{margin:8px 0 10px}
+.tip-hist .chartwrap{margin:6px 0 8px;padding:7px 7px 4px}
+.callgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;margin:10px 0}
+.callgrid .tip-hist{margin:0;min-width:0}
+.callgrid .pflegend{font-size:10.5px;gap:4px 10px;padding:2px 4px 0}
+.callgrid .tip-hist .chartwrap svg{max-height:190px}
+@media(max-width:760px){.callgrid{grid-template-columns:1fr}}
 .askbox{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:6px;background:#fbfdfb}
 .askbtns{display:flex;flex-wrap:wrap;gap:6px}
 .askbtns .clrbtn.on{background:#e7f1ec;border-color:#9fc9b4;color:#0a3a2b}
@@ -2880,7 +2885,7 @@ footer{margin-top:30px}
     }
     const histHost = document.getElementById('prCallHistory');
     if (histHost) {
-      histHost.innerHTML = CL.length ? CL.map(function(c){
+      histHost.innerHTML = CL.length ? '<div class="callgrid">' + CL.map(function(c){
         const hist = (c.history && c.history.length) ? c.history : [[c.entry_date || c.tip_date, c.entry_price, 0]];
         const peak = c.peak != null ? c.peak : c.entry_price;
         const rows = hist.map(function(h){
@@ -2896,7 +2901,7 @@ footer{margin-top:30px}
           ' · now ₹' + f2(c.last_price) + ' · <span class="' + ((c.ret_pct || 0) >= 0 ? 'pos' : 'neg') + '">' + signed(c.ret_pct) + '%</span> ' + stChip(c) + '</summary>' +
           callChart(c) +
           '<div class="tip-hist-table"><table><tr><th>Date</th><th>Close ₹</th><th>Change from entry</th><th>Note</th></tr>' + rows + '</table></div></details>';
-      }).join('') : '<div class="emptybox">No tips yet.</div>';
+      }).join('') + '</div>' : '<div class="emptybox">No tips yet.</div>';
     }
 
     if (CTT.calls) {
