@@ -111,8 +111,14 @@ def fetch_opens(refresh=False, verbose=True):
 # --------------------------------------------------------------------------- #
 # next-open backtest
 # --------------------------------------------------------------------------- #
-def next_open_calls(big, cal, cal_idx, close_arr, opens, start, end):
-    """Same signals as v3, but buy at the next day's open and exit on closes."""
+def next_open_calls(big, cal, cal_idx, close_arr, opens, start, end,
+                    max_gap_pct=None, gap_fill=False):
+    """Same signals as v3, but buy at the next day's open and exit on closes.
+
+    max_gap_pct: skip a call when the next open is more than this % above the
+    tip-day close. gap_fill=False: the day then has no call. gap_fill=True: try
+    the next stock on that day's candidate list instead.
+    """
     by = pr._v3_candidates(big, start, end)
     max_day = int(config.PREDICT_CALL_MAX_PER_DAY)
     stop = config.PREDICT_CALL_STOP_PCT / 100.0
@@ -142,6 +148,10 @@ def next_open_calls(big, cal, cal_idx, close_arr, opens, start, end):
             if entry is None or not (entry > 0):
                 continue
             gap = 100.0 * (entry / tip_close - 1.0)
+            if max_gap_pct is not None and gap > max_gap_pct:
+                if not gap_fill:
+                    break  # the day's call is skipped
+                continue  # try the next candidate for the same day
             peak = entry
             exitp = days = exit_date = reason = None
             for j in range(j0, len(cal)):
@@ -224,9 +234,15 @@ def main(argv=None):
 
     rows_close = pr._v3_calls(big, cal, cal_idx, close_arr, start, end)
     rows_open = next_open_calls(big, cal, cal_idx, close_arr, opens, start, end)
+    rows_filt = next_open_calls(big, cal, cal_idx, close_arr, opens, start, end,
+                                max_gap_pct=3.0, gap_fill=False)
+    rows_fill = next_open_calls(big, cal, cal_idx, close_arr, opens, start, end,
+                                max_gap_pct=3.0, gap_fill=True)
 
     s_close = summarize(rows_close, "v3 current: entry at tip-day close")
     s_open = summarize(rows_open, "v3 next-open: entry at next day's open")
+    s_filt = summarize(rows_filt, "next-open + skip call if gap > +3% (day skipped)")
+    s_fill = summarize(rows_fill, "next-open + gap > +3%: try next candidate that day")
 
     gaps = [r["gap_pct"] for r in rows_open]
     gaps_up = [g for g in gaps if g > 0]
@@ -242,11 +258,24 @@ def main(argv=None):
         print(f"  {k}: {s_open[k]:+.2f} vs {s_close[k]:+.2f} -> "
               f"{s_open[k] - s_close[k]:+.2f}")
 
+    print("\n== gap > +3% filter: difference (filtered minus plain next-open) ==")
+    for k in ("calls", "avg_pct", "median_pct", "win_pct", "avg_days", "worst_pct"):
+        print(f"  {k}: {s_filt[k]} vs {s_open[k]}")
+
+    skipped = [r for r in rows_open if r["gap_pct"] > 3.0]
+    if skipped:
+        sr = [r["ret_pct"] for r in skipped]
+        print(f"\n== calls skipped by the filter (plain next-open) ==")
+        print(f"  {len(skipped)} calls, avg {np.mean(sr):+.2f}%, win "
+              f"{100.0 * sum(1 for x in sr if x > 0) / len(sr):.1f}%")
+
     out = {"close": s_close, "next_open": s_open,
+           "next_open_gap3": s_filt, "next_open_gap3_fill": s_fill,
            "gap_avg_pct": round(float(np.mean(gaps)), 2),
-           "summary": s_open}
+           "summary": s_filt}
     with open(os.path.join(config.CACHE_DIR, "next_open_test.json"), "w", encoding="utf-8") as f:
-        json.dump({"summary": out, "rows": rows_open}, f, separators=(",", ":"))
+        json.dump({"summary": out, "rows": rows_open, "rows_gap3": rows_filt,
+                   "rows_gap3_fill": rows_fill}, f, separators=(",", ":"))
     return 0
 
 
