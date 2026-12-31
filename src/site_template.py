@@ -1467,11 +1467,11 @@ footer{margin-top:30px}
     <div class="tablewrap" style="max-height:520px"><table class="picktable" id="prCallLog"></table></div>
     <p class="pfnote">Returns are per call, from the tip-day close, before costs. Open calls show the latest close and the trailing stop now. Closed calls show the exit price and the reason. Calls are never deleted; the log keeps growing. Target is fixed at tip time. Typical hold is a rough guide from past calls, not a promise.</p>
     <h4 class="sub4">Your real fills — your prices vs the model</h4>
-    <p class="lede">For each call you actually traded, type your net return % (plus or minus, after costs) in the box. The model column is the v3 return from the tip-day close on the same call; the difference shows what your real entry, exit and costs cost or added. Your entries stay in this browser only and are never sent anywhere.</p>
+    <p class="lede">For each call you actually traded, type your net return % (plus or minus, after costs) in the box. The model column is the v3 return from the tip-day close on the same call; the difference shows what your real entry, exit and costs cost or added. Your entries are saved in this browser and in a small cloud table (Baserow), so the same entries show on any device. Because the page has no server, the table token is in the page code; keep this table for returns only.</p>
     <div id="prRealStats"></div>
     <div class="tablewrap" style="max-height:360px"><table class="picktable" id="prRealFills"></table></div>
-    <div class="rftools"><button type="button" class="rfbtn" id="rfExport">Export fills</button><label class="rfbtn" for="rfImport">Import fills</label><input type="file" id="rfImport" accept="application/json,.json" hidden><button type="button" class="rfbtn" id="rfClear">Clear all</button></div>
-    <p class="pfnote">Each box saves as you type. Write the return as a number: for example +5.2 or -2.4 (a % sign is fine). Empty rows are ignored. Export saves your entries to a file for a backup or to move them to another device.</p>
+    <div class="rftools"><button type="button" class="rfbtn" id="rfExport">Export fills</button><label class="rfbtn" for="rfImport">Import fills</label><input type="file" id="rfImport" accept="application/json,.json" hidden><button type="button" class="rfbtn" id="rfClear">Clear all</button><span id="rfSync" class="muted" style="font-size:11px;align-self:center"></span></div>
+    <p class="pfnote">Each box saves as you type: first in this browser, then to the cloud table. Write the return as a number: for example +5.2 or -2.4 (a % sign is fine). Empty rows are ignored. If a cloud save fails, your entry stays in this browser and the status text says so. Export saves your entries to a file for a backup.</p>
     <h4 class="sub4">Tip history — entry to now, day by day</h4>
     <p class="lede">Each tip opens to show its price path from entry to now, the highest close and the exit or latest price. Hover over the line to see the date, close, change from entry and any note.</p>
     <div id="prCallHistory"></div>
@@ -2857,10 +2857,15 @@ footer{margin-top:30px}
             '<td>' + stChip(c) + '</td></tr>';
         }).join('')
       : '';
-    // ---- your real fills: your net return per call, saved in this browser only ----
+    // ---- your real fills: your net return per call, in this browser and in a Baserow table ----
     const RF_KEY = 'wsj_real_fills_v1';
+    const RF_CLOUD = {
+      api: 'https://api.baserow.io/api/database/rows/table/1417872/',
+      token: 'VRB5Y4ZjKG1HJf6GmWZbfmH7roam1HIX'
+    };
     let RF = {};
     try { RF = JSON.parse(localStorage.getItem(RF_KEY) || '{}') || {}; } catch(e) { RF = {}; }
+    Object.keys(RF).forEach(function(k){ if (!RF[k] || RF[k].ret == null) delete RF[k]; });
     const rfKey = function(c){ return (c.tip_date || c.entry_date || '') + '|' + c.symbol; };
     const rfSave = function(){ try { localStorage.setItem(RF_KEY, JSON.stringify(RF)); } catch(e){} };
     const rfNum = function(v){
@@ -2870,6 +2875,7 @@ footer{margin-top:30px}
       const x = parseFloat(s0);
       return x === x ? x : null;
     };
+    const rfTrim = function(v){ const x = parseFloat(v); return x === x ? String(x) : ''; };
     function rfRow(c){
       const k = rfKey(c), r = RF[k] || {}, mine = rfNum(r.ret), mret = c.ret_pct;
       const diff = (mine != null && mret != null) ? mine - mret : null;
@@ -2894,34 +2900,111 @@ footer{margin-top:30px}
         statBox('Your avg return', signed(myAvg) + '%', 'win ' + f1(win) + '%', myAvg >= 0 ? 'pos' : 'neg') +
         statBox('Model avg, same calls', signed(mdAvg) + '%', 'from the tip-day close', mdAvg >= 0 ? 'pos' : 'neg') +
         statBox('Difference', signed(diff) + '%', 'your return minus model', diff >= 0 ? 'pos' : 'neg') +
-        '</div>' + badNote + '<p class="pfnote" style="margin:6px 0 0">Nothing leaves this browser.</p>';
+        '</div>' + badNote + '<p class="pfnote" style="margin:6px 0 0">Saved in this browser and in the cloud table.</p>';
     }
     (function(){
       const host = document.getElementById('prRealFills'), stats = document.getElementById('prRealStats');
       if (!host || !stats) return;
+      const setStatus = function(t){ const el = document.getElementById('rfSync'); if (el) el.textContent = t; };
       function paintAll(){
         host.innerHTML = CL.length ? '<tr><th>Call</th><th>Model return</th><th>My net return %</th><th>Diff</th></tr>' + CL.map(rfRow).join('') : '';
         stats.innerHTML = rfStats();
       }
+      const hdr = function(json){
+        const h = { 'Authorization': 'Token ' + RF_CLOUD.token };
+        if (json) h['Content-Type'] = 'application/json';
+        return h;
+      };
+      const cloudFind = async function(k){
+        const u = RF_CLOUD.api + '?user_field_names=true&size=1&filter__call_key__equal=' + encodeURIComponent(k);
+        const r = await fetch(u, { headers: hdr(false) });
+        if (!r.ok) throw new Error('find HTTP ' + r.status);
+        const j = await r.json();
+        return (j.results && j.results[0]) || null;
+      };
+      const cloudPush = async function(k){
+        const e = RF[k];
+        const row = await cloudFind(k);
+        if (!e) {
+          if (row) {
+            const r = await fetch(RF_CLOUD.api + row.id + '/', { method: 'DELETE', headers: hdr(false) });
+            if (!r.ok && r.status !== 404) throw new Error('delete HTTP ' + r.status);
+          }
+          return;
+        }
+        const val = rfNum(e.ret);
+        if (val == null) return; // text that is not a number: keep local only
+        const parts = k.split('|');
+        const body = { call_key: k, symbol: parts[1] || '', tip_date: parts[0] || '', net_return: val, updated_at: e.at || new Date().toISOString() };
+        const r = row
+          ? await fetch(RF_CLOUD.api + row.id + '/?user_field_names=true', { method: 'PATCH', headers: hdr(true), body: JSON.stringify(body) })
+          : await fetch(RF_CLOUD.api + '?user_field_names=true', { method: 'POST', headers: hdr(true), body: JSON.stringify(body) });
+        if (!r.ok) throw new Error('save HTTP ' + r.status);
+      };
+      let queue = Promise.resolve();
+      const pushLater = function(k, delay){
+        queue = queue.then(function(){ return cloudPush(k); })
+          .then(function(){ setStatus('Saved to cloud ✓ ' + new Date().toLocaleTimeString()); })
+          .catch(function(err){ setStatus('Cloud save failed (' + err.message + '). Entry kept in this browser.'); });
+      };
+      const timers = {};
+      const pushDebounced = function(k){
+        clearTimeout(timers[k]);
+        timers[k] = setTimeout(function(){ pushLater(k); }, 800);
+      };
+      const pull = async function(){
+        setStatus('Loading cloud entries…');
+        try {
+          let u = RF_CLOUD.api + '?user_field_names=true&size=200', rows = [];
+          while (u) {
+            const r = await fetch(u, { headers: hdr(false) });
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            const j = await r.json();
+            rows = rows.concat(j.results || []);
+            u = j.next;
+          }
+          let changed = false;
+          rows.forEach(function(row){
+            const k = row.call_key;
+            if (!k || row.net_return == null) return;
+            const at = row.updated_at || '';
+            if (!RF[k] || String(RF[k].at || '') < String(at)) {
+              RF[k] = { ret: rfTrim(row.net_return), at: at };
+              changed = true;
+            }
+          });
+          if (changed) rfSave();
+          setStatus('Cloud connected ✓ ' + rows.length + ' row' + (rows.length === 1 ? '' : 's'));
+          return changed;
+        } catch(err){
+          setStatus('Cloud not reachable (' + err.message + '). Entries stay in this browser.');
+          return false;
+        }
+      };
       paintAll();
+      pull().then(function(ch){ if (ch) paintAll(); });
       host.addEventListener('input', function(ev){
         const inp = ev.target.closest('input[data-rf]');
         if (!inp) return;
         const tr = inp.closest('tr[data-rk]'), k = tr.getAttribute('data-rk');
         const cur = RF[k] || {};
         cur.ret = inp.value;
+        cur.at = new Date().toISOString();
         if (!String(cur.ret || '').trim()) delete RF[k]; else RF[k] = cur;
         rfSave();
         const c = CL.find(function(x){ return rfKey(x) === k; });
-        if (!c) return;
-        const mine = rfNum(cur.ret), mret = c.ret_pct;
-        const diff = (mine != null && mret != null) ? mine - mret : null;
-        const dc = tr.querySelector('[data-rf="diff"]');
-        if (dc) {
-          dc.className = diff == null ? '' : (diff >= 0 ? 'pos' : 'neg');
-          dc.innerHTML = diff == null ? '—' : '<b>' + signed(diff) + '%</b>';
+        if (c) {
+          const mine = rfNum(cur.ret), mret = c.ret_pct;
+          const diff = (mine != null && mret != null) ? mine - mret : null;
+          const dc = tr.querySelector('[data-rf="diff"]');
+          if (dc) {
+            dc.className = diff == null ? '' : (diff >= 0 ? 'pos' : 'neg');
+            dc.innerHTML = diff == null ? '—' : '<b>' + signed(diff) + '%</b>';
+          }
         }
         stats.innerHTML = rfStats();
+        setStatus('Saving…');
+        pushDebounced(k);
       });
       const exp = document.getElementById('rfExport');
       if (exp) exp.addEventListener('click', function(){
@@ -2940,10 +3023,12 @@ footer{margin-top:30px}
             const j = JSON.parse(String(rd.result));
             const fills = j && j.fills ? j.fills : j;
             if (!fills || typeof fills !== 'object') throw new Error('bad file');
-            const n = Object.keys(fills).length;
-            Object.keys(fills).forEach(function(k){ const v = fills[k] || {}; if (v.ret != null && String(v.ret).trim() !== '') RF[k] = { ret: String(v.ret) }; });
+            const keys = Object.keys(fills).filter(function(k){ const v = fills[k] || {}; return v.ret != null && String(v.ret).trim() !== ''; });
+            const now = new Date().toISOString();
+            keys.forEach(function(k){ RF[k] = { ret: String(fills[k].ret), at: now }; });
             rfSave(); paintAll();
-            alert('Fills imported for ' + n + ' call' + (n === 1 ? '' : 's') + '. Nothing was sent anywhere.');
+            keys.forEach(function(k){ pushLater(k); });
+            alert('Fills imported for ' + keys.length + ' call' + (keys.length === 1 ? '' : 's') + '. They are also sent to the cloud table.');
           } catch(e){ alert('Could not read this file. Use a file made by Export fills.'); }
           imp.value = '';
         };
@@ -2952,7 +3037,12 @@ footer{margin-top:30px}
       const clr = document.getElementById('rfClear');
       if (clr) clr.addEventListener('click', function(){
         if (!Object.keys(RF).length) return;
-        if (confirm('Delete all your saved real returns from this browser?')) { RF = {}; rfSave(); paintAll(); }
+        if (confirm('Delete all your saved real returns from this browser and from the cloud table?')) {
+          const keys = Object.keys(RF);
+          RF = {}; rfSave(); paintAll();
+          setStatus('Deleting from cloud…');
+          keys.forEach(function(k){ pushLater(k); });
+        }
       });
     })();
     function callChart(c){
