@@ -201,6 +201,7 @@ def signal_1515(cache, bench, px15, start, end):
          & (big["turn"] >= config.PREDICT_MIN_TURNOVER_CR))
     sub = big[m].sort_values(["date", "dh"], ascending=[True, False])
     by = {d: g["symbol"].tolist() for d, g in sub.groupby("date", sort=True)}
+    big_hh = {(r.symbol, r.date): r.hh for r in big[["symbol", "date", "hh"]].itertuples(index=False)}
     rows = []
     open_until = {}
     stop = config.PREDICT_CALL_STOP_PCT / 100.0
@@ -250,13 +251,80 @@ def signal_1515(cache, bench, px15, start, end):
                 continue
             open_until[sym] = exit_date
             taken += 1
+            hh_val = float(big_hh.get((sym, d), float("nan")))
             rows.append({"date": d, "symbol": sym, "entry": round(entry, 2),
-                         "tip_close": round(close_tip, 2),
+                         "tip_close": round(close_tip, 2), "hh": round(hh_val, 2),
                          "last15_pct": round(100.0 * (close_tip / entry - 1.0), 2),
                          "exit": round(exitp, 2), "exit_date": exit_date,
                          "days": days, "reason": reason,
                          "ret_pct": round(100.0 * (exitp / entry - 1.0), 2)})
     return rows
+
+
+def _brief(g):
+    rets = [r["ret_pct"] for r in g]
+    if not rets:
+        return "n=0"
+    w = 100.0 * sum(1 for x in rets if x > 0) / len(rets)
+    def y(yy):
+        gy = [r["ret_pct"] for r in g if r["date"][:4] == yy]
+        return f"{yy}: {len(gy)}, {np.mean(gy):+.2f}%" if gy else f"{yy}: 0"
+    return (f"n={len(rets):>3}, avg {np.mean(rets):+5.2f}%, med {np.median(rets):+5.2f}%, "
+            f"win {w:4.1f}%, worst {min(rets):+6.1f}% | {y('2025')} | {y('2026')}")
+
+
+def last15_report(rows):
+    print("\n== how the 15:15 fill behaves by the close (all 15:15 calls) ==")
+    l15 = sorted(r["last15_pct"] for r in rows)
+    q = lambda p: float(np.percentile(l15, p))
+    print(f"  move from 15:15 price to close: min {l15[0]:+.2f}%, p5 {q(5):+.2f}%, "
+          f"p25 {q(25):+.2f}%, median {q(50):+.2f}%, p75 {q(75):+.2f}%, "
+          f"p95 {q(95):+.2f}%, max {l15[-1]:+.2f}%")
+    def share(fn):
+        return 100.0 * sum(1 for r in rows if fn(r["last15_pct"])) / len(rows)
+    print(f"  close below the 15:15 price: {share(lambda x: x < 0):.1f}% | "
+          f"by more than 1%: {share(lambda x: x < -1):.1f}% | "
+          f"by more than 2%: {share(lambda x: x < -2):.1f}%")
+    print(f"  close above the 15:15 price: {share(lambda x: x > 0):.1f}% | "
+          f"by more than 1%: {share(lambda x: x > 1):.1f}% | "
+          f"by more than 2%: {share(lambda x: x > 2):.1f}% | "
+          f"by more than 3%: {share(lambda x: x > 3):.1f}%")
+    lost = [r for r in rows if r["tip_close"] <= r["hh"]]
+    held = [r for r in rows if r["tip_close"] > r["hh"]]
+    print(f"  breakout lost at the close (close at or below prior 52w high): "
+          f"{len(lost)} of {len(rows)} ({100.0 * len(lost) / len(rows):.1f}%)")
+    print(f"    broke out and held at close: {_brief(held)}")
+    print(f"    breakout lost by the close:  {_brief(lost)}")
+
+    print("\n== returns by the last-15-minute move (15:15 -> close) ==")
+    cuts = [(-99, -2), (-2, -1), (-1, 0), (0, 1), (1, 2), (2, 99)]
+    for lo, hi in cuts:
+        g = [r for r in rows if lo <= r["last15_pct"] < hi]
+        lab = f"{lo:+.0f}% to {hi:+.0f}%" if lo > -99 and hi < 99 else (
+            f"< {hi:+.0f}%" if lo == -99 else f">= {lo:+.0f}%")
+        print(f"  {lab:>12}: {_brief(g)}")
+
+    def sweep(title, key, limits):
+        print(f"\n== {title} ==")
+        base = rows
+        print(f"  none      : {_brief(base)}")
+        for lim in limits:
+            kept = [r for r in base if not key(r, lim)]
+            skipped = [r for r in base if key(r, lim)]
+            sr = ([r["ret_pct"] for r in skipped] or [0])
+            print(f"  skip {lim:>4}%: {_brief(kept)}  [skipped {len(skipped)}, avg {np.mean(sr):+.2f}%]")
+
+    sweep("filter: skip if the close is MORE than X% above the 15:15 price (price ran up)",
+          lambda r, x: r["last15_pct"] > x, [0.0, 0.5, 1.0, 1.5, 2.0, 3.0])
+    sweep("filter: skip if the close is MORE than X% below the 15:15 price (price fell)",
+          lambda r, x: r["last15_pct"] < -x, [0.0, 0.5, 1.0, 1.5, 2.0, 3.0])
+    sweep("filter: skip if the close moved more than X% from the 15:15 price (either way)",
+          lambda r, x: abs(r["last15_pct"]) > x, [0.5, 1.0, 1.5, 2.0, 3.0])
+    print("\n  NOTE: these filters read the close, which is only known at 15:30,")
+    print("  after the 15:15 buy window. They show the size of the effect only.")
+    return {"n": len(rows), "lost_breakout": len(lost), "held_breakout": len(held),
+            "last15_mean": round(float(np.mean(l15)), 2),
+            "last15_median": round(float(np.median(l15)), 2)}
 
 
 def main(argv=None):
@@ -290,8 +358,11 @@ def main(argv=None):
           f"{np.median(l15):+.2f}%, share down {100.0 * sum(1 for x in l15 if x < 0) / len(l15):.1f}%")
     print(f"  same tip day and stock as the close rule: {len(a & b)} of {len(a)}")
 
+    diag = last15_report(rows_15)
+
     out = {"close": s_close, "next_open": s_no, "signal_1515": s_15,
-           "last15_avg_pct": round(float(np.mean(l15)), 2), "summary": s_15}
+           "last15_avg_pct": round(float(np.mean(l15)), 2),
+           "last15_diag": diag, "summary": s_15}
     with open(os.path.join(config.CACHE_DIR, "signal_1515_test.json"), "w",
               encoding="utf-8") as f:
         json.dump({"summary": out, "rows": rows_15}, f, separators=(",", ":"))
