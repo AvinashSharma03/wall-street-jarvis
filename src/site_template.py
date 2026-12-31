@@ -1112,7 +1112,10 @@ tr.alertrow td[data-k="symbol"]::after{content:" • alert";font-size:10px;color
 #gemTable td[data-k="label"],#bigTable td[data-k="label"]{min-width:150px;padding-right:10px}
 #eventsTable td,#eventsTable th{white-space:nowrap}
 .controls select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:12.5px;color:var(--ink);max-width:190px}
-.tip-hist .chartwrap{margin:6px 0 8px;padding:7px 7px 4px}
+.tip-hist .chartwrap{margin:6px 0 8px;padding:7px 7px 4px;position:relative}
+.ctip{position:absolute;top:8px;pointer-events:none;background:#0c1210;color:#fff;border-radius:6px;padding:5px 8px;font:600 11px/1.45 var(--sans);white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:2}
+.ctip small{display:block;font-weight:500;color:#b9d3c7;font-size:10px}
+.chov{pointer-events:none}
 .callgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;margin:10px 0}
 .callgrid .tip-hist{margin:0;min-width:0}
 .callgrid .pflegend{font-size:10.5px;gap:4px 10px;padding:2px 4px 0}
@@ -1459,7 +1462,7 @@ footer{margin-top:30px}
     <div class="tablewrap" style="max-height:520px"><table class="picktable" id="prCallLog"></table></div>
     <p class="pfnote">Returns are per call, from the tip-day close, before costs. Open calls show the latest close and the trailing stop now. Closed calls show the exit price and the reason. Calls are never deleted; the log keeps growing. Target is fixed at tip time. Typical hold is a rough guide from past calls, not a promise.</p>
     <h4 class="sub4">Tip history — entry to now, day by day</h4>
-    <p class="lede">Each tip opens to show every daily close since entry, the highest close and the exit or latest price.</p>
+    <p class="lede">Each tip opens to show its price path from entry to now, the highest close and the exit or latest price. Hover over the line to see the date, close, change from entry and any note.</p>
     <div id="prCallHistory"></div>
     <h3 class="subhead">Call backtest — every v3 call in 2025 and 2026</h3>
     <p class="lede" id="prCallTestLede"></p>
@@ -2875,33 +2878,68 @@ footer{margin-top:30px}
       const dots = '<circle cx="' + xAt(0).toFixed(1) + '" cy="' + yAt(closes[0]).toFixed(1) + '" r="3.2" fill="#0c1210"/>' +
         (peakI > 0 ? '<circle cx="' + xAt(peakI).toFixed(1) + '" cy="' + yAt(closes[peakI]).toFixed(1) + '" r="3" fill="#1f4777"/>' : '') +
         (exitI > 0 ? '<circle cx="' + xAt(exitI).toFixed(1) + '" cy="' + yAt(closes[exitI]).toFixed(1) + '" r="3.4" fill="#a5332a"/>' : '');
-      return '<div class="chartwrap"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Call price chart from entry">' +
+      const peak0 = c.peak != null ? c.peak : c.entry_price;
+      const notes = hist.map(function(h){
+        return (c.peak_date && h[0] === c.peak_date && Math.abs((h[1] || 0) - (peak0 || 0)) < 0.005) ? 'highest close'
+          : (c.exit_date && h[0] === c.exit_date ? ('exit: ' + (c.exit_reason || 'closed')) : '');
+      });
+      const ci = CALL_CHARTS.length;
+      CALL_CHARTS.push({ hist: hist, n: n, W: W, H: H, paT: paT, paB: paB, paL: paL, paR: paR, xAt: xAt, yAt: yAt, notes: notes });
+      return '<div class="chartwrap"><svg data-ci="' + ci + '" viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Call price chart from entry">' +
         g + marks + '<path d="' + path(closes) + '" fill="none" stroke="#0c1210" stroke-width="2"/>' + dots +
         '<text x="' + paL + '" y="' + (H - 6) + '" font-size="9.5" fill="#66716c">' + esc(hist[0][0]) + '</text>' +
-        '<text x="' + (W - paR) + '" y="' + (H - 6) + '" text-anchor="end" font-size="9.5" fill="#66716c">' + esc(hist[n-1][0]) + '</text></svg>' +
+        '<text x="' + (W - paR) + '" y="' + (H - 6) + '" text-anchor="end" font-size="9.5" fill="#66716c">' + esc(hist[n-1][0]) + '</text>' +
+        '<g class="chov" style="display:none"><line x1="0" y1="' + paT + '" x2="0" y2="' + (H - paB) + '" stroke="#9aa8a2" stroke-dasharray="2 2"/>' +
+        '<circle r="4" fill="#0c1210" stroke="#fff" stroke-width="1.5"/></g></svg>' +
+        '<div class="ctip" hidden></div>' +
         '<div class="pflegend"><span><i style="background:#0c1210"></i>Close price</span><span><i style="background:#0a6a46"></i>Target</span>' +
         '<span><i style="background:#a5332a"></i>Trailing stop (dashed)</span>' + (peakI > 0 ? '<span><i style="background:#1f4777"></i>Highest close</span>' : '') +
         '</div></div>';
+    }
+    const CALL_CHARTS = [];
+    function wireCallCharts(host){
+      host.querySelectorAll('svg[data-ci]').forEach(function(svg){
+        const m = CALL_CHARTS[Number(svg.dataset.ci)];
+        if (!m) return;
+        const wrap = svg.parentNode, ov = svg.querySelector('.chov'), ln = ov.querySelector('line'), dot = ov.querySelector('circle'), tip = wrap.querySelector('.ctip');
+        function show(ev){
+          const r = svg.getBoundingClientRect();
+          const pt = ev.touches ? ev.touches[0] : ev;
+          const px = (pt.clientX - r.left) / Math.max(1, r.width) * m.W;
+          let best = 0, bd = Infinity;
+          for (let i = 0; i < m.n; i++) { const d = Math.abs(m.xAt(i) - px); if (d < bd) { bd = d; best = i; } }
+          const h = m.hist[best], x = m.xAt(best), y = m.yAt(Number(h[1]));
+          ln.setAttribute('x1', x.toFixed(1)); ln.setAttribute('x2', x.toFixed(1));
+          dot.setAttribute('cx', x.toFixed(1)); dot.setAttribute('cy', y.toFixed(1));
+          ov.style.display = '';
+          const ch = h[2];
+          tip.innerHTML = esc(h[0]) + ' · ₹' + f2(h[1]) + ' <span style="color:' + ((ch || 0) >= 0 ? '#7fd6a8' : '#f0a59d') + '">' + signed(ch) + '%</span>' +
+            (m.notes[best] ? '<small>' + esc(m.notes[best]) + '</small>' : '');
+          tip.hidden = false;
+          const wr = wrap.getBoundingClientRect();
+          const xIn = (r.left - wr.left) + (x / m.W) * r.width;
+          const maxL = wr.width - tip.offsetWidth - 6;
+          tip.style.left = Math.max(6, Math.min(maxL, xIn - tip.offsetWidth / 2)) + 'px';
+        }
+        function hide(){ ov.style.display = 'none'; tip.hidden = true; }
+        svg.addEventListener('pointermove', show);
+        svg.addEventListener('pointerdown', show);
+        svg.addEventListener('pointerleave', hide);
+        svg.addEventListener('pointercancel', hide);
+      });
     }
     const histHost = document.getElementById('prCallHistory');
     if (histHost) {
       histHost.innerHTML = CL.length ? '<div class="callgrid">' + CL.map(function(c){
         const hist = (c.history && c.history.length) ? c.history : [[c.entry_date || c.tip_date, c.entry_price, 0]];
         const peak = c.peak != null ? c.peak : c.entry_price;
-        const rows = hist.map(function(h){
-          const note = (c.peak_date && h[0] === c.peak_date && Math.abs((h[1] || 0) - (peak || 0)) < 0.005) ? 'highest close'
-            : (c.exit_date && h[0] === c.exit_date ? ('exit: ' + (c.exit_reason || 'closed')) : '');
-          return '<tr><td>' + esc(h[0]) + '</td><td>₹' + f2(h[1]) + '</td>' +
-            '<td class="' + ((h[2] || 0) >= 0 ? 'pos' : 'neg') + '">' + signed(h[2]) + '%</td>' +
-            '<td>' + esc(note) + '</td></tr>';
-        }).join('');
         return '<details class="tip-hist"' + (c.status !== 'closed' ? ' open' : '') + '>' +
           '<summary><b>' + esc(c.symbol) + '</b> · tip ' + esc(c.entry_date || c.tip_date) + ' at ₹' + f2(c.entry_price) +
           ' · highest ₹' + f2(peak) + (c.peak_date ? ' (' + esc(c.peak_date) + ')' : '') +
           ' · now ₹' + f2(c.last_price) + ' · <span class="' + ((c.ret_pct || 0) >= 0 ? 'pos' : 'neg') + '">' + signed(c.ret_pct) + '%</span> ' + stChip(c) + '</summary>' +
-          callChart(c) +
-          '<div class="tip-hist-table"><table><tr><th>Date</th><th>Close ₹</th><th>Change from entry</th><th>Note</th></tr>' + rows + '</table></div></details>';
+          callChart(c) + '</details>';
       }).join('') + '</div>' : '<div class="emptybox">No tips yet.</div>';
+      if (CL.length) wireCallCharts(histHost);
     }
 
     if (CTT.calls) {
