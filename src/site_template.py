@@ -2828,7 +2828,7 @@ footer{margin-top:30px}
       return '<span class="cstatus ' + (stopCall ? 'stop' : 'cap') + '">' + esc(c.exit_reason || 'Closed') + '</span>';
     };
     document.getElementById('prCallLog').innerHTML = CL.length
-      ? '<tr><th>Entry date</th><th>Symbol</th><th>Entry ₹</th><th>Highest ₹</th><th>Now / exit ₹</th><th>Return</th><th>Days</th><th>Status</th></tr>' +
+      ? '<tr><th>Entry date</th><th>Symbol</th><th>Entry ₹</th><th>Highest ₹</th><th>Now / exit ₹</th><th>Stop now ₹</th><th>Return</th><th>Days</th><th>Status</th></tr>' +
         CL.map(function(c){
           const known = bySym.has(c.symbol);
           const peak = c.peak != null ? c.peak : c.entry_price;
@@ -2840,6 +2840,7 @@ footer{margin-top:30px}
             '<td>₹' + f2(c.entry_price) + '</td>' +
             '<td>₹' + f2(peak) + (c.peak_date ? ' <span class="muted" style="font-size:10px">' + esc(c.peak_date) + '</span>' : '') + '</td>' +
             '<td>₹' + f2(c.last_price) + '</td>' +
+            '<td>' + (c.status !== 'closed' && c.stop_now != null ? '₹' + f2(c.stop_now) : '—') + '</td>' +
             '<td class="' + ((c.ret_pct || 0) >= 0 ? 'pos' : 'neg') + '"><b>' + signed(c.ret_pct) + '%</b></td>' +
             '<td>' + (c.days == null ? '—' : c.days) + '</td>' +
             '<td>' + stChip(c) + '</td></tr>';
@@ -2936,7 +2937,7 @@ footer{margin-top:30px}
         return '<details class="tip-hist"' + (c.status !== 'closed' ? ' open' : '') + '>' +
           '<summary><b>' + esc(c.symbol) + '</b> · tip ' + esc(c.entry_date || c.tip_date) + ' at ₹' + f2(c.entry_price) +
           ' · highest ₹' + f2(peak) + (c.peak_date ? ' (' + esc(c.peak_date) + ')' : '') +
-          ' · now ₹' + f2(c.last_price) + ' · <span class="' + ((c.ret_pct || 0) >= 0 ? 'pos' : 'neg') + '">' + signed(c.ret_pct) + '%</span> ' + stChip(c) + '</summary>' +
+          ' · now ₹' + f2(c.last_price) + (c.status !== 'closed' && c.stop_now != null ? ' · stop ₹' + f2(c.stop_now) : '') + ' · <span class="' + ((c.ret_pct || 0) >= 0 ? 'pos' : 'neg') + '">' + signed(c.ret_pct) + '%</span> ' + stChip(c) + '</summary>' +
           callChart(c) + '</details>';
       }).join('') + '</div>' : '<div class="emptybox">No tips yet.</div>';
       if (CL.length) wireCallCharts(histHost);
