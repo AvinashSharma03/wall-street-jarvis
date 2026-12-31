@@ -1467,11 +1467,11 @@ footer{margin-top:30px}
     <div class="tablewrap" style="max-height:520px"><table class="picktable" id="prCallLog"></table></div>
     <p class="pfnote">Returns are per call, from the tip-day close, before costs. Open calls show the latest close and the trailing stop now. Closed calls show the exit price and the reason. Calls are never deleted; the log keeps growing. Target is fixed at tip time. Typical hold is a rough guide from past calls, not a promise.</p>
     <h4 class="sub4">Your real fills — your prices vs the model</h4>
-    <p class="lede">Write the price you really paid the next morning and the price you really sold at. Your numbers stay in this browser only and are never sent anywhere. The model column is the v3 return from the tip-day close on the same call; the difference shows what the next-open entry and your own timing cost or added.</p>
+    <p class="lede">For each call you actually traded, type your net return % (plus or minus, after costs) in the box. The model column is the v3 return from the tip-day close on the same call; the difference shows what your real entry, exit and costs cost or added. Your entries stay in this browser only and are never sent anywhere.</p>
     <div id="prRealStats"></div>
     <div class="tablewrap" style="max-height:360px"><table class="picktable" id="prRealFills"></table></div>
     <div class="rftools"><button type="button" class="rfbtn" id="rfExport">Export fills</button><label class="rfbtn" for="rfImport">Import fills</label><input type="file" id="rfImport" accept="application/json,.json" hidden><button type="button" class="rfbtn" id="rfClear">Clear all</button></div>
-    <p class="pfnote">Each field saves as you type. If you have not entered a sell price, an open call is valued at the latest close and a closed call at the model exit price; those rows show ≈. Export saves your fills to a file so you can keep a backup or move them to another device.</p>
+    <p class="pfnote">Each box saves as you type. Write the return as a number: for example +5.2 or -2.4 (a % sign is fine). Empty rows are ignored. Export saves your entries to a file for a backup or to move them to another device.</p>
     <h4 class="sub4">Tip history — entry to now, day by day</h4>
     <p class="lede">Each tip opens to show its price path from entry to now, the highest close and the exit or latest price. Hover over the line to see the date, close, change from entry and any note.</p>
     <div id="prCallHistory"></div>
@@ -2857,60 +2857,50 @@ footer{margin-top:30px}
             '<td>' + stChip(c) + '</td></tr>';
         }).join('')
       : '';
-    // ---- your real fills: saved in this browser only (localStorage) ----
+    // ---- your real fills: your net return per call, saved in this browser only ----
     const RF_KEY = 'wsj_real_fills_v1';
     let RF = {};
     try { RF = JSON.parse(localStorage.getItem(RF_KEY) || '{}') || {}; } catch(e) { RF = {}; }
     const rfKey = function(c){ return (c.tip_date || c.entry_date || '') + '|' + c.symbol; };
     const rfSave = function(){ try { localStorage.setItem(RF_KEY, JSON.stringify(RF)); } catch(e){} };
-    const rfNum = function(v){ const x = parseFloat(v); return (x === x && x > 0) ? x : null; };
-    function rfCalc(c){
-      const r = RF[rfKey(c)] || {};
-      const buy = rfNum(r.buy), sell = rfNum(r.sell);
-      let mine = null, est = false;
-      if (buy) {
-        if (sell) mine = 100 * (sell / buy - 1);
-        else if (c.last_price) { mine = 100 * (c.last_price / buy - 1); est = true; }
-      }
-      return { buy: buy, sell: sell, mine: mine, est: est };
-    }
+    const rfNum = function(v){
+      if (v == null) return null;
+      const s0 = String(v).trim().replace(/[\u2212\u2013]/g, '-').replace(/,/g, '.').replace(/%/g, '').replace(/\s+/g, '');
+      if (!s0 || !/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(s0)) return null;
+      const x = parseFloat(s0);
+      return x === x ? x : null;
+    };
     function rfRow(c){
-      const k = rfKey(c), x = rfCalc(c), mret = c.ret_pct;
-      const mineCls = x.mine == null ? '' : (x.mine >= 0 ? 'pos' : 'neg');
-      const diff = (x.mine != null && mret != null) ? x.mine - mret : null;
-      const estNote = x.est ? (c.status === 'closed' ? 'No sell price entered: valued at the model exit price' : 'No sell price yet: valued at the latest close') : '';
+      const k = rfKey(c), r = RF[k] || {}, mine = rfNum(r.ret), mret = c.ret_pct;
+      const diff = (mine != null && mret != null) ? mine - mret : null;
       return '<tr data-rk="' + esc(k) + '">' +
         '<td><b>' + esc(c.symbol) + '</b> <span class="muted" style="font-size:10.5px">' + esc(c.tip_date || '') + '</span>' + (c.status === 'closed' ? ' ' + stChip(c) : '') + '</td>' +
-        '<td>₹' + f2(c.entry_price) + '</td>' +
-        '<td><input class="rf-in" type="number" step="0.01" min="0" inputmode="decimal" placeholder="buy ₹" data-rf="buy" value="' + (x.buy != null ? x.buy : '') + '"></td>' +
-        '<td><input class="rf-in" type="number" step="0.01" min="0" inputmode="decimal" placeholder="sell ₹" data-rf="sell" value="' + (x.sell != null ? x.sell : '') + '"></td>' +
         '<td class="' + ((mret || 0) >= 0 ? 'pos' : 'neg') + '"><b>' + signed(mret) + '%</b></td>' +
-        '<td class="' + mineCls + '" data-rf="mine"' + (estNote ? ' title="' + estNote + '"' : '') + '>' + (x.mine == null ? '—' : (x.est ? '≈' : '') + '<b>' + signed(x.mine) + '%</b>') + '</td>' +
-        '<td data-rf="diff">' + (diff == null ? '—' : signed(diff) + '%') + '</td></tr>';
+        '<td><input class="rf-in" type="text" inputmode="decimal" placeholder="+5.2 or -2" data-rf="ret" value="' + esc(r.ret != null ? String(r.ret) : '') + '"></td>' +
+        '<td class="' + (diff == null ? '' : (diff >= 0 ? 'pos' : 'neg')) + '" data-rf="diff">' + (diff == null ? '—' : '<b>' + signed(diff) + '%</b>') + '</td></tr>';
     }
     function rfStats(){
-      const rows = CL.map(function(c){ return { c: c, x: rfCalc(c) }; }).filter(function(o){ return o.x.buy; });
-      if (!rows.length) return '<p class="pfnote" style="margin:8px 0 0">No real fills yet. Type your buy price in the table below to start tracking.</p>';
-      const mine = rows.filter(function(o){ return o.x.mine != null; });
-      if (!mine.length) return '<p class="pfnote" style="margin:8px 0 0">Buy price saved for ' + rows.length + ' call' + (rows.length === 1 ? '' : 's') + '. Add a sell price (or wait for an exit) to see your return.</p>';
+      const rows = CL.map(function(c){ return { c: c, v: rfNum((RF[rfKey(c)] || {}).ret) }; });
+      const bad = rows.filter(function(o){ const raw = (RF[rfKey(o.c)] || {}).ret; return raw != null && String(raw).trim() !== '' && o.v == null; }).length;
+      const mine = rows.filter(function(o){ return o.v != null; });
+      const badNote = bad ? '<p class="pfnote" style="margin:6px 0 0">' + bad + ' entr' + (bad === 1 ? 'y is' : 'ies are') + ' not a plain number and ' + (bad === 1 ? 'is' : 'are') + ' ignored.</p>' : '';
+      if (!mine.length) return '<p class="pfnote" style="margin:8px 0 0">No real returns yet. Type your net return % in a box below to start tracking.</p>' + badNote;
       const avg = function(a){ return a.reduce(function(s, v){ return s + v; }, 0) / a.length; };
-      const myRet = mine.map(function(o){ return o.x.mine; }), mdRet = mine.map(function(o){ return o.c.ret_pct || 0; });
+      const myRet = mine.map(function(o){ return o.v; }), mdRet = mine.map(function(o){ return o.c.ret_pct || 0; });
       const myAvg = avg(myRet), mdAvg = avg(mdRet), diff = myAvg - mdAvg;
       const win = 100 * myRet.filter(function(v){ return v > 0; }).length / myRet.length;
-      const est = mine.filter(function(o){ return o.x.est; }).length;
       return '<div class="pfstats">' +
-        statBox('Your calls', mine.length, rows.length > mine.length ? (rows.length - mine.length) + ' more with a buy price' : 'with a buy price') +
+        statBox('Your calls', mine.length, 'with your net return') +
         statBox('Your avg return', signed(myAvg) + '%', 'win ' + f1(win) + '%', myAvg >= 0 ? 'pos' : 'neg') +
         statBox('Model avg, same calls', signed(mdAvg) + '%', 'from the tip-day close', mdAvg >= 0 ? 'pos' : 'neg') +
-        statBox('Difference', signed(diff) + '%', 'your fill minus model', diff >= 0 ? 'pos' : 'neg') +
-        '</div>' +
-        (est ? '<p class="pfnote" style="margin:6px 0 0">≈ marks ' + est + ' call' + (est === 1 ? '' : 's') + ' with no sell price, valued at the latest close or the model exit price. Nothing leaves this browser.</p>' : '');
+        statBox('Difference', signed(diff) + '%', 'your return minus model', diff >= 0 ? 'pos' : 'neg') +
+        '</div>' + badNote + '<p class="pfnote" style="margin:6px 0 0">Nothing leaves this browser.</p>';
     }
     (function(){
       const host = document.getElementById('prRealFills'), stats = document.getElementById('prRealStats');
       if (!host || !stats) return;
       function paintAll(){
-        host.innerHTML = CL.length ? '<tr><th>Call</th><th>Model entry ₹</th><th>My buy ₹</th><th>My sell ₹</th><th>Model return</th><th>Your return</th><th>Diff</th></tr>' + CL.map(rfRow).join('') : '';
+        host.innerHTML = CL.length ? '<tr><th>Call</th><th>Model return</th><th>My net return %</th><th>Diff</th></tr>' + CL.map(rfRow).join('') : '';
         stats.innerHTML = rfStats();
       }
       paintAll();
@@ -2919,25 +2909,23 @@ footer{margin-top:30px}
         if (!inp) return;
         const tr = inp.closest('tr[data-rk]'), k = tr.getAttribute('data-rk');
         const cur = RF[k] || {};
-        cur[inp.getAttribute('data-rf')] = inp.value;
-        if (!String(cur.buy || '') && !String(cur.sell || '')) delete RF[k]; else RF[k] = cur;
+        cur.ret = inp.value;
+        if (!String(cur.ret || '').trim()) delete RF[k]; else RF[k] = cur;
         rfSave();
         const c = CL.find(function(x){ return rfKey(x) === k; });
         if (!c) return;
-        const x = rfCalc(c);
-        const mineCell = tr.querySelector('[data-rf="mine"]'), diffCell = tr.querySelector('[data-rf="diff"]');
-        if (mineCell) {
-          mineCell.className = x.mine == null ? '' : (x.mine >= 0 ? 'pos' : 'neg');
-          mineCell.innerHTML = x.mine == null ? '—' : (x.est ? '≈' : '') + '<b>' + signed(x.mine) + '%</b>';
-          mineCell.title = x.est ? (c.status === 'closed' ? 'No sell price entered: valued at the model exit price' : 'No sell price yet: valued at the latest close') : '';
+        const mine = rfNum(cur.ret), mret = c.ret_pct;
+        const diff = (mine != null && mret != null) ? mine - mret : null;
+        const dc = tr.querySelector('[data-rf="diff"]');
+        if (dc) {
+          dc.className = diff == null ? '' : (diff >= 0 ? 'pos' : 'neg');
+          dc.innerHTML = diff == null ? '—' : '<b>' + signed(diff) + '%</b>';
         }
-        const dif = (x.mine != null && c.ret_pct != null) ? x.mine - c.ret_pct : null;
-        if (diffCell) diffCell.textContent = dif == null ? '—' : signed(dif) + '%';
         stats.innerHTML = rfStats();
       });
       const exp = document.getElementById('rfExport');
       if (exp) exp.addEventListener('click', function(){
-        const blob = new Blob([JSON.stringify({ version: 1, saved_at: new Date().toISOString(), fills: RF }, null, 1)], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify({ version: 2, saved_at: new Date().toISOString(), fills: RF }, null, 1)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob); a.download = 'wall-street-jarvis-real-fills.json';
         document.body.appendChild(a); a.click(); a.remove();
@@ -2953,7 +2941,7 @@ footer{margin-top:30px}
             const fills = j && j.fills ? j.fills : j;
             if (!fills || typeof fills !== 'object') throw new Error('bad file');
             const n = Object.keys(fills).length;
-            Object.keys(fills).forEach(function(k){ const v = fills[k] || {}; RF[k] = { buy: v.buy || '', sell: v.sell || '' }; });
+            Object.keys(fills).forEach(function(k){ const v = fills[k] || {}; if (v.ret != null && String(v.ret).trim() !== '') RF[k] = { ret: String(v.ret) }; });
             rfSave(); paintAll();
             alert('Fills imported for ' + n + ' call' + (n === 1 ? '' : 's') + '. Nothing was sent anywhere.');
           } catch(e){ alert('Could not read this file. Use a file made by Export fills.'); }
@@ -2964,7 +2952,7 @@ footer{margin-top:30px}
       const clr = document.getElementById('rfClear');
       if (clr) clr.addEventListener('click', function(){
         if (!Object.keys(RF).length) return;
-        if (confirm('Delete all your saved real fills from this browser?')) { RF = {}; rfSave(); paintAll(); }
+        if (confirm('Delete all your saved real returns from this browser?')) { RF = {}; rfSave(); paintAll(); }
       });
     })();
     function callChart(c){
