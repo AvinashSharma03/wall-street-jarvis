@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-29",
- "first_date": "2023-12-29",
+ "as_of": "2027-01-01",
+ "first_date": "2024-01-01",
  "cost_pct": 0.25,
  "exit": {
   "tp_pct": 6.0,
@@ -20,11 +20,11 @@
    "cost_pct": 0.25,
    "periods": {
     "2024": {
-     "calls": 124,
-     "avg_pct": 2.44,
-     "median_pct": 6.43,
-     "win_pct": 66.9,
-     "avg_days": 11.0,
+     "calls": 123,
+     "avg_pct": 2.41,
+     "median_pct": 6.41,
+     "win_pct": 66.7,
+     "avg_days": 11.1,
      "worst_pct": -20.3,
      "best_pct": 16.7
     },
@@ -39,19 +39,19 @@
     },
     "2026": {
      "calls": 102,
-     "avg_pct": 1.9,
+     "avg_pct": 2.16,
      "median_pct": 6.17,
-     "win_pct": 72.5,
-     "avg_days": 10.6,
-     "worst_pct": -20.8,
+     "win_pct": 73.5,
+     "avg_days": 10.9,
+     "worst_pct": -21.0,
      "best_pct": 16.1
     },
     "2024-2026": {
-     "calls": 374,
-     "avg_pct": 2.06,
-     "median_pct": 6.01,
-     "win_pct": 66.8,
-     "avg_days": 11.4,
+     "calls": 373,
+     "avg_pct": 2.12,
+     "median_pct": 6.03,
+     "win_pct": 67.0,
+     "avg_days": 11.5,
      "worst_pct": -22.6,
      "best_pct": 23.1
     }
@@ -63,11 +63,11 @@
    "cost_pct": 0.0,
    "periods": {
     "2024": {
-     "calls": 124,
-     "avg_pct": 3.36,
+     "calls": 123,
+     "avg_pct": 3.34,
      "median_pct": 6.88,
-     "win_pct": 73.4,
-     "avg_days": 9.6,
+     "win_pct": 73.2,
+     "avg_days": 9.7,
      "worst_pct": -21.1,
      "best_pct": 20.0
     },
@@ -81,20 +81,20 @@
      "best_pct": 21.4
     },
     "2026": {
-     "calls": 101,
-     "avg_pct": 2.69,
-     "median_pct": 6.49,
-     "win_pct": 73.3,
-     "avg_days": 10.0,
+     "calls": 102,
+     "avg_pct": 2.53,
+     "median_pct": 6.42,
+     "win_pct": 72.5,
+     "avg_days": 10.4,
      "worst_pct": -24.4,
      "best_pct": 20.0
     },
     "2024-2026": {
      "calls": 375,
-     "avg_pct": 2.85,
+     "avg_pct": 2.8,
      "median_pct": 6.43,
-     "win_pct": 69.9,
-     "avg_days": 10.7,
+     "win_pct": 69.6,
+     "avg_days": 10.8,
      "worst_pct": -24.4,
      "best_pct": 21.4
     }

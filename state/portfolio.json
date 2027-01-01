@@ -144,6 +144,13 @@
     }
    ],
    "spent": 22573
+  },
+  {
+   "date": "2027-01-01",
+   "contribution": 10000,
+   "buys": [],
+   "spent": 0,
+   "note": "No research alert this week, so the new cash stays for the next signal."
   }
  ],
  "holdings": {
@@ -153,8 +160,8 @@
    "qty": 15.44544662407542,
    "cost": 2500.0,
    "first_buy": "2026-11-28",
-   "last_price": 149.13999938964844,
-   "last_price_date": "2026-12-28",
+   "last_price": 152.47000122070312,
+   "last_price_date": "2027-01-01",
    "last_buy": "2026-11-28",
    "peak": 161.86000061035156
   },
@@ -164,8 +171,8 @@
    "qty": 11.528706154643126,
    "cost": 2500.0,
    "first_buy": "2026-11-28",
-   "last_price": 274.1700134277344,
-   "last_price_date": "2026-12-28",
+   "last_price": 270.8999938964844,
+   "last_price_date": "2027-01-01",
    "last_buy": "2026-11-28",
    "peak": 290.8299865722656
   },
@@ -175,8 +182,8 @@
    "qty": 2.7260336210813265,
    "cost": 15000.0,
    "first_buy": "2026-12-12",
-   "last_price": 5250.0,
-   "last_price_date": "2026-12-28",
+   "last_price": 5260.0,
+   "last_price_date": "2027-01-01",
    "last_buy": "2026-12-12",
    "peak": 5502.5
   },
@@ -186,8 +193,8 @@
    "qty": 30.75976661077149,
    "cost": 15000.0,
    "first_buy": "2026-12-12",
-   "last_price": 456.54998779296875,
-   "last_price_date": "2026-12-28",
+   "last_price": 456.8999938964844,
+   "last_price_date": "2027-01-01",
    "last_buy": "2026-12-12",
    "peak": 506.79998779296875
   },
@@ -197,8 +204,8 @@
    "qty": 25.230225421992998,
    "cost": 10000.0,
    "first_buy": "2026-12-15",
-   "last_price": 379.0,
-   "last_price_date": "2026-12-28",
+   "last_price": 372.20001220703125,
+   "last_price_date": "2027-01-01",
    "last_buy": "2026-12-15",
    "peak": 396.3500061035156
   },
@@ -208,8 +215,8 @@
    "qty": 10.843054689575865,
    "cost": 6192.468268493762,
    "first_buy": "2026-12-21",
-   "last_price": 527.8499755859375,
-   "last_price_date": "2026-12-28",
+   "last_price": 539.6500244140625,
+   "last_price_date": "2027-01-01",
    "last_buy": "2026-12-21",
    "peak": 571.0999755859375
   },
@@ -219,8 +226,8 @@
    "qty": 38.719868392962844,
    "cost": 6192.468268493762,
    "first_buy": "2026-12-21",
-   "last_price": 160.10000610351562,
-   "last_price_date": "2026-12-28",
+   "last_price": 160.02999877929688,
+   "last_price_date": "2027-01-01",
    "last_buy": "2026-12-21",
    "peak": 160.10000610351562
   },
@@ -230,13 +237,13 @@
    "qty": 75.32968691588816,
    "cost": 22572.540224569966,
    "first_buy": "2026-12-28",
-   "last_price": 299.6499938964844,
-   "last_price_date": "2026-12-28",
+   "last_price": 299.20001220703125,
+   "last_price_date": "2027-01-01",
    "last_buy": "2026-12-28",
    "peak": 299.6499938964844
   }
  },
- "cash": 0.0,
+ "cash": 10000.0,
  "history": [
   {
    "date": "2026-11-28",
@@ -301,9 +308,17 @@
    "cash": 0,
    "holdings_value": 77877,
    "n_holdings": 8
+  },
+  {
+   "date": "2027-01-01",
+   "invested": 90000,
+   "value": 87848,
+   "cash": 10000,
+   "holdings_value": 77848,
+   "n_holdings": 8
   }
  ],
- "last_update": "2026-12-28",
+ "last_update": "2027-01-01",
  "sells": [
   {
    "date": "2026-12-15",
